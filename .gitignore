@@ -3,10 +3,9 @@
 .vscode/c_cpp_properties.json
 .vscode/launch.json
 .vscode/ipch
-LED-UP1-4x24V.baggages
+
 *.debug.xml
 *.knxprod
 /include/versions.h
-/src/LedDimmerAB.baggages
-/src/LedDimmerAB-Release.baggages
+
 /release

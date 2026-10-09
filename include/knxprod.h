@@ -11,122 +11,109 @@
 #define ETS_ModuleId_NONE 0
 #define ETS_ModuleId_BASE 1
 #define ETS_ModuleId_UCT 2
-#define ETS_ModuleId_LED 3
-#define ETS_ModuleId_LED_SC 4
-#define ETS_ModuleId_LED_TW 5
-#define ETS_ModuleId_LED_RGB 6
-#define ETS_ModuleId_SWA 7
-#define ETS_ModuleId_BI 8
-#define ETS_ModuleId_BTN 9
-#define ETS_ModuleId_SENS 10
-#define ETS_ModuleId_LOG 11
-#define ETS_ModuleId_FCB 12
-#define MAIN_FirmwareName "LED-Dimmer (AB-SmartHouse) (dev)"
+#define ETS_ModuleId_OPTO 3
+#define ETS_ModuleId_LOG 4
+#define ETS_ModuleId_FCB 5
+#define MAIN_FirmwareName "Optolink Heatpump Controller (dev)"
 #define MAIN_OpenKnxId 0xAF
 #define MAIN_ApplicationNumber 7
-#define MAIN_ApplicationVersion 17
+#define MAIN_ApplicationVersion 1
 #define MAIN_ApplicationEncoding iso-8859-15
-#define MAIN_ParameterSize 6396
+#define MAIN_ParameterSize 3958
 #define MAIN_MaxKoNumber 859
-#define MAIN_OrderNumber "OpenKnxLedDimmerAB"
-#define BASE_ModuleVersion 21
-#define UCT_ModuleVersion 4
-#define LED_ModuleVersion 10
-#define SWA_ModuleVersion 1
-#define BI_ModuleVersion 2
-#define BTN_ModuleVersion 5
-#define SENS_ModuleVersion 67
-#define LOG_ModuleVersion 55
-#define FCB_ModuleVersion 6
+#define MAIN_OrderNumber "OpenKnxOptolink"
+#define BASE_ModuleVersion 25
+#define UCT_ModuleVersion 5
+#define OPTO_ModuleVersion 1
+#define LOG_ModuleVersion 68
+#define FCB_ModuleVersion 10
 // Parameter with single occurrence
 
 
-#define BASE_StartupDelayBase                     0      // 2 Bits, Bit 7-6
+#define APP_HardwareVersion                      0      // 2 Bits, Bit 7-6
+#define     APP_HardwareVersionMask 0xC0
+#define     APP_HardwareVersionShift 6
+#define APP_HeaterType                           0      // 6 Bits, Bit 5-0
+#define     APP_HeaterTypeMask 0x3F
+#define     APP_HeaterTypeShift 0
+
+// Hardware-Version
+#define ParamAPP_HardwareVersion                     ((knx.paramByte(APP_HardwareVersion) & APP_HardwareVersionMask) >> APP_HardwareVersionShift)
+// Heizungstyp
+#define ParamAPP_HeaterType                          (knx.paramByte(APP_HeaterType) & APP_HeaterTypeMask)
+
+#define BASE_StartupDelayBase                     1      // 2 Bits, Bit 7-6
 #define     BASE_StartupDelayBaseMask 0xC0
 #define     BASE_StartupDelayBaseShift 6
-#define BASE_StartupDelayTime                     0      // 14 Bits, Bit 13-0
+#define BASE_StartupDelayTime                     1      // 14 Bits, Bit 13-0
 #define     BASE_StartupDelayTimeMask 0x3FFF
 #define     BASE_StartupDelayTimeShift 0
-#define BASE_HeartbeatDelayBase                   2      // 2 Bits, Bit 7-6
+#define BASE_HeartbeatDelayBase                   3      // 2 Bits, Bit 7-6
 #define     BASE_HeartbeatDelayBaseMask 0xC0
 #define     BASE_HeartbeatDelayBaseShift 6
-#define BASE_HeartbeatDelayTime                   2      // 14 Bits, Bit 13-0
+#define BASE_HeartbeatDelayTime                   3      // 14 Bits, Bit 13-0
 #define     BASE_HeartbeatDelayTimeMask 0x3FFF
 #define     BASE_HeartbeatDelayTimeShift 0
-#define BASE_Timezone                             4      // 5 Bits, Bit 7-3
+#define BASE_Timezone                             5      // 5 Bits, Bit 7-3
 #define     BASE_TimezoneMask 0xF8
 #define     BASE_TimezoneShift 3
-#define BASE_CombinedTimeDate                     4      // 1 Bit, Bit 2
+#define BASE_CombinedTimeDate                     5      // 1 Bit, Bit 2
 #define     BASE_CombinedTimeDateMask 0x04
 #define     BASE_CombinedTimeDateShift 2
-#define BASE_SummertimeAll                        4      // 2 Bits, Bit 1-0
+#define BASE_SummertimeAll                        5      // 2 Bits, Bit 1-0
 #define     BASE_SummertimeAllMask 0x03
 #define     BASE_SummertimeAllShift 0
-#define BASE_SummertimeDE                         4      // 2 Bits, Bit 1-0
+#define BASE_SummertimeDE                         5      // 2 Bits, Bit 1-0
 #define     BASE_SummertimeDEMask 0x03
 #define     BASE_SummertimeDEShift 0
-#define BASE_SummertimeWorld                      4      // 2 Bits, Bit 1-0
+#define BASE_SummertimeWorld                      5      // 2 Bits, Bit 1-0
 #define     BASE_SummertimeWorldMask 0x03
 #define     BASE_SummertimeWorldShift 0
-#define BASE_SummertimeKO                         4      // 2 Bits, Bit 1-0
+#define BASE_SummertimeKO                         5      // 2 Bits, Bit 1-0
 #define     BASE_SummertimeKOMask 0x03
 #define     BASE_SummertimeKOShift 0
-#define BASE_TimezoneCustom                       5      // char*, 63 Byte
-#define BASE_Latitude                            69      // float
-#define BASE_Longitude                           73      // float
-#define BASE_Diagnose                            78      // 1 Bit, Bit 7
+#define BASE_TimezoneCustom                       6      // char*, 63 Byte
+#define     BASE_TimezoneCustomLength 63
+#define BASE_Latitude                            70      // float (4 Byte)
+#define BASE_Longitude                           74      // float (4 Byte)
+#define BASE_Diagnose                            79      // 1 Bit, Bit 7
 #define     BASE_DiagnoseMask 0x80
 #define     BASE_DiagnoseShift 7
-#define BASE_Watchdog                            78      // 1 Bit, Bit 6
+#define BASE_Watchdog                            79      // 1 Bit, Bit 6
 #define     BASE_WatchdogMask 0x40
 #define     BASE_WatchdogShift 6
-#define BASE_ReadTimeDate                        78      // 1 Bit, Bit 5
+#define BASE_ReadTimeDate                        79      // 1 Bit, Bit 5
 #define     BASE_ReadTimeDateMask 0x20
 #define     BASE_ReadTimeDateShift 5
-#define BASE_HeartbeatExtended                   78      // 1 Bit, Bit 4
+#define BASE_HeartbeatExtended                   79      // 1 Bit, Bit 4
 #define     BASE_HeartbeatExtendedMask 0x10
 #define     BASE_HeartbeatExtendedShift 4
-#define BASE_InternalTime                        78      // 1 Bit, Bit 3
+#define BASE_InternalTime                        79      // 1 Bit, Bit 3
 #define     BASE_InternalTimeMask 0x08
 #define     BASE_InternalTimeShift 3
-#define BASE_ManualSave                          78      // 3 Bits, Bit 2-0
+#define BASE_ManualSave                          79      // 3 Bits, Bit 2-0
 #define     BASE_ManualSaveMask 0x07
 #define     BASE_ManualSaveShift 0
-#define BASE_PeriodicSave                        79      // 8 Bits, Bit 7-0
-#define BASE_Dummy                               109      // uint8_t
-#define BASE_ModuleEnabled_UCT                   110      // 1 Bit, Bit 6
+#define BASE_PeriodicSave                        80      // 8 Bits, Bit 7-0
+#define BASE_Info1LedFunc                        81      // 16 Bits, Bit 15-0
+#define BASE_Info2LedFunc                        83      // 16 Bits, Bit 15-0
+#define BASE_Info3LedFunc                        85      // 16 Bits, Bit 15-0
+#define BASE_DefaultLedFunc                      87      // 1 Bit, Bit 7
+#define     BASE_DefaultLedFuncMask 0x80
+#define     BASE_DefaultLedFuncShift 7
+#define BASE_Dummy                               110      // uint8_t
+#define BASE_ModuleEnabled_UCT                   111      // 1 Bit, Bit 6
 #define     BASE_ModuleEnabled_UCTMask 0x40
 #define     BASE_ModuleEnabled_UCTShift 6
-#define BASE_ModuleEnabled_LED                   110      // 1 Bit, Bit 5
-#define     BASE_ModuleEnabled_LEDMask 0x20
-#define     BASE_ModuleEnabled_LEDShift 5
-#define BASE_ModuleEnabled_LED_SC                110      // 1 Bit, Bit 4
-#define     BASE_ModuleEnabled_LED_SCMask 0x10
-#define     BASE_ModuleEnabled_LED_SCShift 4
-#define BASE_ModuleEnabled_LED_TW                110      // 1 Bit, Bit 3
-#define     BASE_ModuleEnabled_LED_TWMask 0x08
-#define     BASE_ModuleEnabled_LED_TWShift 3
-#define BASE_ModuleEnabled_LED_RGB               110      // 1 Bit, Bit 2
-#define     BASE_ModuleEnabled_LED_RGBMask 0x04
-#define     BASE_ModuleEnabled_LED_RGBShift 2
-#define BASE_ModuleEnabled_SWA                   110      // 1 Bit, Bit 1
-#define     BASE_ModuleEnabled_SWAMask 0x02
-#define     BASE_ModuleEnabled_SWAShift 1
-#define BASE_ModuleEnabled_BI                    110      // 1 Bit, Bit 0
-#define     BASE_ModuleEnabled_BIMask 0x01
-#define     BASE_ModuleEnabled_BIShift 0
-#define BASE_ModuleEnabled_BTN                   111      // 1 Bit, Bit 7
-#define     BASE_ModuleEnabled_BTNMask 0x80
-#define     BASE_ModuleEnabled_BTNShift 7
-#define BASE_ModuleEnabled_SENS                  111      // 1 Bit, Bit 6
-#define     BASE_ModuleEnabled_SENSMask 0x40
-#define     BASE_ModuleEnabled_SENSShift 6
-#define BASE_ModuleEnabled_LOG                   111      // 1 Bit, Bit 5
-#define     BASE_ModuleEnabled_LOGMask 0x20
-#define     BASE_ModuleEnabled_LOGShift 5
-#define BASE_ModuleEnabled_FCB                   111      // 1 Bit, Bit 4
-#define     BASE_ModuleEnabled_FCBMask 0x10
-#define     BASE_ModuleEnabled_FCBShift 4
+#define BASE_ModuleEnabled_OPTO                  111      // 1 Bit, Bit 5
+#define     BASE_ModuleEnabled_OPTOMask 0x20
+#define     BASE_ModuleEnabled_OPTOShift 5
+#define BASE_ModuleEnabled_LOG                   111      // 1 Bit, Bit 4
+#define     BASE_ModuleEnabled_LOGMask 0x10
+#define     BASE_ModuleEnabled_LOGShift 4
+#define BASE_ModuleEnabled_FCB                   111      // 1 Bit, Bit 3
+#define     BASE_ModuleEnabled_FCBMask 0x08
+#define     BASE_ModuleEnabled_FCBShift 3
 
 // Zeitbasis
 #define ParamBASE_StartupDelayBase                    ((knx.paramByte(BASE_StartupDelayBase) & BASE_StartupDelayBaseMask) >> BASE_StartupDelayBaseShift)
@@ -154,6 +141,7 @@
 #define ParamBASE_SummertimeKO                        (knx.paramByte(BASE_SummertimeKO) & BASE_SummertimeKOMask)
 // POSIX TZ-String
 #define ParamBASE_TimezoneCustom                      (knx.paramData(BASE_TimezoneCustom))
+#define ParamBASE_TimezoneCustomStr                   (knx.paramString(BASE_TimezoneCustom, BASE_TimezoneCustomLength))
 // Breitengrad
 #define ParamBASE_Latitude                            (knx.paramFloat(BASE_Latitude, Float_Enc_IEEE754Single))
 // Längengrad
@@ -172,26 +160,20 @@
 #define ParamBASE_ManualSave                          (knx.paramByte(BASE_ManualSave) & BASE_ManualSaveMask)
 // Zyklisches speichern
 #define ParamBASE_PeriodicSave                        (knx.paramByte(BASE_PeriodicSave))
+// Info1
+#define ParamBASE_Info1LedFunc                        (knx.paramWord(BASE_Info1LedFunc))
+// Info2
+#define ParamBASE_Info2LedFunc                        (knx.paramWord(BASE_Info2LedFunc))
+// Info3
+#define ParamBASE_Info3LedFunc                        (knx.paramWord(BASE_Info3LedFunc))
+// 
+#define ParamBASE_DefaultLedFunc                      ((bool)(knx.paramByte(BASE_DefaultLedFunc) & BASE_DefaultLedFuncMask))
 // 
 #define ParamBASE_Dummy                               (knx.paramByte(BASE_Dummy))
 // UCT
 #define ParamBASE_ModuleEnabled_UCT                   ((bool)(knx.paramByte(BASE_ModuleEnabled_UCT) & BASE_ModuleEnabled_UCTMask))
-// LED
-#define ParamBASE_ModuleEnabled_LED                   ((bool)(knx.paramByte(BASE_ModuleEnabled_LED) & BASE_ModuleEnabled_LEDMask))
-// LED_SC
-#define ParamBASE_ModuleEnabled_LED_SC                ((bool)(knx.paramByte(BASE_ModuleEnabled_LED_SC) & BASE_ModuleEnabled_LED_SCMask))
-// LED_TW
-#define ParamBASE_ModuleEnabled_LED_TW                ((bool)(knx.paramByte(BASE_ModuleEnabled_LED_TW) & BASE_ModuleEnabled_LED_TWMask))
-// LED_RGB
-#define ParamBASE_ModuleEnabled_LED_RGB               ((bool)(knx.paramByte(BASE_ModuleEnabled_LED_RGB) & BASE_ModuleEnabled_LED_RGBMask))
-// SWA
-#define ParamBASE_ModuleEnabled_SWA                   ((bool)(knx.paramByte(BASE_ModuleEnabled_SWA) & BASE_ModuleEnabled_SWAMask))
-// BI
-#define ParamBASE_ModuleEnabled_BI                    ((bool)(knx.paramByte(BASE_ModuleEnabled_BI) & BASE_ModuleEnabled_BIMask))
-// BTN
-#define ParamBASE_ModuleEnabled_BTN                   ((bool)(knx.paramByte(BASE_ModuleEnabled_BTN) & BASE_ModuleEnabled_BTNMask))
-// SENS
-#define ParamBASE_ModuleEnabled_SENS                  ((bool)(knx.paramByte(BASE_ModuleEnabled_SENS) & BASE_ModuleEnabled_SENSMask))
+// OPTO
+#define ParamBASE_ModuleEnabled_OPTO                  ((bool)(knx.paramByte(BASE_ModuleEnabled_OPTO) & BASE_ModuleEnabled_OPTOMask))
 // LOG
 #define ParamBASE_ModuleEnabled_LOG                   ((bool)(knx.paramByte(BASE_ModuleEnabled_LOG) & BASE_ModuleEnabled_LOGMask))
 // FCB
@@ -222,3604 +204,619 @@
 
 
 
-#define LED_HardwareVariant                     114      // 4 Bits, Bit 7-4
-#define     LED_HardwareVariantMask 0xF0
-#define     LED_HardwareVariantShift 4
-#define LED_DimmerCcType                        114      // 1 Bit, Bit 1
-#define     LED_DimmerCcTypeMask 0x02
-#define     LED_DimmerCcTypeShift 1
-#define LED_PwmFrequency                        115      // 4 Bits, Bit 7-4
-#define     LED_PwmFrequencyMask 0xF0
-#define     LED_PwmFrequencyShift 4
-#define LED_PowerSupplyRelay                    116      // 1 Bit, Bit 0
-#define     LED_PowerSupplyRelayMask 0x01
-#define     LED_PowerSupplyRelayShift 0
-#define LED_PowerSupplyRelayMinVoltage          117      // uint8_t
-#define LED_PowerSupplyRelayOffDelayBase        118      // 2 Bits, Bit 7-6
-#define     LED_PowerSupplyRelayOffDelayBaseMask 0xC0
-#define     LED_PowerSupplyRelayOffDelayBaseShift 6
-#define LED_PowerSupplyRelayOffDelayTime        118      // 14 Bits, Bit 13-0
-#define     LED_PowerSupplyRelayOffDelayTimeMask 0x3FFF
-#define     LED_PowerSupplyRelayOffDelayTimeShift 0
-#define LED_PowerSupplyVoltageChangeSend        120      // 1 Bit, Bit 7
-#define     LED_PowerSupplyVoltageChangeSendMask 0x80
-#define     LED_PowerSupplyVoltageChangeSendShift 7
-#define LED_TemperatureChangeSend               120      // 1 Bit, Bit 6
-#define     LED_TemperatureChangeSendMask 0x40
-#define     LED_TemperatureChangeSendShift 6
-#define LED_PowerSupplyVoltageMinChangePercent  121      // uint8_t
-#define LED_PowerSupplyVoltageMinChangeAbsolute 122      // uint16_t
-#define LED_PowerSupplyVoltageCyclicBase        124      // 2 Bits, Bit 7-6
-#define     LED_PowerSupplyVoltageCyclicBaseMask 0xC0
-#define     LED_PowerSupplyVoltageCyclicBaseShift 6
-#define LED_PowerSupplyVoltageCyclicTime        124      // 14 Bits, Bit 13-0
-#define     LED_PowerSupplyVoltageCyclicTimeMask 0x3FFF
-#define     LED_PowerSupplyVoltageCyclicTimeShift 0
-#define LED_TemperatureMinChangePercent         126      // uint8_t
-#define LED_TemperatureMinChangeAbsolute        127      // uint8_t
-#define LED_TemperatureCyclicBase               128      // 2 Bits, Bit 7-6
-#define     LED_TemperatureCyclicBaseMask 0xC0
-#define     LED_TemperatureCyclicBaseShift 6
-#define LED_TemperatureCyclicTime               128      // 14 Bits, Bit 13-0
-#define     LED_TemperatureCyclicTimeMask 0x3FFF
-#define     LED_TemperatureCyclicTimeShift 0
-#define LED_FrontControlOutput                  130      // 1 Bit, Bit 7
-#define     LED_FrontControlOutputMask 0x80
-#define     LED_FrontControlOutputShift 7
-#define LED_FrontControlInput                   130      // 1 Bit, Bit 6
-#define     LED_FrontControlInputMask 0x40
-#define     LED_FrontControlInputShift 6
-#define LED_FrontControlManualBrightness_       131      // uint8_t
-
-// Hardware-Variante
-#define ParamLED_HardwareVariant                     ((knx.paramByte(LED_HardwareVariant) & LED_HardwareVariantMask) >> LED_HardwareVariantShift)
-// Dimmart Constant Current
-#define ParamLED_DimmerCcType                        ((bool)(knx.paramByte(LED_DimmerCcType) & LED_DimmerCcTypeMask))
-// PWM-Frequenz
-#define ParamLED_PwmFrequency                        ((knx.paramByte(LED_PwmFrequency) & LED_PwmFrequencyMask) >> LED_PwmFrequencyShift)
-// Externes Netzteil-Relais
-#define ParamLED_PowerSupplyRelay                    ((bool)(knx.paramByte(LED_PowerSupplyRelay) & LED_PowerSupplyRelayMask))
-// Dimmstart bei
-#define ParamLED_PowerSupplyRelayMinVoltage          (knx.paramByte(LED_PowerSupplyRelayMinVoltage))
-// Zeitbasis
-#define ParamLED_PowerSupplyRelayOffDelayBase        ((knx.paramByte(LED_PowerSupplyRelayOffDelayBase) & LED_PowerSupplyRelayOffDelayBaseMask) >> LED_PowerSupplyRelayOffDelayBaseShift)
-// Zeit
-#define ParamLED_PowerSupplyRelayOffDelayTime        (knx.paramWord(LED_PowerSupplyRelayOffDelayTime) & LED_PowerSupplyRelayOffDelayTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_PowerSupplyRelayOffDelayTimeMS      (paramDelay(knx.paramWord(LED_PowerSupplyRelayOffDelayTime)))
-// Netzteilspannung senden
-#define ParamLED_PowerSupplyVoltageChangeSend        ((bool)(knx.paramByte(LED_PowerSupplyVoltageChangeSend) & LED_PowerSupplyVoltageChangeSendMask))
-// Temperatur senden
-#define ParamLED_TemperatureChangeSend               ((bool)(knx.paramByte(LED_TemperatureChangeSend) & LED_TemperatureChangeSendMask))
-// Mindeständerung Prozent
-#define ParamLED_PowerSupplyVoltageMinChangePercent  (knx.paramByte(LED_PowerSupplyVoltageMinChangePercent))
-// Mindeständerung Absolut
-#define ParamLED_PowerSupplyVoltageMinChangeAbsolute (knx.paramWord(LED_PowerSupplyVoltageMinChangeAbsolute))
-// Zeitbasis
-#define ParamLED_PowerSupplyVoltageCyclicBase        ((knx.paramByte(LED_PowerSupplyVoltageCyclicBase) & LED_PowerSupplyVoltageCyclicBaseMask) >> LED_PowerSupplyVoltageCyclicBaseShift)
-// Zeit
-#define ParamLED_PowerSupplyVoltageCyclicTime        (knx.paramWord(LED_PowerSupplyVoltageCyclicTime) & LED_PowerSupplyVoltageCyclicTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_PowerSupplyVoltageCyclicTimeMS      (paramDelay(knx.paramWord(LED_PowerSupplyVoltageCyclicTime)))
-// Mindeständerung Prozent
-#define ParamLED_TemperatureMinChangePercent         (knx.paramByte(LED_TemperatureMinChangePercent))
-// Mindeständerung Absolut
-#define ParamLED_TemperatureMinChangeAbsolute        (knx.paramByte(LED_TemperatureMinChangeAbsolute))
-// Zeitbasis
-#define ParamLED_TemperatureCyclicBase               ((knx.paramByte(LED_TemperatureCyclicBase) & LED_TemperatureCyclicBaseMask) >> LED_TemperatureCyclicBaseShift)
-// Zeit
-#define ParamLED_TemperatureCyclicTime               (knx.paramWord(LED_TemperatureCyclicTime) & LED_TemperatureCyclicTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_TemperatureCyclicTimeMS             (paramDelay(knx.paramWord(LED_TemperatureCyclicTime)))
-// LED-Ausgabe aktivieren
-#define ParamLED_FrontControlOutput                  ((bool)(knx.paramByte(LED_FrontControlOutput) & LED_FrontControlOutputMask))
-// Frontbedienung aktivieren
-#define ParamLED_FrontControlInput                   ((bool)(knx.paramByte(LED_FrontControlInput) & LED_FrontControlInputMask))
-// Helligkeit bei An
-#define ParamLED_FrontControlManualBrightness_       (knx.paramByte(LED_FrontControlManualBrightness_))
-
-#define LED_KoPowerSupplyRelay 20
-#define LED_KoPowerSupplyRelayStatus 21
-#define LED_KoPowerSupplyVoltage 22
-#define LED_KoTemperature 23
-
-// Externes Netzteil-Relais
-#define KoLED_PowerSupplyRelay                    (knx.getGroupObject(LED_KoPowerSupplyRelay))
-// Externes Netzteil-Relais
-#define KoLED_PowerSupplyRelayStatus              (knx.getGroupObject(LED_KoPowerSupplyRelayStatus))
-// Netzteilspannung
-#define KoLED_PowerSupplyVoltage                  (knx.getGroupObject(LED_KoPowerSupplyVoltage))
-// Temperatur
-#define KoLED_Temperature                         (knx.getGroupObject(LED_KoTemperature))
-
-#define LED_ChannelCount 16
-
-// Parameter per channel
-#define LED_ParamBlockOffset 132
-#define LED_ParamBlockSize 7
-#define LED_ParamCalcIndex(index) (index + LED_ParamBlockOffset + _channelIndex * LED_ParamBlockSize)
-
-#define LED_CH_Lighttype                         0      // 8 Bits, Bit 7-0
-#define LED_CH_TW_Light                          1      // int8_t
-#define LED_CH_RGB_Light                         2      // int8_t
-#define LED_CH_TW_Function                       3      // 2 Bits, Bit 7-6
-#define     LED_CH_TW_FunctionMask 0xC0
-#define     LED_CH_TW_FunctionShift 6
-#define LED_CH_RGB_Function                      4      // 2 Bits, Bit 7-6
-#define     LED_CH_RGB_FunctionMask 0xC0
-#define     LED_CH_RGB_FunctionShift 6
-#define LED_CH_SC_Light                          5      // int8_t
-
-// Licht
-#define ParamLED_CH_Lighttype                        (knx.paramByte(LED_ParamCalcIndex(LED_CH_Lighttype)))
-// TW Licht
-#define ParamLED_CH_TW_Light                         ((int8_t)knx.paramByte(LED_ParamCalcIndex(LED_CH_TW_Light)))
-// RGB Licht
-#define ParamLED_CH_RGB_Light                        ((int8_t)knx.paramByte(LED_ParamCalcIndex(LED_CH_RGB_Light)))
-// Licht
-#define ParamLED_CH_TW_Function                      ((knx.paramByte(LED_ParamCalcIndex(LED_CH_TW_Function)) & LED_CH_TW_FunctionMask) >> LED_CH_TW_FunctionShift)
-// Licht
-#define ParamLED_CH_RGB_Function                     ((knx.paramByte(LED_ParamCalcIndex(LED_CH_RGB_Function)) & LED_CH_RGB_FunctionMask) >> LED_CH_RGB_FunctionShift)
-// Licht
-#define ParamLED_CH_SC_Light                         ((int8_t)knx.paramByte(LED_ParamCalcIndex(LED_CH_SC_Light)))
-
-#define LED_SC_ChannelCount 16
-
-// Parameter per channel
-#define LED_SC_ParamBlockOffset 244
-#define LED_SC_ParamBlockSize 65
-#define LED_SC_ParamCalcIndex(index) (index + LED_SC_ParamBlockOffset + _channelIndex * LED_SC_ParamBlockSize)
-
-#define LED_SC_ChLightDimmDayOnTime                 0      // uint16_t
-#define LED_SC_ChLightDimmDayOffTime                2      // uint16_t
-#define LED_SC_ChLightDimmNightOnTime               4      // uint16_t
-#define LED_SC_ChLightDimmNightOffTime              6      // uint16_t
-#define LED_SC_ChLightDimmRelTime                   8      // uint16_t
-#define LED_SC_ChBrightnessMin                     10      // uint8_t
-#define LED_SC_ChBrightnessMaxDay                  11      // uint8_t
-#define LED_SC_ChBrightnessMaxNight                12      // uint8_t
-#define LED_SC_ChDimCurve                          13      // 3 Bits, Bit 7-5
-#define     LED_SC_ChDimCurveMask 0xE0
-#define     LED_SC_ChDimCurveShift 5
-#define LED_SC_ChStartupBehavior                   13      // 2 Bits, Bit 4-3
-#define     LED_SC_ChStartupBehaviorMask 0x18
-#define     LED_SC_ChStartupBehaviorShift 3
-#define LED_SC_ChStatusOnOffSend                   14      // 1 Bit, Bit 7
-#define     LED_SC_ChStatusOnOffSendMask 0x80
-#define     LED_SC_ChStatusOnOffSendShift 7
-#define LED_SC_ChStatusBrightnessSend              14      // 1 Bit, Bit 6
-#define     LED_SC_ChStatusBrightnessSendMask 0x40
-#define     LED_SC_ChStatusBrightnessSendShift 6
-#define LED_SC_ChStatusOnOffBase                   15      // 2 Bits, Bit 7-6
-#define     LED_SC_ChStatusOnOffBaseMask 0xC0
-#define     LED_SC_ChStatusOnOffBaseShift 6
-#define LED_SC_ChStatusOnOffTime                   15      // 14 Bits, Bit 13-0
-#define     LED_SC_ChStatusOnOffTimeMask 0x3FFF
-#define     LED_SC_ChStatusOnOffTimeShift 0
-#define LED_SC_ChStatusBrightnessMinChangePercent  17      // uint8_t
-#define LED_SC_ChStatusBrightnessMinChangeAbsolute 18      // uint8_t
-#define LED_SC_ChStatusBrightnessBase              19      // 2 Bits, Bit 7-6
-#define     LED_SC_ChStatusBrightnessBaseMask 0xC0
-#define     LED_SC_ChStatusBrightnessBaseShift 6
-#define LED_SC_ChStatusBrightnessTime              19      // 14 Bits, Bit 13-0
-#define     LED_SC_ChStatusBrightnessTimeMask 0x3FFF
-#define     LED_SC_ChStatusBrightnessTimeShift 0
-#define LED_SC_ChStairCaseActive                   21      // 1 Bit, Bit 7
-#define     LED_SC_ChStairCaseActiveMask 0x80
-#define     LED_SC_ChStairCaseActiveShift 7
-#define LED_SC_ChStairCaseTrigger                  21      // 1 Bit, Bit 6
-#define     LED_SC_ChStairCaseTriggerMask 0x40
-#define     LED_SC_ChStairCaseTriggerShift 6
-#define LED_SC_ChStairCaseBase                     22      // 2 Bits, Bit 7-6
-#define     LED_SC_ChStairCaseBaseMask 0xC0
-#define     LED_SC_ChStairCaseBaseShift 6
-#define LED_SC_ChStairCaseTime                     22      // 14 Bits, Bit 13-0
-#define     LED_SC_ChStairCaseTimeMask 0x3FFF
-#define     LED_SC_ChStairCaseTimeShift 0
-#define LED_SC_ChScenesActive                      24      // 1 Bit, Bit 7
-#define     LED_SC_ChScenesActiveMask 0x80
-#define     LED_SC_ChScenesActiveShift 7
-#define LED_SC_ChScenesDisableNightSw              24      // 1 Bit, Bit 6
-#define     LED_SC_ChScenesDisableNightSwMask 0x40
-#define     LED_SC_ChScenesDisableNightSwShift 6
-#define LED_SC_ChSceneA_Type                       25      // 3 Bits, Bit 7-5
-#define     LED_SC_ChSceneA_TypeMask 0xE0
-#define     LED_SC_ChSceneA_TypeShift 5
-#define LED_SC_ChSceneA_ValueType                  25      // 3 Bits, Bit 4-2
-#define     LED_SC_ChSceneA_ValueTypeMask 0x1C
-#define     LED_SC_ChSceneA_ValueTypeShift 2
-#define LED_SC_ChSceneA_Lockobject                 25      // 1 Bit, Bit 1
-#define     LED_SC_ChSceneA_LockobjectMask 0x02
-#define     LED_SC_ChSceneA_LockobjectShift 1
-#define LED_SC_ChSceneA_LockobjectFunc             25      // 2 Bits, Bit 0--1
-#define LED_SC_ChSceneA_AllowSave                  26      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneA_AllowSaveMask 0x80
-#define     LED_SC_ChSceneA_AllowSaveShift 7
-#define LED_SC_ChSceneA_Number                     26      // 7 Bits, Bit 6-0
-#define     LED_SC_ChSceneA_NumberMask 0x7F
-#define     LED_SC_ChSceneA_NumberShift 0
-#define LED_SC_ChSceneA_Function                   27      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneA_FunctionMask 0x80
-#define     LED_SC_ChSceneA_FunctionShift 7
-#define LED_SC_ChSceneA_Sequence                   27      // 2 Bits, Bit 7-6
-#define     LED_SC_ChSceneA_SequenceMask 0xC0
-#define     LED_SC_ChSceneA_SequenceShift 6
-#define LED_SC_ChSceneA_Brightness                 27      // uint8_t
-#define LED_SC_ChSceneB_Type                       30      // 3 Bits, Bit 7-5
-#define     LED_SC_ChSceneB_TypeMask 0xE0
-#define     LED_SC_ChSceneB_TypeShift 5
-#define LED_SC_ChSceneB_ValueType                  30      // 3 Bits, Bit 4-2
-#define     LED_SC_ChSceneB_ValueTypeMask 0x1C
-#define     LED_SC_ChSceneB_ValueTypeShift 2
-#define LED_SC_ChSceneB_Lockobject                 30      // 1 Bit, Bit 1
-#define     LED_SC_ChSceneB_LockobjectMask 0x02
-#define     LED_SC_ChSceneB_LockobjectShift 1
-#define LED_SC_ChSceneB_LockobjectFunc             30      // 2 Bits, Bit 0--1
-#define LED_SC_ChSceneB_AllowSave                  31      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneB_AllowSaveMask 0x80
-#define     LED_SC_ChSceneB_AllowSaveShift 7
-#define LED_SC_ChSceneB_Number                     31      // 7 Bits, Bit 6-0
-#define     LED_SC_ChSceneB_NumberMask 0x7F
-#define     LED_SC_ChSceneB_NumberShift 0
-#define LED_SC_ChSceneB_Function                   32      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneB_FunctionMask 0x80
-#define     LED_SC_ChSceneB_FunctionShift 7
-#define LED_SC_ChSceneB_Sequence                   32      // 2 Bits, Bit 7-6
-#define     LED_SC_ChSceneB_SequenceMask 0xC0
-#define     LED_SC_ChSceneB_SequenceShift 6
-#define LED_SC_ChSceneB_Brightness                 32      // uint8_t
-#define LED_SC_ChSceneC_Type                       35      // 3 Bits, Bit 7-5
-#define     LED_SC_ChSceneC_TypeMask 0xE0
-#define     LED_SC_ChSceneC_TypeShift 5
-#define LED_SC_ChSceneC_ValueType                  35      // 3 Bits, Bit 4-2
-#define     LED_SC_ChSceneC_ValueTypeMask 0x1C
-#define     LED_SC_ChSceneC_ValueTypeShift 2
-#define LED_SC_ChSceneC_Lockobject                 35      // 1 Bit, Bit 1
-#define     LED_SC_ChSceneC_LockobjectMask 0x02
-#define     LED_SC_ChSceneC_LockobjectShift 1
-#define LED_SC_ChSceneC_LockobjectFunc             35      // 2 Bits, Bit 0--1
-#define LED_SC_ChSceneC_AllowSave                  36      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneC_AllowSaveMask 0x80
-#define     LED_SC_ChSceneC_AllowSaveShift 7
-#define LED_SC_ChSceneC_Number                     36      // 7 Bits, Bit 6-0
-#define     LED_SC_ChSceneC_NumberMask 0x7F
-#define     LED_SC_ChSceneC_NumberShift 0
-#define LED_SC_ChSceneC_Function                   37      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneC_FunctionMask 0x80
-#define     LED_SC_ChSceneC_FunctionShift 7
-#define LED_SC_ChSceneC_Sequence                   37      // 2 Bits, Bit 7-6
-#define     LED_SC_ChSceneC_SequenceMask 0xC0
-#define     LED_SC_ChSceneC_SequenceShift 6
-#define LED_SC_ChSceneC_Brightness                 37      // uint8_t
-#define LED_SC_ChSceneD_Type                       40      // 3 Bits, Bit 7-5
-#define     LED_SC_ChSceneD_TypeMask 0xE0
-#define     LED_SC_ChSceneD_TypeShift 5
-#define LED_SC_ChSceneD_ValueType                  40      // 3 Bits, Bit 4-2
-#define     LED_SC_ChSceneD_ValueTypeMask 0x1C
-#define     LED_SC_ChSceneD_ValueTypeShift 2
-#define LED_SC_ChSceneD_Lockobject                 40      // 1 Bit, Bit 1
-#define     LED_SC_ChSceneD_LockobjectMask 0x02
-#define     LED_SC_ChSceneD_LockobjectShift 1
-#define LED_SC_ChSceneD_LockobjectFunc             40      // 2 Bits, Bit 0--1
-#define LED_SC_ChSceneD_AllowSave                  41      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneD_AllowSaveMask 0x80
-#define     LED_SC_ChSceneD_AllowSaveShift 7
-#define LED_SC_ChSceneD_Number                     41      // 7 Bits, Bit 6-0
-#define     LED_SC_ChSceneD_NumberMask 0x7F
-#define     LED_SC_ChSceneD_NumberShift 0
-#define LED_SC_ChSceneD_Function                   42      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneD_FunctionMask 0x80
-#define     LED_SC_ChSceneD_FunctionShift 7
-#define LED_SC_ChSceneD_Sequence                   42      // 2 Bits, Bit 7-6
-#define     LED_SC_ChSceneD_SequenceMask 0xC0
-#define     LED_SC_ChSceneD_SequenceShift 6
-#define LED_SC_ChSceneD_Brightness                 42      // uint8_t
-#define LED_SC_ChSceneE_Type                       45      // 3 Bits, Bit 7-5
-#define     LED_SC_ChSceneE_TypeMask 0xE0
-#define     LED_SC_ChSceneE_TypeShift 5
-#define LED_SC_ChSceneE_ValueType                  45      // 3 Bits, Bit 4-2
-#define     LED_SC_ChSceneE_ValueTypeMask 0x1C
-#define     LED_SC_ChSceneE_ValueTypeShift 2
-#define LED_SC_ChSceneE_Lockobject                 45      // 1 Bit, Bit 1
-#define     LED_SC_ChSceneE_LockobjectMask 0x02
-#define     LED_SC_ChSceneE_LockobjectShift 1
-#define LED_SC_ChSceneE_LockobjectFunc             45      // 2 Bits, Bit 0--1
-#define LED_SC_ChSceneE_AllowSave                  46      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneE_AllowSaveMask 0x80
-#define     LED_SC_ChSceneE_AllowSaveShift 7
-#define LED_SC_ChSceneE_Number                     46      // 7 Bits, Bit 6-0
-#define     LED_SC_ChSceneE_NumberMask 0x7F
-#define     LED_SC_ChSceneE_NumberShift 0
-#define LED_SC_ChSceneE_Function                   47      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneE_FunctionMask 0x80
-#define     LED_SC_ChSceneE_FunctionShift 7
-#define LED_SC_ChSceneE_Sequence                   47      // 2 Bits, Bit 7-6
-#define     LED_SC_ChSceneE_SequenceMask 0xC0
-#define     LED_SC_ChSceneE_SequenceShift 6
-#define LED_SC_ChSceneE_Brightness                 47      // uint8_t
-#define LED_SC_ChSceneF_Type                       50      // 3 Bits, Bit 7-5
-#define     LED_SC_ChSceneF_TypeMask 0xE0
-#define     LED_SC_ChSceneF_TypeShift 5
-#define LED_SC_ChSceneF_ValueType                  50      // 3 Bits, Bit 4-2
-#define     LED_SC_ChSceneF_ValueTypeMask 0x1C
-#define     LED_SC_ChSceneF_ValueTypeShift 2
-#define LED_SC_ChSceneF_Lockobject                 50      // 1 Bit, Bit 1
-#define     LED_SC_ChSceneF_LockobjectMask 0x02
-#define     LED_SC_ChSceneF_LockobjectShift 1
-#define LED_SC_ChSceneF_LockobjectFunc             50      // 2 Bits, Bit 0--1
-#define LED_SC_ChSceneF_AllowSave                  51      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneF_AllowSaveMask 0x80
-#define     LED_SC_ChSceneF_AllowSaveShift 7
-#define LED_SC_ChSceneF_Number                     51      // 7 Bits, Bit 6-0
-#define     LED_SC_ChSceneF_NumberMask 0x7F
-#define     LED_SC_ChSceneF_NumberShift 0
-#define LED_SC_ChSceneF_Function                   52      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneF_FunctionMask 0x80
-#define     LED_SC_ChSceneF_FunctionShift 7
-#define LED_SC_ChSceneF_Sequence                   52      // 2 Bits, Bit 7-6
-#define     LED_SC_ChSceneF_SequenceMask 0xC0
-#define     LED_SC_ChSceneF_SequenceShift 6
-#define LED_SC_ChSceneF_Brightness                 52      // uint8_t
-#define LED_SC_ChSceneG_Type                       55      // 3 Bits, Bit 7-5
-#define     LED_SC_ChSceneG_TypeMask 0xE0
-#define     LED_SC_ChSceneG_TypeShift 5
-#define LED_SC_ChSceneG_ValueType                  55      // 3 Bits, Bit 4-2
-#define     LED_SC_ChSceneG_ValueTypeMask 0x1C
-#define     LED_SC_ChSceneG_ValueTypeShift 2
-#define LED_SC_ChSceneG_Lockobject                 55      // 1 Bit, Bit 1
-#define     LED_SC_ChSceneG_LockobjectMask 0x02
-#define     LED_SC_ChSceneG_LockobjectShift 1
-#define LED_SC_ChSceneG_LockobjectFunc             55      // 2 Bits, Bit 0--1
-#define LED_SC_ChSceneG_AllowSave                  56      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneG_AllowSaveMask 0x80
-#define     LED_SC_ChSceneG_AllowSaveShift 7
-#define LED_SC_ChSceneG_Number                     56      // 7 Bits, Bit 6-0
-#define     LED_SC_ChSceneG_NumberMask 0x7F
-#define     LED_SC_ChSceneG_NumberShift 0
-#define LED_SC_ChSceneG_Function                   57      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneG_FunctionMask 0x80
-#define     LED_SC_ChSceneG_FunctionShift 7
-#define LED_SC_ChSceneG_Sequence                   57      // 2 Bits, Bit 7-6
-#define     LED_SC_ChSceneG_SequenceMask 0xC0
-#define     LED_SC_ChSceneG_SequenceShift 6
-#define LED_SC_ChSceneG_Brightness                 57      // uint8_t
-#define LED_SC_ChSceneH_Type                       60      // 3 Bits, Bit 7-5
-#define     LED_SC_ChSceneH_TypeMask 0xE0
-#define     LED_SC_ChSceneH_TypeShift 5
-#define LED_SC_ChSceneH_ValueType                  60      // 3 Bits, Bit 4-2
-#define     LED_SC_ChSceneH_ValueTypeMask 0x1C
-#define     LED_SC_ChSceneH_ValueTypeShift 2
-#define LED_SC_ChSceneH_Lockobject                 60      // 1 Bit, Bit 1
-#define     LED_SC_ChSceneH_LockobjectMask 0x02
-#define     LED_SC_ChSceneH_LockobjectShift 1
-#define LED_SC_ChSceneH_LockobjectFunc             60      // 2 Bits, Bit 0--1
-#define LED_SC_ChSceneH_AllowSave                  61      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneH_AllowSaveMask 0x80
-#define     LED_SC_ChSceneH_AllowSaveShift 7
-#define LED_SC_ChSceneH_Number                     61      // 7 Bits, Bit 6-0
-#define     LED_SC_ChSceneH_NumberMask 0x7F
-#define     LED_SC_ChSceneH_NumberShift 0
-#define LED_SC_ChSceneH_Function                   62      // 1 Bit, Bit 7
-#define     LED_SC_ChSceneH_FunctionMask 0x80
-#define     LED_SC_ChSceneH_FunctionShift 7
-#define LED_SC_ChSceneH_Sequence                   62      // 2 Bits, Bit 7-6
-#define     LED_SC_ChSceneH_SequenceMask 0xC0
-#define     LED_SC_ChSceneH_SequenceShift 6
-#define LED_SC_ChSceneH_Brightness                 62      // uint8_t
-
-// Dimmzeit Tag An
-#define ParamLED_SC_ChLightDimmDayOnTime                (knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChLightDimmDayOnTime)))
-// Dimmzeit Tag Aus
-#define ParamLED_SC_ChLightDimmDayOffTime               (knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChLightDimmDayOffTime)))
-// Dimmzeit Nacht An
-#define ParamLED_SC_ChLightDimmNightOnTime              (knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChLightDimmNightOnTime)))
-// Dimmzeit Nacht Aus
-#define ParamLED_SC_ChLightDimmNightOffTime             (knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChLightDimmNightOffTime)))
-// Dimmzeit Relativ
-#define ParamLED_SC_ChLightDimmRelTime                  (knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChLightDimmRelTime)))
-// Helligkeit min.
-#define ParamLED_SC_ChBrightnessMin                     (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChBrightnessMin)))
-// Helligkeit max. (Tag)
-#define ParamLED_SC_ChBrightnessMaxDay                  (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChBrightnessMaxDay)))
-// Helligkeit max. (Nacht)
-#define ParamLED_SC_ChBrightnessMaxNight                (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChBrightnessMaxNight)))
-// Dimmkurve
-#define ParamLED_SC_ChDimCurve                          ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChDimCurve)) & LED_SC_ChDimCurveMask) >> LED_SC_ChDimCurveShift)
-// Einschaltverhalten
-#define ParamLED_SC_ChStartupBehavior                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStartupBehavior)) & LED_SC_ChStartupBehaviorMask) >> LED_SC_ChStartupBehaviorShift)
-// Status Ein/Aus senden
-#define ParamLED_SC_ChStatusOnOffSend                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStatusOnOffSend)) & LED_SC_ChStatusOnOffSendMask))
-// Status Helligkeit senden
-#define ParamLED_SC_ChStatusBrightnessSend              ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStatusBrightnessSend)) & LED_SC_ChStatusBrightnessSendMask))
-// Zeitbasis
-#define ParamLED_SC_ChStatusOnOffBase                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStatusOnOffBase)) & LED_SC_ChStatusOnOffBaseMask) >> LED_SC_ChStatusOnOffBaseShift)
-// Zeit
-#define ParamLED_SC_ChStatusOnOffTime                   (knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChStatusOnOffTime)) & LED_SC_ChStatusOnOffTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_SC_ChStatusOnOffTimeMS                 (paramDelay(knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChStatusOnOffTime))))
-// Mindeständerung relativ
-#define ParamLED_SC_ChStatusBrightnessMinChangePercent  (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStatusBrightnessMinChangePercent)))
-// Mindeständerung absolut
-#define ParamLED_SC_ChStatusBrightnessMinChangeAbsolute (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStatusBrightnessMinChangeAbsolute)))
-// Zeitbasis
-#define ParamLED_SC_ChStatusBrightnessBase              ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStatusBrightnessBase)) & LED_SC_ChStatusBrightnessBaseMask) >> LED_SC_ChStatusBrightnessBaseShift)
-// Zeit
-#define ParamLED_SC_ChStatusBrightnessTime              (knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChStatusBrightnessTime)) & LED_SC_ChStatusBrightnessTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_SC_ChStatusBrightnessTimeMS            (paramDelay(knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChStatusBrightnessTime))))
-// Treppenlichtfunktion
-#define ParamLED_SC_ChStairCaseActive                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStairCaseActive)) & LED_SC_ChStairCaseActiveMask))
-// Treppenlicht Trigger
-#define ParamLED_SC_ChStairCaseTrigger                  ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStairCaseTrigger)) & LED_SC_ChStairCaseTriggerMask))
-// Zeitbasis
-#define ParamLED_SC_ChStairCaseBase                     ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChStairCaseBase)) & LED_SC_ChStairCaseBaseMask) >> LED_SC_ChStairCaseBaseShift)
-// Zeit
-#define ParamLED_SC_ChStairCaseTime                     (knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChStairCaseTime)) & LED_SC_ChStairCaseTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_SC_ChStairCaseTimeMS                   (paramDelay(knx.paramWord(LED_SC_ParamCalcIndex(LED_SC_ChStairCaseTime))))
-// Szenen
-#define ParamLED_SC_ChScenesActive                      ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChScenesActive)) & LED_SC_ChScenesActiveMask))
-// Deaktivierung bei Nachtumschaltung
-#define ParamLED_SC_ChScenesDisableNightSw              ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChScenesDisableNightSw)) & LED_SC_ChScenesDisableNightSwMask))
-// Typ
-#define ParamLED_SC_ChSceneA_Type                       ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneA_Type)) & LED_SC_ChSceneA_TypeMask) >> LED_SC_ChSceneA_TypeShift)
-// Typ
-#define ParamLED_SC_ChSceneA_ValueType                  ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneA_ValueType)) & LED_SC_ChSceneA_ValueTypeMask) >> LED_SC_ChSceneA_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_SC_ChSceneA_Lockobject                 ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneA_Lockobject)) & LED_SC_ChSceneA_LockobjectMask))
-// Sperren
-#define ParamLED_SC_ChSceneA_LockobjectFunc             (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneA_LockobjectFunc)))
-// Speichern
-#define ParamLED_SC_ChSceneA_AllowSave                  ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneA_AllowSave)) & LED_SC_ChSceneA_AllowSaveMask))
-// Typ
-#define ParamLED_SC_ChSceneA_Number                     (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneA_Number)) & LED_SC_ChSceneA_NumberMask)
-// Funktion
-#define ParamLED_SC_ChSceneA_Function                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneA_Function)) & LED_SC_ChSceneA_FunctionMask))
-// Ablauf
-#define ParamLED_SC_ChSceneA_Sequence                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneA_Sequence)) & LED_SC_ChSceneA_SequenceMask) >> LED_SC_ChSceneA_SequenceShift)
-// Helligkeit
-#define ParamLED_SC_ChSceneA_Brightness                 (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneA_Brightness)))
-// Typ
-#define ParamLED_SC_ChSceneB_Type                       ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneB_Type)) & LED_SC_ChSceneB_TypeMask) >> LED_SC_ChSceneB_TypeShift)
-// Typ
-#define ParamLED_SC_ChSceneB_ValueType                  ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneB_ValueType)) & LED_SC_ChSceneB_ValueTypeMask) >> LED_SC_ChSceneB_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_SC_ChSceneB_Lockobject                 ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneB_Lockobject)) & LED_SC_ChSceneB_LockobjectMask))
-// Sperren
-#define ParamLED_SC_ChSceneB_LockobjectFunc             (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneB_LockobjectFunc)))
-// Speichern
-#define ParamLED_SC_ChSceneB_AllowSave                  ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneB_AllowSave)) & LED_SC_ChSceneB_AllowSaveMask))
-// Typ
-#define ParamLED_SC_ChSceneB_Number                     (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneB_Number)) & LED_SC_ChSceneB_NumberMask)
-// Funktion
-#define ParamLED_SC_ChSceneB_Function                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneB_Function)) & LED_SC_ChSceneB_FunctionMask))
-// Ablauf
-#define ParamLED_SC_ChSceneB_Sequence                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneB_Sequence)) & LED_SC_ChSceneB_SequenceMask) >> LED_SC_ChSceneB_SequenceShift)
-// Helligkeit
-#define ParamLED_SC_ChSceneB_Brightness                 (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneB_Brightness)))
-// Typ
-#define ParamLED_SC_ChSceneC_Type                       ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneC_Type)) & LED_SC_ChSceneC_TypeMask) >> LED_SC_ChSceneC_TypeShift)
-// Typ
-#define ParamLED_SC_ChSceneC_ValueType                  ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneC_ValueType)) & LED_SC_ChSceneC_ValueTypeMask) >> LED_SC_ChSceneC_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_SC_ChSceneC_Lockobject                 ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneC_Lockobject)) & LED_SC_ChSceneC_LockobjectMask))
-// Sperren
-#define ParamLED_SC_ChSceneC_LockobjectFunc             (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneC_LockobjectFunc)))
-// Speichern
-#define ParamLED_SC_ChSceneC_AllowSave                  ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneC_AllowSave)) & LED_SC_ChSceneC_AllowSaveMask))
-// Typ
-#define ParamLED_SC_ChSceneC_Number                     (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneC_Number)) & LED_SC_ChSceneC_NumberMask)
-// Funktion
-#define ParamLED_SC_ChSceneC_Function                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneC_Function)) & LED_SC_ChSceneC_FunctionMask))
-// Ablauf
-#define ParamLED_SC_ChSceneC_Sequence                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneC_Sequence)) & LED_SC_ChSceneC_SequenceMask) >> LED_SC_ChSceneC_SequenceShift)
-// Helligkeit
-#define ParamLED_SC_ChSceneC_Brightness                 (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneC_Brightness)))
-// Typ
-#define ParamLED_SC_ChSceneD_Type                       ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneD_Type)) & LED_SC_ChSceneD_TypeMask) >> LED_SC_ChSceneD_TypeShift)
-// Typ
-#define ParamLED_SC_ChSceneD_ValueType                  ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneD_ValueType)) & LED_SC_ChSceneD_ValueTypeMask) >> LED_SC_ChSceneD_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_SC_ChSceneD_Lockobject                 ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneD_Lockobject)) & LED_SC_ChSceneD_LockobjectMask))
-// Sperren
-#define ParamLED_SC_ChSceneD_LockobjectFunc             (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneD_LockobjectFunc)))
-// Speichern
-#define ParamLED_SC_ChSceneD_AllowSave                  ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneD_AllowSave)) & LED_SC_ChSceneD_AllowSaveMask))
-// Typ
-#define ParamLED_SC_ChSceneD_Number                     (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneD_Number)) & LED_SC_ChSceneD_NumberMask)
-// Funktion
-#define ParamLED_SC_ChSceneD_Function                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneD_Function)) & LED_SC_ChSceneD_FunctionMask))
-// Ablauf
-#define ParamLED_SC_ChSceneD_Sequence                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneD_Sequence)) & LED_SC_ChSceneD_SequenceMask) >> LED_SC_ChSceneD_SequenceShift)
-// Helligkeit
-#define ParamLED_SC_ChSceneD_Brightness                 (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneD_Brightness)))
-// Typ
-#define ParamLED_SC_ChSceneE_Type                       ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneE_Type)) & LED_SC_ChSceneE_TypeMask) >> LED_SC_ChSceneE_TypeShift)
-// Typ
-#define ParamLED_SC_ChSceneE_ValueType                  ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneE_ValueType)) & LED_SC_ChSceneE_ValueTypeMask) >> LED_SC_ChSceneE_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_SC_ChSceneE_Lockobject                 ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneE_Lockobject)) & LED_SC_ChSceneE_LockobjectMask))
-// Sperren
-#define ParamLED_SC_ChSceneE_LockobjectFunc             (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneE_LockobjectFunc)))
-// Speichern
-#define ParamLED_SC_ChSceneE_AllowSave                  ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneE_AllowSave)) & LED_SC_ChSceneE_AllowSaveMask))
-// Typ
-#define ParamLED_SC_ChSceneE_Number                     (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneE_Number)) & LED_SC_ChSceneE_NumberMask)
-// Funktion
-#define ParamLED_SC_ChSceneE_Function                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneE_Function)) & LED_SC_ChSceneE_FunctionMask))
-// Ablauf
-#define ParamLED_SC_ChSceneE_Sequence                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneE_Sequence)) & LED_SC_ChSceneE_SequenceMask) >> LED_SC_ChSceneE_SequenceShift)
-// Helligkeit
-#define ParamLED_SC_ChSceneE_Brightness                 (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneE_Brightness)))
-// Typ
-#define ParamLED_SC_ChSceneF_Type                       ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneF_Type)) & LED_SC_ChSceneF_TypeMask) >> LED_SC_ChSceneF_TypeShift)
-// Typ
-#define ParamLED_SC_ChSceneF_ValueType                  ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneF_ValueType)) & LED_SC_ChSceneF_ValueTypeMask) >> LED_SC_ChSceneF_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_SC_ChSceneF_Lockobject                 ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneF_Lockobject)) & LED_SC_ChSceneF_LockobjectMask))
-// Sperren
-#define ParamLED_SC_ChSceneF_LockobjectFunc             (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneF_LockobjectFunc)))
-// Speichern
-#define ParamLED_SC_ChSceneF_AllowSave                  ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneF_AllowSave)) & LED_SC_ChSceneF_AllowSaveMask))
-// Typ
-#define ParamLED_SC_ChSceneF_Number                     (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneF_Number)) & LED_SC_ChSceneF_NumberMask)
-// Funktion
-#define ParamLED_SC_ChSceneF_Function                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneF_Function)) & LED_SC_ChSceneF_FunctionMask))
-// Ablauf
-#define ParamLED_SC_ChSceneF_Sequence                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneF_Sequence)) & LED_SC_ChSceneF_SequenceMask) >> LED_SC_ChSceneF_SequenceShift)
-// Helligkeit
-#define ParamLED_SC_ChSceneF_Brightness                 (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneF_Brightness)))
-// Typ
-#define ParamLED_SC_ChSceneG_Type                       ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneG_Type)) & LED_SC_ChSceneG_TypeMask) >> LED_SC_ChSceneG_TypeShift)
-// Typ
-#define ParamLED_SC_ChSceneG_ValueType                  ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneG_ValueType)) & LED_SC_ChSceneG_ValueTypeMask) >> LED_SC_ChSceneG_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_SC_ChSceneG_Lockobject                 ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneG_Lockobject)) & LED_SC_ChSceneG_LockobjectMask))
-// Sperren
-#define ParamLED_SC_ChSceneG_LockobjectFunc             (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneG_LockobjectFunc)))
-// Speichern
-#define ParamLED_SC_ChSceneG_AllowSave                  ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneG_AllowSave)) & LED_SC_ChSceneG_AllowSaveMask))
-// Typ
-#define ParamLED_SC_ChSceneG_Number                     (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneG_Number)) & LED_SC_ChSceneG_NumberMask)
-// Funktion
-#define ParamLED_SC_ChSceneG_Function                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneG_Function)) & LED_SC_ChSceneG_FunctionMask))
-// Ablauf
-#define ParamLED_SC_ChSceneG_Sequence                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneG_Sequence)) & LED_SC_ChSceneG_SequenceMask) >> LED_SC_ChSceneG_SequenceShift)
-// Helligkeit
-#define ParamLED_SC_ChSceneG_Brightness                 (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneG_Brightness)))
-// Typ
-#define ParamLED_SC_ChSceneH_Type                       ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneH_Type)) & LED_SC_ChSceneH_TypeMask) >> LED_SC_ChSceneH_TypeShift)
-// Typ
-#define ParamLED_SC_ChSceneH_ValueType                  ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneH_ValueType)) & LED_SC_ChSceneH_ValueTypeMask) >> LED_SC_ChSceneH_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_SC_ChSceneH_Lockobject                 ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneH_Lockobject)) & LED_SC_ChSceneH_LockobjectMask))
-// Sperren
-#define ParamLED_SC_ChSceneH_LockobjectFunc             (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneH_LockobjectFunc)))
-// Speichern
-#define ParamLED_SC_ChSceneH_AllowSave                  ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneH_AllowSave)) & LED_SC_ChSceneH_AllowSaveMask))
-// Typ
-#define ParamLED_SC_ChSceneH_Number                     (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneH_Number)) & LED_SC_ChSceneH_NumberMask)
-// Funktion
-#define ParamLED_SC_ChSceneH_Function                   ((bool)(knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneH_Function)) & LED_SC_ChSceneH_FunctionMask))
-// Ablauf
-#define ParamLED_SC_ChSceneH_Sequence                   ((knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneH_Sequence)) & LED_SC_ChSceneH_SequenceMask) >> LED_SC_ChSceneH_SequenceShift)
-// Helligkeit
-#define ParamLED_SC_ChSceneH_Brightness                 (knx.paramByte(LED_SC_ParamCalcIndex(LED_SC_ChSceneH_Brightness)))
-
-// deprecated
-#define LED_SC_KoOffset 30
-
-// Communication objects per channel (multiple occurrence)
-#define LED_SC_KoBlockOffset 30
-#define LED_SC_KoBlockSize 10
-
-#define LED_SC_KoCalcNumber(index) (index + LED_SC_KoBlockOffset + _channelIndex * LED_SC_KoBlockSize)
-#define LED_SC_KoCalcIndex(number) ((number >= LED_SC_KoCalcNumber(0) && number < LED_SC_KoCalcNumber(LED_SC_KoBlockSize)) ? (number - LED_SC_KoBlockOffset) % LED_SC_KoBlockSize : -1)
-#define LED_SC_KoCalcChannel(number) ((number >= LED_SC_KoBlockOffset && number < LED_SC_KoBlockOffset + LED_SC_ChannelCount * LED_SC_KoBlockSize) ? (number - LED_SC_KoBlockOffset) / LED_SC_KoBlockSize : -1)
-
-#define LED_SC_KoChSwitch 0
-#define LED_SC_KoChSwitchNoDim 1
-#define LED_SC_KoChStateOnOff 2
-#define LED_SC_KoChLocking 3
-#define LED_SC_KoChStateLocking 4
-#define LED_SC_KoChBrightness 5
-#define LED_SC_KoChBrightnessRel 6
-#define LED_SC_KoChBrightnessStatus 7
-#define LED_SC_KoChNight 8
-#define LED_SC_KoChScene 9
-
-// Schalten
-#define KoLED_SC_ChSwitch                            (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChSwitch)))
-// Schalten Sofort
-#define KoLED_SC_ChSwitchNoDim                       (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChSwitchNoDim)))
-// Status Ein/Aus
-#define KoLED_SC_ChStateOnOff                        (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChStateOnOff)))
-// Sperren
-#define KoLED_SC_ChLocking                           (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChLocking)))
-// Sperren Status
-#define KoLED_SC_ChStateLocking                      (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChStateLocking)))
-// Helligkeit
-#define KoLED_SC_ChBrightness                        (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChBrightness)))
-// Helligkeit Relativ
-#define KoLED_SC_ChBrightnessRel                     (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChBrightnessRel)))
-// Helligkeit Status
-#define KoLED_SC_ChBrightnessStatus                  (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChBrightnessStatus)))
-// Nacht
-#define KoLED_SC_ChNight                             (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChNight)))
-// Szene
-#define KoLED_SC_ChScene                             (knx.getGroupObject(LED_SC_KoCalcNumber(LED_SC_KoChScene)))
-
-#define LED_TW_ChannelCount 8
-
-// Parameter per channel
-#define LED_TW_ParamBlockOffset 1284
-#define LED_TW_ParamBlockSize 78
-#define LED_TW_ParamCalcIndex(index) (index + LED_TW_ParamBlockOffset + _channelIndex * LED_TW_ParamBlockSize)
-
-#define LED_TW_ChLightDimmDayOnTime                 0      // uint16_t
-#define LED_TW_ChLightDimmDayOffTime                2      // uint16_t
-#define LED_TW_ChLightDimmNightOnTime               4      // uint16_t
-#define LED_TW_ChLightDimmNightOffTime              6      // uint16_t
-#define LED_TW_ChLightDimmRelTime                   8      // uint16_t
-#define LED_TW_ChBrightnessMin                     10      // uint8_t
-#define LED_TW_ChBrightnessMaxDay                  11      // uint8_t
-#define LED_TW_ChBrightnessMaxNight                12      // uint8_t
-#define LED_TW_ChDimCurve                          13      // 3 Bits, Bit 7-5
-#define     LED_TW_ChDimCurveMask 0xE0
-#define     LED_TW_ChDimCurveShift 5
-#define LED_TW_ChStartupBehavior                   13      // 2 Bits, Bit 4-3
-#define     LED_TW_ChStartupBehaviorMask 0x18
-#define     LED_TW_ChStartupBehaviorShift 3
-#define LED_TW_ChStatusOnOffSend                   14      // 1 Bit, Bit 7
-#define     LED_TW_ChStatusOnOffSendMask 0x80
-#define     LED_TW_ChStatusOnOffSendShift 7
-#define LED_TW_ChStatusBrightnessSend              14      // 1 Bit, Bit 6
-#define     LED_TW_ChStatusBrightnessSendMask 0x40
-#define     LED_TW_ChStatusBrightnessSendShift 6
-#define LED_TW_ChStatusTempSend                    14      // 1 Bit, Bit 5
-#define     LED_TW_ChStatusTempSendMask 0x20
-#define     LED_TW_ChStatusTempSendShift 5
-#define LED_TW_ChStatusOnOffBase                   15      // 2 Bits, Bit 7-6
-#define     LED_TW_ChStatusOnOffBaseMask 0xC0
-#define     LED_TW_ChStatusOnOffBaseShift 6
-#define LED_TW_ChStatusOnOffTime                   15      // 14 Bits, Bit 13-0
-#define     LED_TW_ChStatusOnOffTimeMask 0x3FFF
-#define     LED_TW_ChStatusOnOffTimeShift 0
-#define LED_TW_ChStatusBrightnessMinChangePercent  17      // uint8_t
-#define LED_TW_ChStatusBrightnessMinChangeAbsolute 18      // uint8_t
-#define LED_TW_ChStatusBrightnessBase              19      // 2 Bits, Bit 7-6
-#define     LED_TW_ChStatusBrightnessBaseMask 0xC0
-#define     LED_TW_ChStatusBrightnessBaseShift 6
-#define LED_TW_ChStatusBrightnessTime              19      // 14 Bits, Bit 13-0
-#define     LED_TW_ChStatusBrightnessTimeMask 0x3FFF
-#define     LED_TW_ChStatusBrightnessTimeShift 0
-#define LED_TW_ChStatusTempMinChangePercent        21      // uint8_t
-#define LED_TW_ChStatusTempMinChangeAbsolute       22      // uint16_t
-#define LED_TW_ChStatusTempBase                    24      // 2 Bits, Bit 7-6
-#define     LED_TW_ChStatusTempBaseMask 0xC0
-#define     LED_TW_ChStatusTempBaseShift 6
-#define LED_TW_ChStatusTempTime                    24      // 14 Bits, Bit 13-0
-#define     LED_TW_ChStatusTempTimeMask 0x3FFF
-#define     LED_TW_ChStatusTempTimeShift 0
-#define LED_TW_ChStairCaseActive                   26      // 1 Bit, Bit 7
-#define     LED_TW_ChStairCaseActiveMask 0x80
-#define     LED_TW_ChStairCaseActiveShift 7
-#define LED_TW_ChStairCaseTrigger                  26      // 1 Bit, Bit 6
-#define     LED_TW_ChStairCaseTriggerMask 0x40
-#define     LED_TW_ChStairCaseTriggerShift 6
-#define LED_TW_ChStairCaseBase                     27      // 2 Bits, Bit 7-6
-#define     LED_TW_ChStairCaseBaseMask 0xC0
-#define     LED_TW_ChStairCaseBaseShift 6
-#define LED_TW_ChStairCaseTime                     27      // 14 Bits, Bit 13-0
-#define     LED_TW_ChStairCaseTimeMask 0x3FFF
-#define     LED_TW_ChStairCaseTimeShift 0
-#define LED_TW_ChColorTempCW                       29      // uint16_t
-#define LED_TW_ChColorTempWW                       31      // uint16_t
-#define LED_TW_ChColorTempDay                      33      // uint16_t
-#define LED_TW_ChColorTempNight                    35      // uint16_t
-#define LED_TW_ChScenesActive                      37      // 1 Bit, Bit 7
-#define     LED_TW_ChScenesActiveMask 0x80
-#define     LED_TW_ChScenesActiveShift 7
-#define LED_TW_ChScenesDisableNightSw              37      // 1 Bit, Bit 6
-#define     LED_TW_ChScenesDisableNightSwMask 0x40
-#define     LED_TW_ChScenesDisableNightSwShift 6
-#define LED_TW_ChSceneA_Type                       38      // 3 Bits, Bit 7-5
-#define     LED_TW_ChSceneA_TypeMask 0xE0
-#define     LED_TW_ChSceneA_TypeShift 5
-#define LED_TW_ChSceneA_ValueType                  38      // 3 Bits, Bit 4-2
-#define     LED_TW_ChSceneA_ValueTypeMask 0x1C
-#define     LED_TW_ChSceneA_ValueTypeShift 2
-#define LED_TW_ChSceneA_Lockobject                 38      // 1 Bit, Bit 1
-#define     LED_TW_ChSceneA_LockobjectMask 0x02
-#define     LED_TW_ChSceneA_LockobjectShift 1
-#define LED_TW_ChSceneA_LockobjectFunc             38      // 2 Bits, Bit 0--1
-#define LED_TW_ChSceneA_AllowSave                  39      // 1 Bit, Bit 7
-#define     LED_TW_ChSceneA_AllowSaveMask 0x80
-#define     LED_TW_ChSceneA_AllowSaveShift 7
-#define LED_TW_ChSceneA_Number                     39      // 7 Bits, Bit 6-0
-#define     LED_TW_ChSceneA_NumberMask 0x7F
-#define     LED_TW_ChSceneA_NumberShift 0
-#define LED_TW_ChSceneA_Function                   40      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneA_FunctionMask 0xC0
-#define     LED_TW_ChSceneA_FunctionShift 6
-#define LED_TW_ChSceneA_Sequence                   40      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneA_SequenceMask 0xC0
-#define     LED_TW_ChSceneA_SequenceShift 6
-#define LED_TW_ChSceneA_Brightness                 40      // uint8_t
-#define LED_TW_ChSceneA_TW                         41      // uint16_t
-#define LED_TW_ChSceneB_Type                       43      // 3 Bits, Bit 7-5
-#define     LED_TW_ChSceneB_TypeMask 0xE0
-#define     LED_TW_ChSceneB_TypeShift 5
-#define LED_TW_ChSceneB_ValueType                  43      // 3 Bits, Bit 4-2
-#define     LED_TW_ChSceneB_ValueTypeMask 0x1C
-#define     LED_TW_ChSceneB_ValueTypeShift 2
-#define LED_TW_ChSceneB_Lockobject                 43      // 1 Bit, Bit 1
-#define     LED_TW_ChSceneB_LockobjectMask 0x02
-#define     LED_TW_ChSceneB_LockobjectShift 1
-#define LED_TW_ChSceneB_LockobjectFunc             43      // 2 Bits, Bit 0--1
-#define LED_TW_ChSceneB_AllowSave                  44      // 1 Bit, Bit 7
-#define     LED_TW_ChSceneB_AllowSaveMask 0x80
-#define     LED_TW_ChSceneB_AllowSaveShift 7
-#define LED_TW_ChSceneB_Number                     44      // 7 Bits, Bit 6-0
-#define     LED_TW_ChSceneB_NumberMask 0x7F
-#define     LED_TW_ChSceneB_NumberShift 0
-#define LED_TW_ChSceneB_Function                   45      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneB_FunctionMask 0xC0
-#define     LED_TW_ChSceneB_FunctionShift 6
-#define LED_TW_ChSceneB_Sequence                   45      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneB_SequenceMask 0xC0
-#define     LED_TW_ChSceneB_SequenceShift 6
-#define LED_TW_ChSceneB_Brightness                 45      // uint8_t
-#define LED_TW_ChSceneB_TW                         46      // uint16_t
-#define LED_TW_ChSceneC_Type                       48      // 3 Bits, Bit 7-5
-#define     LED_TW_ChSceneC_TypeMask 0xE0
-#define     LED_TW_ChSceneC_TypeShift 5
-#define LED_TW_ChSceneC_ValueType                  48      // 3 Bits, Bit 4-2
-#define     LED_TW_ChSceneC_ValueTypeMask 0x1C
-#define     LED_TW_ChSceneC_ValueTypeShift 2
-#define LED_TW_ChSceneC_Lockobject                 48      // 1 Bit, Bit 1
-#define     LED_TW_ChSceneC_LockobjectMask 0x02
-#define     LED_TW_ChSceneC_LockobjectShift 1
-#define LED_TW_ChSceneC_LockobjectFunc             48      // 2 Bits, Bit 0--1
-#define LED_TW_ChSceneC_AllowSave                  49      // 1 Bit, Bit 7
-#define     LED_TW_ChSceneC_AllowSaveMask 0x80
-#define     LED_TW_ChSceneC_AllowSaveShift 7
-#define LED_TW_ChSceneC_Number                     49      // 7 Bits, Bit 6-0
-#define     LED_TW_ChSceneC_NumberMask 0x7F
-#define     LED_TW_ChSceneC_NumberShift 0
-#define LED_TW_ChSceneC_Function                   50      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneC_FunctionMask 0xC0
-#define     LED_TW_ChSceneC_FunctionShift 6
-#define LED_TW_ChSceneC_Sequence                   50      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneC_SequenceMask 0xC0
-#define     LED_TW_ChSceneC_SequenceShift 6
-#define LED_TW_ChSceneC_Brightness                 50      // uint8_t
-#define LED_TW_ChSceneC_TW                         51      // uint16_t
-#define LED_TW_ChSceneD_Type                       53      // 3 Bits, Bit 7-5
-#define     LED_TW_ChSceneD_TypeMask 0xE0
-#define     LED_TW_ChSceneD_TypeShift 5
-#define LED_TW_ChSceneD_ValueType                  53      // 3 Bits, Bit 4-2
-#define     LED_TW_ChSceneD_ValueTypeMask 0x1C
-#define     LED_TW_ChSceneD_ValueTypeShift 2
-#define LED_TW_ChSceneD_Lockobject                 53      // 1 Bit, Bit 1
-#define     LED_TW_ChSceneD_LockobjectMask 0x02
-#define     LED_TW_ChSceneD_LockobjectShift 1
-#define LED_TW_ChSceneD_LockobjectFunc             53      // 2 Bits, Bit 0--1
-#define LED_TW_ChSceneD_AllowSave                  54      // 1 Bit, Bit 7
-#define     LED_TW_ChSceneD_AllowSaveMask 0x80
-#define     LED_TW_ChSceneD_AllowSaveShift 7
-#define LED_TW_ChSceneD_Number                     54      // 7 Bits, Bit 6-0
-#define     LED_TW_ChSceneD_NumberMask 0x7F
-#define     LED_TW_ChSceneD_NumberShift 0
-#define LED_TW_ChSceneD_Function                   55      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneD_FunctionMask 0xC0
-#define     LED_TW_ChSceneD_FunctionShift 6
-#define LED_TW_ChSceneD_Sequence                   55      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneD_SequenceMask 0xC0
-#define     LED_TW_ChSceneD_SequenceShift 6
-#define LED_TW_ChSceneD_Brightness                 55      // uint8_t
-#define LED_TW_ChSceneD_TW                         56      // uint16_t
-#define LED_TW_ChSceneE_Type                       58      // 3 Bits, Bit 7-5
-#define     LED_TW_ChSceneE_TypeMask 0xE0
-#define     LED_TW_ChSceneE_TypeShift 5
-#define LED_TW_ChSceneE_ValueType                  58      // 3 Bits, Bit 4-2
-#define     LED_TW_ChSceneE_ValueTypeMask 0x1C
-#define     LED_TW_ChSceneE_ValueTypeShift 2
-#define LED_TW_ChSceneE_Lockobject                 58      // 1 Bit, Bit 1
-#define     LED_TW_ChSceneE_LockobjectMask 0x02
-#define     LED_TW_ChSceneE_LockobjectShift 1
-#define LED_TW_ChSceneE_LockobjectFunc             58      // 2 Bits, Bit 0--1
-#define LED_TW_ChSceneE_AllowSave                  59      // 1 Bit, Bit 7
-#define     LED_TW_ChSceneE_AllowSaveMask 0x80
-#define     LED_TW_ChSceneE_AllowSaveShift 7
-#define LED_TW_ChSceneE_Number                     59      // 7 Bits, Bit 6-0
-#define     LED_TW_ChSceneE_NumberMask 0x7F
-#define     LED_TW_ChSceneE_NumberShift 0
-#define LED_TW_ChSceneE_Function                   60      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneE_FunctionMask 0xC0
-#define     LED_TW_ChSceneE_FunctionShift 6
-#define LED_TW_ChSceneE_Sequence                   60      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneE_SequenceMask 0xC0
-#define     LED_TW_ChSceneE_SequenceShift 6
-#define LED_TW_ChSceneE_Brightness                 60      // uint8_t
-#define LED_TW_ChSceneE_TW                         61      // uint16_t
-#define LED_TW_ChSceneF_Type                       63      // 3 Bits, Bit 7-5
-#define     LED_TW_ChSceneF_TypeMask 0xE0
-#define     LED_TW_ChSceneF_TypeShift 5
-#define LED_TW_ChSceneF_ValueType                  63      // 3 Bits, Bit 4-2
-#define     LED_TW_ChSceneF_ValueTypeMask 0x1C
-#define     LED_TW_ChSceneF_ValueTypeShift 2
-#define LED_TW_ChSceneF_Lockobject                 63      // 1 Bit, Bit 1
-#define     LED_TW_ChSceneF_LockobjectMask 0x02
-#define     LED_TW_ChSceneF_LockobjectShift 1
-#define LED_TW_ChSceneF_LockobjectFunc             63      // 2 Bits, Bit 0--1
-#define LED_TW_ChSceneF_AllowSave                  64      // 1 Bit, Bit 7
-#define     LED_TW_ChSceneF_AllowSaveMask 0x80
-#define     LED_TW_ChSceneF_AllowSaveShift 7
-#define LED_TW_ChSceneF_Number                     64      // 7 Bits, Bit 6-0
-#define     LED_TW_ChSceneF_NumberMask 0x7F
-#define     LED_TW_ChSceneF_NumberShift 0
-#define LED_TW_ChSceneF_Function                   65      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneF_FunctionMask 0xC0
-#define     LED_TW_ChSceneF_FunctionShift 6
-#define LED_TW_ChSceneF_Sequence                   65      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneF_SequenceMask 0xC0
-#define     LED_TW_ChSceneF_SequenceShift 6
-#define LED_TW_ChSceneF_Brightness                 65      // uint8_t
-#define LED_TW_ChSceneF_TW                         66      // uint16_t
-#define LED_TW_ChSceneG_Type                       68      // 3 Bits, Bit 7-5
-#define     LED_TW_ChSceneG_TypeMask 0xE0
-#define     LED_TW_ChSceneG_TypeShift 5
-#define LED_TW_ChSceneG_ValueType                  68      // 3 Bits, Bit 4-2
-#define     LED_TW_ChSceneG_ValueTypeMask 0x1C
-#define     LED_TW_ChSceneG_ValueTypeShift 2
-#define LED_TW_ChSceneG_Lockobject                 68      // 1 Bit, Bit 1
-#define     LED_TW_ChSceneG_LockobjectMask 0x02
-#define     LED_TW_ChSceneG_LockobjectShift 1
-#define LED_TW_ChSceneG_LockobjectFunc             68      // 2 Bits, Bit 0--1
-#define LED_TW_ChSceneG_AllowSave                  69      // 1 Bit, Bit 7
-#define     LED_TW_ChSceneG_AllowSaveMask 0x80
-#define     LED_TW_ChSceneG_AllowSaveShift 7
-#define LED_TW_ChSceneG_Number                     69      // 7 Bits, Bit 6-0
-#define     LED_TW_ChSceneG_NumberMask 0x7F
-#define     LED_TW_ChSceneG_NumberShift 0
-#define LED_TW_ChSceneG_Function                   70      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneG_FunctionMask 0xC0
-#define     LED_TW_ChSceneG_FunctionShift 6
-#define LED_TW_ChSceneG_Sequence                   70      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneG_SequenceMask 0xC0
-#define     LED_TW_ChSceneG_SequenceShift 6
-#define LED_TW_ChSceneG_Brightness                 70      // uint8_t
-#define LED_TW_ChSceneG_TW                         71      // uint16_t
-#define LED_TW_ChSceneH_Type                       73      // 3 Bits, Bit 7-5
-#define     LED_TW_ChSceneH_TypeMask 0xE0
-#define     LED_TW_ChSceneH_TypeShift 5
-#define LED_TW_ChSceneH_ValueType                  73      // 3 Bits, Bit 4-2
-#define     LED_TW_ChSceneH_ValueTypeMask 0x1C
-#define     LED_TW_ChSceneH_ValueTypeShift 2
-#define LED_TW_ChSceneH_Lockobject                 73      // 1 Bit, Bit 1
-#define     LED_TW_ChSceneH_LockobjectMask 0x02
-#define     LED_TW_ChSceneH_LockobjectShift 1
-#define LED_TW_ChSceneH_LockobjectFunc             73      // 2 Bits, Bit 0--1
-#define LED_TW_ChSceneH_AllowSave                  74      // 1 Bit, Bit 7
-#define     LED_TW_ChSceneH_AllowSaveMask 0x80
-#define     LED_TW_ChSceneH_AllowSaveShift 7
-#define LED_TW_ChSceneH_Number                     74      // 7 Bits, Bit 6-0
-#define     LED_TW_ChSceneH_NumberMask 0x7F
-#define     LED_TW_ChSceneH_NumberShift 0
-#define LED_TW_ChSceneH_Function                   75      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneH_FunctionMask 0xC0
-#define     LED_TW_ChSceneH_FunctionShift 6
-#define LED_TW_ChSceneH_Sequence                   75      // 2 Bits, Bit 7-6
-#define     LED_TW_ChSceneH_SequenceMask 0xC0
-#define     LED_TW_ChSceneH_SequenceShift 6
-#define LED_TW_ChSceneH_Brightness                 75      // uint8_t
-#define LED_TW_ChSceneH_TW                         76      // uint16_t
-
-// Dimmzeit Tag An
-#define ParamLED_TW_ChLightDimmDayOnTime                (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChLightDimmDayOnTime)))
-// Dimmzeit Tag Aus
-#define ParamLED_TW_ChLightDimmDayOffTime               (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChLightDimmDayOffTime)))
-// Dimmzeit Nacht An
-#define ParamLED_TW_ChLightDimmNightOnTime              (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChLightDimmNightOnTime)))
-// Dimmzeit Nacht Aus
-#define ParamLED_TW_ChLightDimmNightOffTime             (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChLightDimmNightOffTime)))
-// Dimmzeit Relativ
-#define ParamLED_TW_ChLightDimmRelTime                  (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChLightDimmRelTime)))
-// Helligkeit min.
-#define ParamLED_TW_ChBrightnessMin                     (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChBrightnessMin)))
-// Helligkeit max. (Tag)
-#define ParamLED_TW_ChBrightnessMaxDay                  (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChBrightnessMaxDay)))
-// Helligkeit max. (Nacht)
-#define ParamLED_TW_ChBrightnessMaxNight                (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChBrightnessMaxNight)))
-// Dimmkurve
-#define ParamLED_TW_ChDimCurve                          ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChDimCurve)) & LED_TW_ChDimCurveMask) >> LED_TW_ChDimCurveShift)
-// Einschaltverhalten
-#define ParamLED_TW_ChStartupBehavior                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStartupBehavior)) & LED_TW_ChStartupBehaviorMask) >> LED_TW_ChStartupBehaviorShift)
-// Status Ein/Aus senden
-#define ParamLED_TW_ChStatusOnOffSend                   ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStatusOnOffSend)) & LED_TW_ChStatusOnOffSendMask))
-// Status Helligkeit senden
-#define ParamLED_TW_ChStatusBrightnessSend              ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStatusBrightnessSend)) & LED_TW_ChStatusBrightnessSendMask))
-// Status Farbtemperatur senden
-#define ParamLED_TW_ChStatusTempSend                    ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStatusTempSend)) & LED_TW_ChStatusTempSendMask))
-// Zeitbasis
-#define ParamLED_TW_ChStatusOnOffBase                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStatusOnOffBase)) & LED_TW_ChStatusOnOffBaseMask) >> LED_TW_ChStatusOnOffBaseShift)
-// Zeit
-#define ParamLED_TW_ChStatusOnOffTime                   (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChStatusOnOffTime)) & LED_TW_ChStatusOnOffTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_TW_ChStatusOnOffTimeMS                 (paramDelay(knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChStatusOnOffTime))))
-// Mindeständerung relativ
-#define ParamLED_TW_ChStatusBrightnessMinChangePercent  (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStatusBrightnessMinChangePercent)))
-// Mindeständerung absolut
-#define ParamLED_TW_ChStatusBrightnessMinChangeAbsolute (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStatusBrightnessMinChangeAbsolute)))
-// Zeitbasis
-#define ParamLED_TW_ChStatusBrightnessBase              ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStatusBrightnessBase)) & LED_TW_ChStatusBrightnessBaseMask) >> LED_TW_ChStatusBrightnessBaseShift)
-// Zeit
-#define ParamLED_TW_ChStatusBrightnessTime              (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChStatusBrightnessTime)) & LED_TW_ChStatusBrightnessTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_TW_ChStatusBrightnessTimeMS            (paramDelay(knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChStatusBrightnessTime))))
-// Mindeständerung relativ
-#define ParamLED_TW_ChStatusTempMinChangePercent        (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStatusTempMinChangePercent)))
-// Mindeständerung absolut
-#define ParamLED_TW_ChStatusTempMinChangeAbsolute       (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChStatusTempMinChangeAbsolute)))
-// Zeitbasis
-#define ParamLED_TW_ChStatusTempBase                    ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStatusTempBase)) & LED_TW_ChStatusTempBaseMask) >> LED_TW_ChStatusTempBaseShift)
-// Zeit
-#define ParamLED_TW_ChStatusTempTime                    (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChStatusTempTime)) & LED_TW_ChStatusTempTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_TW_ChStatusTempTimeMS                  (paramDelay(knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChStatusTempTime))))
-// Treppenlichtfunktion
-#define ParamLED_TW_ChStairCaseActive                   ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStairCaseActive)) & LED_TW_ChStairCaseActiveMask))
-// Treppenlicht Trigger
-#define ParamLED_TW_ChStairCaseTrigger                  ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStairCaseTrigger)) & LED_TW_ChStairCaseTriggerMask))
-// Zeitbasis
-#define ParamLED_TW_ChStairCaseBase                     ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChStairCaseBase)) & LED_TW_ChStairCaseBaseMask) >> LED_TW_ChStairCaseBaseShift)
-// Zeit
-#define ParamLED_TW_ChStairCaseTime                     (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChStairCaseTime)) & LED_TW_ChStairCaseTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_TW_ChStairCaseTimeMS                   (paramDelay(knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChStairCaseTime))))
-// Farbtemperatur Kaltweiss
-#define ParamLED_TW_ChColorTempCW                       (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChColorTempCW)))
-// Farbtemperatur Warmweiss
-#define ParamLED_TW_ChColorTempWW                       (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChColorTempWW)))
-// Farbtemperatur Tag
-#define ParamLED_TW_ChColorTempDay                      (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChColorTempDay)))
-// Farbtemperatur Nacht
-#define ParamLED_TW_ChColorTempNight                    (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChColorTempNight)))
-// Szenen
-#define ParamLED_TW_ChScenesActive                      ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChScenesActive)) & LED_TW_ChScenesActiveMask))
-// Deaktivierung bei Nachtumschaltung
-#define ParamLED_TW_ChScenesDisableNightSw              ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChScenesDisableNightSw)) & LED_TW_ChScenesDisableNightSwMask))
-// Typ
-#define ParamLED_TW_ChSceneA_Type                       ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_Type)) & LED_TW_ChSceneA_TypeMask) >> LED_TW_ChSceneA_TypeShift)
-// Typ
-#define ParamLED_TW_ChSceneA_ValueType                  ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_ValueType)) & LED_TW_ChSceneA_ValueTypeMask) >> LED_TW_ChSceneA_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_TW_ChSceneA_Lockobject                 ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_Lockobject)) & LED_TW_ChSceneA_LockobjectMask))
-// Sperren
-#define ParamLED_TW_ChSceneA_LockobjectFunc             (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_LockobjectFunc)))
-// Speichern
-#define ParamLED_TW_ChSceneA_AllowSave                  ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_AllowSave)) & LED_TW_ChSceneA_AllowSaveMask))
-// Typ
-#define ParamLED_TW_ChSceneA_Number                     (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_Number)) & LED_TW_ChSceneA_NumberMask)
-// Funktion
-#define ParamLED_TW_ChSceneA_Function                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_Function)) & LED_TW_ChSceneA_FunctionMask) >> LED_TW_ChSceneA_FunctionShift)
-// Ablauf
-#define ParamLED_TW_ChSceneA_Sequence                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_Sequence)) & LED_TW_ChSceneA_SequenceMask) >> LED_TW_ChSceneA_SequenceShift)
-// Helligkeit
-#define ParamLED_TW_ChSceneA_Brightness                 (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_Brightness)))
-// Lichtfarbe
-#define ParamLED_TW_ChSceneA_TW                         (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChSceneA_TW)))
-// Typ
-#define ParamLED_TW_ChSceneB_Type                       ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_Type)) & LED_TW_ChSceneB_TypeMask) >> LED_TW_ChSceneB_TypeShift)
-// Typ
-#define ParamLED_TW_ChSceneB_ValueType                  ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_ValueType)) & LED_TW_ChSceneB_ValueTypeMask) >> LED_TW_ChSceneB_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_TW_ChSceneB_Lockobject                 ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_Lockobject)) & LED_TW_ChSceneB_LockobjectMask))
-// Sperren
-#define ParamLED_TW_ChSceneB_LockobjectFunc             (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_LockobjectFunc)))
-// Speichern
-#define ParamLED_TW_ChSceneB_AllowSave                  ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_AllowSave)) & LED_TW_ChSceneB_AllowSaveMask))
-// Typ
-#define ParamLED_TW_ChSceneB_Number                     (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_Number)) & LED_TW_ChSceneB_NumberMask)
-// Funktion
-#define ParamLED_TW_ChSceneB_Function                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_Function)) & LED_TW_ChSceneB_FunctionMask) >> LED_TW_ChSceneB_FunctionShift)
-// Ablauf
-#define ParamLED_TW_ChSceneB_Sequence                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_Sequence)) & LED_TW_ChSceneB_SequenceMask) >> LED_TW_ChSceneB_SequenceShift)
-// Helligkeit
-#define ParamLED_TW_ChSceneB_Brightness                 (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_Brightness)))
-// Lichtfarbe
-#define ParamLED_TW_ChSceneB_TW                         (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChSceneB_TW)))
-// Typ
-#define ParamLED_TW_ChSceneC_Type                       ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_Type)) & LED_TW_ChSceneC_TypeMask) >> LED_TW_ChSceneC_TypeShift)
-// Typ
-#define ParamLED_TW_ChSceneC_ValueType                  ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_ValueType)) & LED_TW_ChSceneC_ValueTypeMask) >> LED_TW_ChSceneC_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_TW_ChSceneC_Lockobject                 ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_Lockobject)) & LED_TW_ChSceneC_LockobjectMask))
-// Sperren
-#define ParamLED_TW_ChSceneC_LockobjectFunc             (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_LockobjectFunc)))
-// Speichern
-#define ParamLED_TW_ChSceneC_AllowSave                  ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_AllowSave)) & LED_TW_ChSceneC_AllowSaveMask))
-// Typ
-#define ParamLED_TW_ChSceneC_Number                     (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_Number)) & LED_TW_ChSceneC_NumberMask)
-// Funktion
-#define ParamLED_TW_ChSceneC_Function                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_Function)) & LED_TW_ChSceneC_FunctionMask) >> LED_TW_ChSceneC_FunctionShift)
-// Ablauf
-#define ParamLED_TW_ChSceneC_Sequence                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_Sequence)) & LED_TW_ChSceneC_SequenceMask) >> LED_TW_ChSceneC_SequenceShift)
-// Helligkeit
-#define ParamLED_TW_ChSceneC_Brightness                 (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_Brightness)))
-// Lichtfarbe
-#define ParamLED_TW_ChSceneC_TW                         (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChSceneC_TW)))
-// Typ
-#define ParamLED_TW_ChSceneD_Type                       ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_Type)) & LED_TW_ChSceneD_TypeMask) >> LED_TW_ChSceneD_TypeShift)
-// Typ
-#define ParamLED_TW_ChSceneD_ValueType                  ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_ValueType)) & LED_TW_ChSceneD_ValueTypeMask) >> LED_TW_ChSceneD_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_TW_ChSceneD_Lockobject                 ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_Lockobject)) & LED_TW_ChSceneD_LockobjectMask))
-// Sperren
-#define ParamLED_TW_ChSceneD_LockobjectFunc             (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_LockobjectFunc)))
-// Speichern
-#define ParamLED_TW_ChSceneD_AllowSave                  ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_AllowSave)) & LED_TW_ChSceneD_AllowSaveMask))
-// Typ
-#define ParamLED_TW_ChSceneD_Number                     (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_Number)) & LED_TW_ChSceneD_NumberMask)
-// Funktion
-#define ParamLED_TW_ChSceneD_Function                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_Function)) & LED_TW_ChSceneD_FunctionMask) >> LED_TW_ChSceneD_FunctionShift)
-// Ablauf
-#define ParamLED_TW_ChSceneD_Sequence                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_Sequence)) & LED_TW_ChSceneD_SequenceMask) >> LED_TW_ChSceneD_SequenceShift)
-// Helligkeit
-#define ParamLED_TW_ChSceneD_Brightness                 (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_Brightness)))
-// Lichtfarbe
-#define ParamLED_TW_ChSceneD_TW                         (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChSceneD_TW)))
-// Typ
-#define ParamLED_TW_ChSceneE_Type                       ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_Type)) & LED_TW_ChSceneE_TypeMask) >> LED_TW_ChSceneE_TypeShift)
-// Typ
-#define ParamLED_TW_ChSceneE_ValueType                  ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_ValueType)) & LED_TW_ChSceneE_ValueTypeMask) >> LED_TW_ChSceneE_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_TW_ChSceneE_Lockobject                 ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_Lockobject)) & LED_TW_ChSceneE_LockobjectMask))
-// Sperren
-#define ParamLED_TW_ChSceneE_LockobjectFunc             (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_LockobjectFunc)))
-// Speichern
-#define ParamLED_TW_ChSceneE_AllowSave                  ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_AllowSave)) & LED_TW_ChSceneE_AllowSaveMask))
-// Typ
-#define ParamLED_TW_ChSceneE_Number                     (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_Number)) & LED_TW_ChSceneE_NumberMask)
-// Funktion
-#define ParamLED_TW_ChSceneE_Function                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_Function)) & LED_TW_ChSceneE_FunctionMask) >> LED_TW_ChSceneE_FunctionShift)
-// Ablauf
-#define ParamLED_TW_ChSceneE_Sequence                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_Sequence)) & LED_TW_ChSceneE_SequenceMask) >> LED_TW_ChSceneE_SequenceShift)
-// Helligkeit
-#define ParamLED_TW_ChSceneE_Brightness                 (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_Brightness)))
-// Lichtfarbe
-#define ParamLED_TW_ChSceneE_TW                         (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChSceneE_TW)))
-// Typ
-#define ParamLED_TW_ChSceneF_Type                       ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_Type)) & LED_TW_ChSceneF_TypeMask) >> LED_TW_ChSceneF_TypeShift)
-// Typ
-#define ParamLED_TW_ChSceneF_ValueType                  ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_ValueType)) & LED_TW_ChSceneF_ValueTypeMask) >> LED_TW_ChSceneF_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_TW_ChSceneF_Lockobject                 ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_Lockobject)) & LED_TW_ChSceneF_LockobjectMask))
-// Sperren
-#define ParamLED_TW_ChSceneF_LockobjectFunc             (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_LockobjectFunc)))
-// Speichern
-#define ParamLED_TW_ChSceneF_AllowSave                  ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_AllowSave)) & LED_TW_ChSceneF_AllowSaveMask))
-// Typ
-#define ParamLED_TW_ChSceneF_Number                     (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_Number)) & LED_TW_ChSceneF_NumberMask)
-// Funktion
-#define ParamLED_TW_ChSceneF_Function                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_Function)) & LED_TW_ChSceneF_FunctionMask) >> LED_TW_ChSceneF_FunctionShift)
-// Ablauf
-#define ParamLED_TW_ChSceneF_Sequence                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_Sequence)) & LED_TW_ChSceneF_SequenceMask) >> LED_TW_ChSceneF_SequenceShift)
-// Helligkeit
-#define ParamLED_TW_ChSceneF_Brightness                 (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_Brightness)))
-// Lichtfarbe
-#define ParamLED_TW_ChSceneF_TW                         (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChSceneF_TW)))
-// Typ
-#define ParamLED_TW_ChSceneG_Type                       ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_Type)) & LED_TW_ChSceneG_TypeMask) >> LED_TW_ChSceneG_TypeShift)
-// Typ
-#define ParamLED_TW_ChSceneG_ValueType                  ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_ValueType)) & LED_TW_ChSceneG_ValueTypeMask) >> LED_TW_ChSceneG_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_TW_ChSceneG_Lockobject                 ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_Lockobject)) & LED_TW_ChSceneG_LockobjectMask))
-// Sperren
-#define ParamLED_TW_ChSceneG_LockobjectFunc             (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_LockobjectFunc)))
-// Speichern
-#define ParamLED_TW_ChSceneG_AllowSave                  ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_AllowSave)) & LED_TW_ChSceneG_AllowSaveMask))
-// Typ
-#define ParamLED_TW_ChSceneG_Number                     (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_Number)) & LED_TW_ChSceneG_NumberMask)
-// Funktion
-#define ParamLED_TW_ChSceneG_Function                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_Function)) & LED_TW_ChSceneG_FunctionMask) >> LED_TW_ChSceneG_FunctionShift)
-// Ablauf
-#define ParamLED_TW_ChSceneG_Sequence                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_Sequence)) & LED_TW_ChSceneG_SequenceMask) >> LED_TW_ChSceneG_SequenceShift)
-// Helligkeit
-#define ParamLED_TW_ChSceneG_Brightness                 (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_Brightness)))
-// Lichtfarbe
-#define ParamLED_TW_ChSceneG_TW                         (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChSceneG_TW)))
-// Typ
-#define ParamLED_TW_ChSceneH_Type                       ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_Type)) & LED_TW_ChSceneH_TypeMask) >> LED_TW_ChSceneH_TypeShift)
-// Typ
-#define ParamLED_TW_ChSceneH_ValueType                  ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_ValueType)) & LED_TW_ChSceneH_ValueTypeMask) >> LED_TW_ChSceneH_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_TW_ChSceneH_Lockobject                 ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_Lockobject)) & LED_TW_ChSceneH_LockobjectMask))
-// Sperren
-#define ParamLED_TW_ChSceneH_LockobjectFunc             (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_LockobjectFunc)))
-// Speichern
-#define ParamLED_TW_ChSceneH_AllowSave                  ((bool)(knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_AllowSave)) & LED_TW_ChSceneH_AllowSaveMask))
-// Typ
-#define ParamLED_TW_ChSceneH_Number                     (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_Number)) & LED_TW_ChSceneH_NumberMask)
-// Funktion
-#define ParamLED_TW_ChSceneH_Function                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_Function)) & LED_TW_ChSceneH_FunctionMask) >> LED_TW_ChSceneH_FunctionShift)
-// Ablauf
-#define ParamLED_TW_ChSceneH_Sequence                   ((knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_Sequence)) & LED_TW_ChSceneH_SequenceMask) >> LED_TW_ChSceneH_SequenceShift)
-// Helligkeit
-#define ParamLED_TW_ChSceneH_Brightness                 (knx.paramByte(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_Brightness)))
-// Lichtfarbe
-#define ParamLED_TW_ChSceneH_TW                         (knx.paramWord(LED_TW_ParamCalcIndex(LED_TW_ChSceneH_TW)))
-
-// deprecated
-#define LED_TW_KoOffset 190
-
-// Communication objects per channel (multiple occurrence)
-#define LED_TW_KoBlockOffset 190
-#define LED_TW_KoBlockSize 14
-
-#define LED_TW_KoCalcNumber(index) (index + LED_TW_KoBlockOffset + _channelIndex * LED_TW_KoBlockSize)
-#define LED_TW_KoCalcIndex(number) ((number >= LED_TW_KoCalcNumber(0) && number < LED_TW_KoCalcNumber(LED_TW_KoBlockSize)) ? (number - LED_TW_KoBlockOffset) % LED_TW_KoBlockSize : -1)
-#define LED_TW_KoCalcChannel(number) ((number >= LED_TW_KoBlockOffset && number < LED_TW_KoBlockOffset + LED_TW_ChannelCount * LED_TW_KoBlockSize) ? (number - LED_TW_KoBlockOffset) / LED_TW_KoBlockSize : -1)
-
-#define LED_TW_KoChSwitch 0
-#define LED_TW_KoChSwitchNoDim 1
-#define LED_TW_KoChSwitchBoost 2
-#define LED_TW_KoChStateOnOff 3
-#define LED_TW_KoChLocking 4
-#define LED_TW_KoChStateLocking 5
-#define LED_TW_KoChBrightness 6
-#define LED_TW_KoChBrightnessRel 7
-#define LED_TW_KoChBrightnessStatus 8
-#define LED_TW_KoChColorTemperature 9
-#define LED_TW_KoChColorTemperatureRel 10
-#define LED_TW_KoChColorTemperatureStatus 11
-#define LED_TW_KoChNight 12
-#define LED_TW_KoChScene 13
-
-// Schalten
-#define KoLED_TW_ChSwitch                            (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChSwitch)))
-// Schalten Sofort
-#define KoLED_TW_ChSwitchNoDim                       (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChSwitchNoDim)))
-// Schalten Boost
-#define KoLED_TW_ChSwitchBoost                       (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChSwitchBoost)))
-// Status Ein/Aus
-#define KoLED_TW_ChStateOnOff                        (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChStateOnOff)))
-// Sperren
-#define KoLED_TW_ChLocking                           (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChLocking)))
-// Sperren Status
-#define KoLED_TW_ChStateLocking                      (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChStateLocking)))
-// Helligkeit
-#define KoLED_TW_ChBrightness                        (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChBrightness)))
-// Helligkeit Relativ
-#define KoLED_TW_ChBrightnessRel                     (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChBrightnessRel)))
-// Helligkeit Status
-#define KoLED_TW_ChBrightnessStatus                  (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChBrightnessStatus)))
-// Farbtemperatur
-#define KoLED_TW_ChColorTemperature                  (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChColorTemperature)))
-// Farbtemperatur Relativ
-#define KoLED_TW_ChColorTemperatureRel               (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChColorTemperatureRel)))
-// Farbtemperatur Status
-#define KoLED_TW_ChColorTemperatureStatus            (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChColorTemperatureStatus)))
-// Nacht
-#define KoLED_TW_ChNight                             (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChNight)))
-// Szene
-#define KoLED_TW_ChScene                             (knx.getGroupObject(LED_TW_KoCalcNumber(LED_TW_KoChScene)))
-
-#define LED_RGB_ChannelCount 5
-
-// Parameter per channel
-#define LED_RGB_ParamBlockOffset 1908
-#define LED_RGB_ParamBlockSize 86
-#define LED_RGB_ParamCalcIndex(index) (index + LED_RGB_ParamBlockOffset + _channelIndex * LED_RGB_ParamBlockSize)
-
-#define LED_RGB_ChLightDimmDayOnTime                 0      // uint16_t
-#define LED_RGB_ChLightDimmDayOffTime                2      // uint16_t
-#define LED_RGB_ChLightDimmNightOnTime               4      // uint16_t
-#define LED_RGB_ChLightDimmNightOffTime              6      // uint16_t
-#define LED_RGB_ChLightDimmRelTime                   8      // uint16_t
-#define LED_RGB_ChBrightnessMin                     10      // uint8_t
-#define LED_RGB_ChBrightnessMaxDay                  11      // uint8_t
-#define LED_RGB_ChBrightnessMaxNight                12      // uint8_t
-#define LED_RGB_ChDimCurve                          13      // 3 Bits, Bit 7-5
-#define     LED_RGB_ChDimCurveMask 0xE0
-#define     LED_RGB_ChDimCurveShift 5
-#define LED_RGB_ChStartupBehavior                   13      // 2 Bits, Bit 4-3
-#define     LED_RGB_ChStartupBehaviorMask 0x18
-#define     LED_RGB_ChStartupBehaviorShift 3
-#define LED_RGB_ChStatusOnOffSend                   14      // 1 Bit, Bit 7
-#define     LED_RGB_ChStatusOnOffSendMask 0x80
-#define     LED_RGB_ChStatusOnOffSendShift 7
-#define LED_RGB_ChStatusBrightnessSend              14      // 1 Bit, Bit 6
-#define     LED_RGB_ChStatusBrightnessSendMask 0x40
-#define     LED_RGB_ChStatusBrightnessSendShift 6
-#define LED_RGB_ChStatusTempSend                    14      // 1 Bit, Bit 5
-#define     LED_RGB_ChStatusTempSendMask 0x20
-#define     LED_RGB_ChStatusTempSendShift 5
-#define LED_RGB_ChStatusRGBSend                     14      // 1 Bit, Bit 4
-#define     LED_RGB_ChStatusRGBSendMask 0x10
-#define     LED_RGB_ChStatusRGBSendShift 4
-#define LED_RGB_ChStatusHSVSend                     14      // 1 Bit, Bit 3
-#define     LED_RGB_ChStatusHSVSendMask 0x08
-#define     LED_RGB_ChStatusHSVSendShift 3
-#define LED_RGB_ChStatusOnOffBase                   15      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChStatusOnOffBaseMask 0xC0
-#define     LED_RGB_ChStatusOnOffBaseShift 6
-#define LED_RGB_ChStatusOnOffTime                   15      // 14 Bits, Bit 13-0
-#define     LED_RGB_ChStatusOnOffTimeMask 0x3FFF
-#define     LED_RGB_ChStatusOnOffTimeShift 0
-#define LED_RGB_ChStatusBrightnessMinChangePercent  17      // uint8_t
-#define LED_RGB_ChStatusBrightnessMinChangeAbsolute 18      // uint8_t
-#define LED_RGB_ChStatusBrightnessBase              19      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChStatusBrightnessBaseMask 0xC0
-#define     LED_RGB_ChStatusBrightnessBaseShift 6
-#define LED_RGB_ChStatusBrightnessTime              19      // 14 Bits, Bit 13-0
-#define     LED_RGB_ChStatusBrightnessTimeMask 0x3FFF
-#define     LED_RGB_ChStatusBrightnessTimeShift 0
-#define LED_RGB_ChStatusTempMinChangePercent        21      // uint8_t
-#define LED_RGB_ChStatusTempMinChangeAbsolute       22      // uint16_t
-#define LED_RGB_ChStatusTempBase                    24      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChStatusTempBaseMask 0xC0
-#define     LED_RGB_ChStatusTempBaseShift 6
-#define LED_RGB_ChStatusTempTime                    24      // 14 Bits, Bit 13-0
-#define     LED_RGB_ChStatusTempTimeMask 0x3FFF
-#define     LED_RGB_ChStatusTempTimeShift 0
-#define LED_RGB_ChStatusRGBBase                     26      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChStatusRGBBaseMask 0xC0
-#define     LED_RGB_ChStatusRGBBaseShift 6
-#define LED_RGB_ChStatusRGBTime                     26      // 14 Bits, Bit 13-0
-#define     LED_RGB_ChStatusRGBTimeMask 0x3FFF
-#define     LED_RGB_ChStatusRGBTimeShift 0
-#define LED_RGB_ChStatusHSVBase                     28      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChStatusHSVBaseMask 0xC0
-#define     LED_RGB_ChStatusHSVBaseShift 6
-#define LED_RGB_ChStatusHSVTime                     28      // 14 Bits, Bit 13-0
-#define     LED_RGB_ChStatusHSVTimeMask 0x3FFF
-#define     LED_RGB_ChStatusHSVTimeShift 0
-#define LED_RGB_ChStairCaseActive                   30      // 1 Bit, Bit 7
-#define     LED_RGB_ChStairCaseActiveMask 0x80
-#define     LED_RGB_ChStairCaseActiveShift 7
-#define LED_RGB_ChStairCaseTrigger                  30      // 1 Bit, Bit 6
-#define     LED_RGB_ChStairCaseTriggerMask 0x40
-#define     LED_RGB_ChStairCaseTriggerShift 6
-#define LED_RGB_ChStairCaseBase                     31      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChStairCaseBaseMask 0xC0
-#define     LED_RGB_ChStairCaseBaseShift 6
-#define LED_RGB_ChStairCaseTime                     31      // 14 Bits, Bit 13-0
-#define     LED_RGB_ChStairCaseTimeMask 0x3FFF
-#define     LED_RGB_ChStairCaseTimeShift 0
-#define LED_RGB_ChColorDay                          33      // 5 Bits, Bit 7-3
-#define     LED_RGB_ChColorDayMask 0xF8
-#define     LED_RGB_ChColorDayShift 3
-#define LED_RGB_ChColorDayPicker                    34      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChColorDayPickerMask 0xFFFFFF00
-#define     LED_RGB_ChColorDayPickerShift 8
-#define LED_RGB_ChColorDayTemp                      35      // uint16_t
-#define LED_RGB_ChColorDayBase                      37      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChColorDayBaseMask 0xC0
-#define     LED_RGB_ChColorDayBaseShift 6
-#define LED_RGB_ChColorDayTime                      37      // 14 Bits, Bit 13-0
-#define     LED_RGB_ChColorDayTimeMask 0x3FFF
-#define     LED_RGB_ChColorDayTimeShift 0
-#define LED_RGB_ChColorNight                        39      // 5 Bits, Bit 7-3
-#define     LED_RGB_ChColorNightMask 0xF8
-#define     LED_RGB_ChColorNightShift 3
-#define LED_RGB_ChColorNightPicker                  40      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChColorNightPickerMask 0xFFFFFF00
-#define     LED_RGB_ChColorNightPickerShift 8
-#define LED_RGB_ChColorNightTemp                    41      // uint16_t
-#define LED_RGB_ChColorNightBase                    43      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChColorNightBaseMask 0xC0
-#define     LED_RGB_ChColorNightBaseShift 6
-#define LED_RGB_ChColorNightTime                    43      // 14 Bits, Bit 13-0
-#define     LED_RGB_ChColorNightTimeMask 0x3FFF
-#define     LED_RGB_ChColorNightTimeShift 0
-#define LED_RGB_ChScenesActive                      45      // 1 Bit, Bit 7
-#define     LED_RGB_ChScenesActiveMask 0x80
-#define     LED_RGB_ChScenesActiveShift 7
-#define LED_RGB_ChScenesDisableNightSw              45      // 1 Bit, Bit 6
-#define     LED_RGB_ChScenesDisableNightSwMask 0x40
-#define     LED_RGB_ChScenesDisableNightSwShift 6
-#define LED_RGB_ChSceneA_Type                       46      // 3 Bits, Bit 7-5
-#define     LED_RGB_ChSceneA_TypeMask 0xE0
-#define     LED_RGB_ChSceneA_TypeShift 5
-#define LED_RGB_ChSceneA_ValueType                  46      // 3 Bits, Bit 4-2
-#define     LED_RGB_ChSceneA_ValueTypeMask 0x1C
-#define     LED_RGB_ChSceneA_ValueTypeShift 2
-#define LED_RGB_ChSceneA_Lockobject                 46      // 1 Bit, Bit 1
-#define     LED_RGB_ChSceneA_LockobjectMask 0x02
-#define     LED_RGB_ChSceneA_LockobjectShift 1
-#define LED_RGB_ChSceneA_LockobjectFunc             46      // 2 Bits, Bit 0--1
-#define LED_RGB_ChSceneA_AllowSave                  47      // 1 Bit, Bit 7
-#define     LED_RGB_ChSceneA_AllowSaveMask 0x80
-#define     LED_RGB_ChSceneA_AllowSaveShift 7
-#define LED_RGB_ChSceneA_Number                     47      // 7 Bits, Bit 6-0
-#define     LED_RGB_ChSceneA_NumberMask 0x7F
-#define     LED_RGB_ChSceneA_NumberShift 0
-#define LED_RGB_ChSceneA_Function                   48      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneA_FunctionMask 0xC0
-#define     LED_RGB_ChSceneA_FunctionShift 6
-#define LED_RGB_ChSceneA_Sequence                   48      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneA_SequenceMask 0xC0
-#define     LED_RGB_ChSceneA_SequenceShift 6
-#define LED_RGB_ChSceneA_Brightness                 48      // uint8_t
-#define LED_RGB_ChSceneA_RGB                        48      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChSceneA_RGBMask 0xFFFFFF00
-#define     LED_RGB_ChSceneA_RGBShift 8
-#define LED_RGB_ChSceneA_Hue                        48      // uint8_t
-#define LED_RGB_ChSceneA_Sat                        48      // uint8_t
-#define LED_RGB_ChSceneB_Type                       51      // 3 Bits, Bit 7-5
-#define     LED_RGB_ChSceneB_TypeMask 0xE0
-#define     LED_RGB_ChSceneB_TypeShift 5
-#define LED_RGB_ChSceneB_ValueType                  51      // 3 Bits, Bit 4-2
-#define     LED_RGB_ChSceneB_ValueTypeMask 0x1C
-#define     LED_RGB_ChSceneB_ValueTypeShift 2
-#define LED_RGB_ChSceneB_Lockobject                 51      // 1 Bit, Bit 1
-#define     LED_RGB_ChSceneB_LockobjectMask 0x02
-#define     LED_RGB_ChSceneB_LockobjectShift 1
-#define LED_RGB_ChSceneB_LockobjectFunc             51      // 2 Bits, Bit 0--1
-#define LED_RGB_ChSceneB_AllowSave                  52      // 1 Bit, Bit 7
-#define     LED_RGB_ChSceneB_AllowSaveMask 0x80
-#define     LED_RGB_ChSceneB_AllowSaveShift 7
-#define LED_RGB_ChSceneB_Number                     52      // 7 Bits, Bit 6-0
-#define     LED_RGB_ChSceneB_NumberMask 0x7F
-#define     LED_RGB_ChSceneB_NumberShift 0
-#define LED_RGB_ChSceneB_Function                   53      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneB_FunctionMask 0xC0
-#define     LED_RGB_ChSceneB_FunctionShift 6
-#define LED_RGB_ChSceneB_Sequence                   53      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneB_SequenceMask 0xC0
-#define     LED_RGB_ChSceneB_SequenceShift 6
-#define LED_RGB_ChSceneB_Brightness                 53      // uint8_t
-#define LED_RGB_ChSceneB_RGB                        53      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChSceneB_RGBMask 0xFFFFFF00
-#define     LED_RGB_ChSceneB_RGBShift 8
-#define LED_RGB_ChSceneB_Hue                        53      // uint8_t
-#define LED_RGB_ChSceneB_Sat                        53      // uint8_t
-#define LED_RGB_ChSceneC_Type                       56      // 3 Bits, Bit 7-5
-#define     LED_RGB_ChSceneC_TypeMask 0xE0
-#define     LED_RGB_ChSceneC_TypeShift 5
-#define LED_RGB_ChSceneC_ValueType                  56      // 3 Bits, Bit 4-2
-#define     LED_RGB_ChSceneC_ValueTypeMask 0x1C
-#define     LED_RGB_ChSceneC_ValueTypeShift 2
-#define LED_RGB_ChSceneC_Lockobject                 56      // 1 Bit, Bit 1
-#define     LED_RGB_ChSceneC_LockobjectMask 0x02
-#define     LED_RGB_ChSceneC_LockobjectShift 1
-#define LED_RGB_ChSceneC_LockobjectFunc             56      // 2 Bits, Bit 0--1
-#define LED_RGB_ChSceneC_AllowSave                  57      // 1 Bit, Bit 7
-#define     LED_RGB_ChSceneC_AllowSaveMask 0x80
-#define     LED_RGB_ChSceneC_AllowSaveShift 7
-#define LED_RGB_ChSceneC_Number                     57      // 7 Bits, Bit 6-0
-#define     LED_RGB_ChSceneC_NumberMask 0x7F
-#define     LED_RGB_ChSceneC_NumberShift 0
-#define LED_RGB_ChSceneC_Function                   58      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneC_FunctionMask 0xC0
-#define     LED_RGB_ChSceneC_FunctionShift 6
-#define LED_RGB_ChSceneC_Sequence                   58      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneC_SequenceMask 0xC0
-#define     LED_RGB_ChSceneC_SequenceShift 6
-#define LED_RGB_ChSceneC_Brightness                 58      // uint8_t
-#define LED_RGB_ChSceneC_RGB                        58      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChSceneC_RGBMask 0xFFFFFF00
-#define     LED_RGB_ChSceneC_RGBShift 8
-#define LED_RGB_ChSceneC_Hue                        58      // uint8_t
-#define LED_RGB_ChSceneC_Sat                        58      // uint8_t
-#define LED_RGB_ChSceneD_Type                       61      // 3 Bits, Bit 7-5
-#define     LED_RGB_ChSceneD_TypeMask 0xE0
-#define     LED_RGB_ChSceneD_TypeShift 5
-#define LED_RGB_ChSceneD_ValueType                  61      // 3 Bits, Bit 4-2
-#define     LED_RGB_ChSceneD_ValueTypeMask 0x1C
-#define     LED_RGB_ChSceneD_ValueTypeShift 2
-#define LED_RGB_ChSceneD_Lockobject                 61      // 1 Bit, Bit 1
-#define     LED_RGB_ChSceneD_LockobjectMask 0x02
-#define     LED_RGB_ChSceneD_LockobjectShift 1
-#define LED_RGB_ChSceneD_LockobjectFunc             61      // 2 Bits, Bit 0--1
-#define LED_RGB_ChSceneD_AllowSave                  62      // 1 Bit, Bit 7
-#define     LED_RGB_ChSceneD_AllowSaveMask 0x80
-#define     LED_RGB_ChSceneD_AllowSaveShift 7
-#define LED_RGB_ChSceneD_Number                     62      // 7 Bits, Bit 6-0
-#define     LED_RGB_ChSceneD_NumberMask 0x7F
-#define     LED_RGB_ChSceneD_NumberShift 0
-#define LED_RGB_ChSceneD_Function                   63      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneD_FunctionMask 0xC0
-#define     LED_RGB_ChSceneD_FunctionShift 6
-#define LED_RGB_ChSceneD_Sequence                   63      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneD_SequenceMask 0xC0
-#define     LED_RGB_ChSceneD_SequenceShift 6
-#define LED_RGB_ChSceneD_Brightness                 63      // uint8_t
-#define LED_RGB_ChSceneD_RGB                        63      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChSceneD_RGBMask 0xFFFFFF00
-#define     LED_RGB_ChSceneD_RGBShift 8
-#define LED_RGB_ChSceneD_Hue                        63      // uint8_t
-#define LED_RGB_ChSceneD_Sat                        63      // uint8_t
-#define LED_RGB_ChSceneE_Type                       66      // 3 Bits, Bit 7-5
-#define     LED_RGB_ChSceneE_TypeMask 0xE0
-#define     LED_RGB_ChSceneE_TypeShift 5
-#define LED_RGB_ChSceneE_ValueType                  66      // 3 Bits, Bit 4-2
-#define     LED_RGB_ChSceneE_ValueTypeMask 0x1C
-#define     LED_RGB_ChSceneE_ValueTypeShift 2
-#define LED_RGB_ChSceneE_Lockobject                 66      // 1 Bit, Bit 1
-#define     LED_RGB_ChSceneE_LockobjectMask 0x02
-#define     LED_RGB_ChSceneE_LockobjectShift 1
-#define LED_RGB_ChSceneE_LockobjectFunc             66      // 2 Bits, Bit 0--1
-#define LED_RGB_ChSceneE_AllowSave                  67      // 1 Bit, Bit 7
-#define     LED_RGB_ChSceneE_AllowSaveMask 0x80
-#define     LED_RGB_ChSceneE_AllowSaveShift 7
-#define LED_RGB_ChSceneE_Number                     67      // 7 Bits, Bit 6-0
-#define     LED_RGB_ChSceneE_NumberMask 0x7F
-#define     LED_RGB_ChSceneE_NumberShift 0
-#define LED_RGB_ChSceneE_Function                   68      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneE_FunctionMask 0xC0
-#define     LED_RGB_ChSceneE_FunctionShift 6
-#define LED_RGB_ChSceneE_Sequence                   68      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneE_SequenceMask 0xC0
-#define     LED_RGB_ChSceneE_SequenceShift 6
-#define LED_RGB_ChSceneE_Brightness                 68      // uint8_t
-#define LED_RGB_ChSceneE_RGB                        68      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChSceneE_RGBMask 0xFFFFFF00
-#define     LED_RGB_ChSceneE_RGBShift 8
-#define LED_RGB_ChSceneE_Hue                        68      // uint8_t
-#define LED_RGB_ChSceneE_Sat                        68      // uint8_t
-#define LED_RGB_ChSceneF_Type                       71      // 3 Bits, Bit 7-5
-#define     LED_RGB_ChSceneF_TypeMask 0xE0
-#define     LED_RGB_ChSceneF_TypeShift 5
-#define LED_RGB_ChSceneF_ValueType                  71      // 3 Bits, Bit 4-2
-#define     LED_RGB_ChSceneF_ValueTypeMask 0x1C
-#define     LED_RGB_ChSceneF_ValueTypeShift 2
-#define LED_RGB_ChSceneF_Lockobject                 71      // 1 Bit, Bit 1
-#define     LED_RGB_ChSceneF_LockobjectMask 0x02
-#define     LED_RGB_ChSceneF_LockobjectShift 1
-#define LED_RGB_ChSceneF_LockobjectFunc             71      // 2 Bits, Bit 0--1
-#define LED_RGB_ChSceneF_AllowSave                  72      // 1 Bit, Bit 7
-#define     LED_RGB_ChSceneF_AllowSaveMask 0x80
-#define     LED_RGB_ChSceneF_AllowSaveShift 7
-#define LED_RGB_ChSceneF_Number                     72      // 7 Bits, Bit 6-0
-#define     LED_RGB_ChSceneF_NumberMask 0x7F
-#define     LED_RGB_ChSceneF_NumberShift 0
-#define LED_RGB_ChSceneF_Function                   73      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneF_FunctionMask 0xC0
-#define     LED_RGB_ChSceneF_FunctionShift 6
-#define LED_RGB_ChSceneF_Sequence                   73      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneF_SequenceMask 0xC0
-#define     LED_RGB_ChSceneF_SequenceShift 6
-#define LED_RGB_ChSceneF_Brightness                 73      // uint8_t
-#define LED_RGB_ChSceneF_RGB                        73      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChSceneF_RGBMask 0xFFFFFF00
-#define     LED_RGB_ChSceneF_RGBShift 8
-#define LED_RGB_ChSceneF_Hue                        73      // uint8_t
-#define LED_RGB_ChSceneF_Sat                        73      // uint8_t
-#define LED_RGB_ChSceneG_Type                       76      // 3 Bits, Bit 7-5
-#define     LED_RGB_ChSceneG_TypeMask 0xE0
-#define     LED_RGB_ChSceneG_TypeShift 5
-#define LED_RGB_ChSceneG_ValueType                  76      // 3 Bits, Bit 4-2
-#define     LED_RGB_ChSceneG_ValueTypeMask 0x1C
-#define     LED_RGB_ChSceneG_ValueTypeShift 2
-#define LED_RGB_ChSceneG_Lockobject                 76      // 1 Bit, Bit 1
-#define     LED_RGB_ChSceneG_LockobjectMask 0x02
-#define     LED_RGB_ChSceneG_LockobjectShift 1
-#define LED_RGB_ChSceneG_LockobjectFunc             76      // 2 Bits, Bit 0--1
-#define LED_RGB_ChSceneG_AllowSave                  77      // 1 Bit, Bit 7
-#define     LED_RGB_ChSceneG_AllowSaveMask 0x80
-#define     LED_RGB_ChSceneG_AllowSaveShift 7
-#define LED_RGB_ChSceneG_Number                     77      // 7 Bits, Bit 6-0
-#define     LED_RGB_ChSceneG_NumberMask 0x7F
-#define     LED_RGB_ChSceneG_NumberShift 0
-#define LED_RGB_ChSceneG_Function                   78      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneG_FunctionMask 0xC0
-#define     LED_RGB_ChSceneG_FunctionShift 6
-#define LED_RGB_ChSceneG_Sequence                   78      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneG_SequenceMask 0xC0
-#define     LED_RGB_ChSceneG_SequenceShift 6
-#define LED_RGB_ChSceneG_Brightness                 78      // uint8_t
-#define LED_RGB_ChSceneG_RGB                        78      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChSceneG_RGBMask 0xFFFFFF00
-#define     LED_RGB_ChSceneG_RGBShift 8
-#define LED_RGB_ChSceneG_Hue                        78      // uint8_t
-#define LED_RGB_ChSceneG_Sat                        78      // uint8_t
-#define LED_RGB_ChSceneH_Type                       81      // 3 Bits, Bit 7-5
-#define     LED_RGB_ChSceneH_TypeMask 0xE0
-#define     LED_RGB_ChSceneH_TypeShift 5
-#define LED_RGB_ChSceneH_ValueType                  81      // 3 Bits, Bit 4-2
-#define     LED_RGB_ChSceneH_ValueTypeMask 0x1C
-#define     LED_RGB_ChSceneH_ValueTypeShift 2
-#define LED_RGB_ChSceneH_Lockobject                 81      // 1 Bit, Bit 1
-#define     LED_RGB_ChSceneH_LockobjectMask 0x02
-#define     LED_RGB_ChSceneH_LockobjectShift 1
-#define LED_RGB_ChSceneH_LockobjectFunc             81      // 2 Bits, Bit 0--1
-#define LED_RGB_ChSceneH_AllowSave                  82      // 1 Bit, Bit 7
-#define     LED_RGB_ChSceneH_AllowSaveMask 0x80
-#define     LED_RGB_ChSceneH_AllowSaveShift 7
-#define LED_RGB_ChSceneH_Number                     82      // 7 Bits, Bit 6-0
-#define     LED_RGB_ChSceneH_NumberMask 0x7F
-#define     LED_RGB_ChSceneH_NumberShift 0
-#define LED_RGB_ChSceneH_Function                   83      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneH_FunctionMask 0xC0
-#define     LED_RGB_ChSceneH_FunctionShift 6
-#define LED_RGB_ChSceneH_Sequence                   83      // 2 Bits, Bit 7-6
-#define     LED_RGB_ChSceneH_SequenceMask 0xC0
-#define     LED_RGB_ChSceneH_SequenceShift 6
-#define LED_RGB_ChSceneH_Brightness                 83      // uint8_t
-#define LED_RGB_ChSceneH_RGB                        83      // 24 Bits, Bit 31-8
-#define     LED_RGB_ChSceneH_RGBMask 0xFFFFFF00
-#define     LED_RGB_ChSceneH_RGBShift 8
-#define LED_RGB_ChSceneH_Hue                        83      // uint8_t
-#define LED_RGB_ChSceneH_Sat                        83      // uint8_t
-
-// Dimmzeit Tag An
-#define ParamLED_RGB_ChLightDimmDayOnTime                (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChLightDimmDayOnTime)))
-// Dimmzeit Tag Aus
-#define ParamLED_RGB_ChLightDimmDayOffTime               (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChLightDimmDayOffTime)))
-// Dimmzeit Nacht An
-#define ParamLED_RGB_ChLightDimmNightOnTime              (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChLightDimmNightOnTime)))
-// Dimmzeit Nacht Aus
-#define ParamLED_RGB_ChLightDimmNightOffTime             (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChLightDimmNightOffTime)))
-// Dimmzeit Relativ
-#define ParamLED_RGB_ChLightDimmRelTime                  (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChLightDimmRelTime)))
-// Helligkeit min.
-#define ParamLED_RGB_ChBrightnessMin                     (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChBrightnessMin)))
-// Helligkeit max. (Tag)
-#define ParamLED_RGB_ChBrightnessMaxDay                  (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChBrightnessMaxDay)))
-// Helligkeit max. (Nacht)
-#define ParamLED_RGB_ChBrightnessMaxNight                (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChBrightnessMaxNight)))
-// Dimmkurve
-#define ParamLED_RGB_ChDimCurve                          ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChDimCurve)) & LED_RGB_ChDimCurveMask) >> LED_RGB_ChDimCurveShift)
-// Einschaltverhalten
-#define ParamLED_RGB_ChStartupBehavior                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStartupBehavior)) & LED_RGB_ChStartupBehaviorMask) >> LED_RGB_ChStartupBehaviorShift)
-// Status Ein/Aus senden
-#define ParamLED_RGB_ChStatusOnOffSend                   ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusOnOffSend)) & LED_RGB_ChStatusOnOffSendMask))
-// Status Helligkeit senden
-#define ParamLED_RGB_ChStatusBrightnessSend              ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusBrightnessSend)) & LED_RGB_ChStatusBrightnessSendMask))
-// Status Farbtemperatur senden
-#define ParamLED_RGB_ChStatusTempSend                    ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusTempSend)) & LED_RGB_ChStatusTempSendMask))
-// Status RGB senden
-#define ParamLED_RGB_ChStatusRGBSend                     ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusRGBSend)) & LED_RGB_ChStatusRGBSendMask))
-// Status HSV senden
-#define ParamLED_RGB_ChStatusHSVSend                     ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusHSVSend)) & LED_RGB_ChStatusHSVSendMask))
-// Zeitbasis
-#define ParamLED_RGB_ChStatusOnOffBase                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusOnOffBase)) & LED_RGB_ChStatusOnOffBaseMask) >> LED_RGB_ChStatusOnOffBaseShift)
-// Zeit
-#define ParamLED_RGB_ChStatusOnOffTime                   (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusOnOffTime)) & LED_RGB_ChStatusOnOffTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_RGB_ChStatusOnOffTimeMS                 (paramDelay(knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusOnOffTime))))
-// Mindeständerung relativ
-#define ParamLED_RGB_ChStatusBrightnessMinChangePercent  (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusBrightnessMinChangePercent)))
-// Mindeständerung absolut
-#define ParamLED_RGB_ChStatusBrightnessMinChangeAbsolute (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusBrightnessMinChangeAbsolute)))
-// Zeitbasis
-#define ParamLED_RGB_ChStatusBrightnessBase              ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusBrightnessBase)) & LED_RGB_ChStatusBrightnessBaseMask) >> LED_RGB_ChStatusBrightnessBaseShift)
-// Zeit
-#define ParamLED_RGB_ChStatusBrightnessTime              (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusBrightnessTime)) & LED_RGB_ChStatusBrightnessTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_RGB_ChStatusBrightnessTimeMS            (paramDelay(knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusBrightnessTime))))
-// Mindeständerung relativ
-#define ParamLED_RGB_ChStatusTempMinChangePercent        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusTempMinChangePercent)))
-// Mindeständerung absolut
-#define ParamLED_RGB_ChStatusTempMinChangeAbsolute       (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusTempMinChangeAbsolute)))
-// Zeitbasis
-#define ParamLED_RGB_ChStatusTempBase                    ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusTempBase)) & LED_RGB_ChStatusTempBaseMask) >> LED_RGB_ChStatusTempBaseShift)
-// Zeit
-#define ParamLED_RGB_ChStatusTempTime                    (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusTempTime)) & LED_RGB_ChStatusTempTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_RGB_ChStatusTempTimeMS                  (paramDelay(knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusTempTime))))
-// Zeitbasis
-#define ParamLED_RGB_ChStatusRGBBase                     ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusRGBBase)) & LED_RGB_ChStatusRGBBaseMask) >> LED_RGB_ChStatusRGBBaseShift)
-// Zeit
-#define ParamLED_RGB_ChStatusRGBTime                     (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusRGBTime)) & LED_RGB_ChStatusRGBTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_RGB_ChStatusRGBTimeMS                   (paramDelay(knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusRGBTime))))
-// Zeitbasis
-#define ParamLED_RGB_ChStatusHSVBase                     ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusHSVBase)) & LED_RGB_ChStatusHSVBaseMask) >> LED_RGB_ChStatusHSVBaseShift)
-// Zeit
-#define ParamLED_RGB_ChStatusHSVTime                     (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusHSVTime)) & LED_RGB_ChStatusHSVTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_RGB_ChStatusHSVTimeMS                   (paramDelay(knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStatusHSVTime))))
-// Treppenlichtfunktion
-#define ParamLED_RGB_ChStairCaseActive                   ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStairCaseActive)) & LED_RGB_ChStairCaseActiveMask))
-// Treppenlicht Trigger
-#define ParamLED_RGB_ChStairCaseTrigger                  ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStairCaseTrigger)) & LED_RGB_ChStairCaseTriggerMask))
-// Zeitbasis
-#define ParamLED_RGB_ChStairCaseBase                     ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChStairCaseBase)) & LED_RGB_ChStairCaseBaseMask) >> LED_RGB_ChStairCaseBaseShift)
-// Zeit
-#define ParamLED_RGB_ChStairCaseTime                     (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStairCaseTime)) & LED_RGB_ChStairCaseTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_RGB_ChStairCaseTimeMS                   (paramDelay(knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChStairCaseTime))))
-// Farbe Tag
-#define ParamLED_RGB_ChColorDay                          ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChColorDay)) & LED_RGB_ChColorDayMask) >> LED_RGB_ChColorDayShift)
-// Farbe Tag 3-Byte-RGB
-#define ParamLED_RGB_ChColorDayPicker                    ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChColorDayPicker)) & LED_RGB_ChColorDayPickerMask) >> LED_RGB_ChColorDayPickerShift)
-// Farbtemperatur Tag
-#define ParamLED_RGB_ChColorDayTemp                      (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChColorDayTemp)))
-// Zeitbasis
-#define ParamLED_RGB_ChColorDayBase                      ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChColorDayBase)) & LED_RGB_ChColorDayBaseMask) >> LED_RGB_ChColorDayBaseShift)
-// Zeit
-#define ParamLED_RGB_ChColorDayTime                      (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChColorDayTime)) & LED_RGB_ChColorDayTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_RGB_ChColorDayTimeMS                    (paramDelay(knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChColorDayTime))))
-// Farbe Nacht
-#define ParamLED_RGB_ChColorNight                        ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChColorNight)) & LED_RGB_ChColorNightMask) >> LED_RGB_ChColorNightShift)
-// Farbe Nacht 3-Byte-RGB
-#define ParamLED_RGB_ChColorNightPicker                  ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChColorNightPicker)) & LED_RGB_ChColorNightPickerMask) >> LED_RGB_ChColorNightPickerShift)
-// Farbtemperatur Nacht
-#define ParamLED_RGB_ChColorNightTemp                    (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChColorNightTemp)))
-// Zeitbasis
-#define ParamLED_RGB_ChColorNightBase                    ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChColorNightBase)) & LED_RGB_ChColorNightBaseMask) >> LED_RGB_ChColorNightBaseShift)
-// Zeit
-#define ParamLED_RGB_ChColorNightTime                    (knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChColorNightTime)) & LED_RGB_ChColorNightTimeMask)
-// Zeit (in Millisekunden)
-#define ParamLED_RGB_ChColorNightTimeMS                  (paramDelay(knx.paramWord(LED_RGB_ParamCalcIndex(LED_RGB_ChColorNightTime))))
-// Szenen
-#define ParamLED_RGB_ChScenesActive                      ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChScenesActive)) & LED_RGB_ChScenesActiveMask))
-// Deaktivierung bei Nachtumschaltung
-#define ParamLED_RGB_ChScenesDisableNightSw              ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChScenesDisableNightSw)) & LED_RGB_ChScenesDisableNightSwMask))
-// Typ
-#define ParamLED_RGB_ChSceneA_Type                       ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_Type)) & LED_RGB_ChSceneA_TypeMask) >> LED_RGB_ChSceneA_TypeShift)
-// Typ
-#define ParamLED_RGB_ChSceneA_ValueType                  ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_ValueType)) & LED_RGB_ChSceneA_ValueTypeMask) >> LED_RGB_ChSceneA_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_RGB_ChSceneA_Lockobject                 ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_Lockobject)) & LED_RGB_ChSceneA_LockobjectMask))
-// Sperren
-#define ParamLED_RGB_ChSceneA_LockobjectFunc             (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_LockobjectFunc)))
-// Speichern
-#define ParamLED_RGB_ChSceneA_AllowSave                  ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_AllowSave)) & LED_RGB_ChSceneA_AllowSaveMask))
-// Typ
-#define ParamLED_RGB_ChSceneA_Number                     (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_Number)) & LED_RGB_ChSceneA_NumberMask)
-// Funktion
-#define ParamLED_RGB_ChSceneA_Function                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_Function)) & LED_RGB_ChSceneA_FunctionMask) >> LED_RGB_ChSceneA_FunctionShift)
-// Ablauf
-#define ParamLED_RGB_ChSceneA_Sequence                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_Sequence)) & LED_RGB_ChSceneA_SequenceMask) >> LED_RGB_ChSceneA_SequenceShift)
-// Helligkeit
-#define ParamLED_RGB_ChSceneA_Brightness                 (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_Brightness)))
-// Lichtfarbe RGB
-#define ParamLED_RGB_ChSceneA_RGB                        ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_RGB)) & LED_RGB_ChSceneA_RGBMask) >> LED_RGB_ChSceneA_RGBShift)
-// Hue
-#define ParamLED_RGB_ChSceneA_Hue                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_Hue)))
-// Saturation
-#define ParamLED_RGB_ChSceneA_Sat                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneA_Sat)))
-// Typ
-#define ParamLED_RGB_ChSceneB_Type                       ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_Type)) & LED_RGB_ChSceneB_TypeMask) >> LED_RGB_ChSceneB_TypeShift)
-// Typ
-#define ParamLED_RGB_ChSceneB_ValueType                  ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_ValueType)) & LED_RGB_ChSceneB_ValueTypeMask) >> LED_RGB_ChSceneB_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_RGB_ChSceneB_Lockobject                 ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_Lockobject)) & LED_RGB_ChSceneB_LockobjectMask))
-// Sperren
-#define ParamLED_RGB_ChSceneB_LockobjectFunc             (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_LockobjectFunc)))
-// Speichern
-#define ParamLED_RGB_ChSceneB_AllowSave                  ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_AllowSave)) & LED_RGB_ChSceneB_AllowSaveMask))
-// Typ
-#define ParamLED_RGB_ChSceneB_Number                     (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_Number)) & LED_RGB_ChSceneB_NumberMask)
-// Funktion
-#define ParamLED_RGB_ChSceneB_Function                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_Function)) & LED_RGB_ChSceneB_FunctionMask) >> LED_RGB_ChSceneB_FunctionShift)
-// Ablauf
-#define ParamLED_RGB_ChSceneB_Sequence                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_Sequence)) & LED_RGB_ChSceneB_SequenceMask) >> LED_RGB_ChSceneB_SequenceShift)
-// Helligkeit
-#define ParamLED_RGB_ChSceneB_Brightness                 (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_Brightness)))
-// Lichtfarbe RGB
-#define ParamLED_RGB_ChSceneB_RGB                        ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_RGB)) & LED_RGB_ChSceneB_RGBMask) >> LED_RGB_ChSceneB_RGBShift)
-// Hue
-#define ParamLED_RGB_ChSceneB_Hue                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_Hue)))
-// Saturation
-#define ParamLED_RGB_ChSceneB_Sat                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneB_Sat)))
-// Typ
-#define ParamLED_RGB_ChSceneC_Type                       ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_Type)) & LED_RGB_ChSceneC_TypeMask) >> LED_RGB_ChSceneC_TypeShift)
-// Typ
-#define ParamLED_RGB_ChSceneC_ValueType                  ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_ValueType)) & LED_RGB_ChSceneC_ValueTypeMask) >> LED_RGB_ChSceneC_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_RGB_ChSceneC_Lockobject                 ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_Lockobject)) & LED_RGB_ChSceneC_LockobjectMask))
-// Sperren
-#define ParamLED_RGB_ChSceneC_LockobjectFunc             (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_LockobjectFunc)))
-// Speichern
-#define ParamLED_RGB_ChSceneC_AllowSave                  ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_AllowSave)) & LED_RGB_ChSceneC_AllowSaveMask))
-// Typ
-#define ParamLED_RGB_ChSceneC_Number                     (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_Number)) & LED_RGB_ChSceneC_NumberMask)
-// Funktion
-#define ParamLED_RGB_ChSceneC_Function                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_Function)) & LED_RGB_ChSceneC_FunctionMask) >> LED_RGB_ChSceneC_FunctionShift)
-// Ablauf
-#define ParamLED_RGB_ChSceneC_Sequence                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_Sequence)) & LED_RGB_ChSceneC_SequenceMask) >> LED_RGB_ChSceneC_SequenceShift)
-// Helligkeit
-#define ParamLED_RGB_ChSceneC_Brightness                 (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_Brightness)))
-// Lichtfarbe RGB
-#define ParamLED_RGB_ChSceneC_RGB                        ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_RGB)) & LED_RGB_ChSceneC_RGBMask) >> LED_RGB_ChSceneC_RGBShift)
-// Hue
-#define ParamLED_RGB_ChSceneC_Hue                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_Hue)))
-// Saturation
-#define ParamLED_RGB_ChSceneC_Sat                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneC_Sat)))
-// Typ
-#define ParamLED_RGB_ChSceneD_Type                       ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_Type)) & LED_RGB_ChSceneD_TypeMask) >> LED_RGB_ChSceneD_TypeShift)
-// Typ
-#define ParamLED_RGB_ChSceneD_ValueType                  ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_ValueType)) & LED_RGB_ChSceneD_ValueTypeMask) >> LED_RGB_ChSceneD_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_RGB_ChSceneD_Lockobject                 ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_Lockobject)) & LED_RGB_ChSceneD_LockobjectMask))
-// Sperren
-#define ParamLED_RGB_ChSceneD_LockobjectFunc             (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_LockobjectFunc)))
-// Speichern
-#define ParamLED_RGB_ChSceneD_AllowSave                  ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_AllowSave)) & LED_RGB_ChSceneD_AllowSaveMask))
-// Typ
-#define ParamLED_RGB_ChSceneD_Number                     (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_Number)) & LED_RGB_ChSceneD_NumberMask)
-// Funktion
-#define ParamLED_RGB_ChSceneD_Function                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_Function)) & LED_RGB_ChSceneD_FunctionMask) >> LED_RGB_ChSceneD_FunctionShift)
-// Ablauf
-#define ParamLED_RGB_ChSceneD_Sequence                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_Sequence)) & LED_RGB_ChSceneD_SequenceMask) >> LED_RGB_ChSceneD_SequenceShift)
-// Helligkeit
-#define ParamLED_RGB_ChSceneD_Brightness                 (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_Brightness)))
-// Lichtfarbe RGB
-#define ParamLED_RGB_ChSceneD_RGB                        ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_RGB)) & LED_RGB_ChSceneD_RGBMask) >> LED_RGB_ChSceneD_RGBShift)
-// Hue
-#define ParamLED_RGB_ChSceneD_Hue                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_Hue)))
-// Saturation
-#define ParamLED_RGB_ChSceneD_Sat                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneD_Sat)))
-// Typ
-#define ParamLED_RGB_ChSceneE_Type                       ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_Type)) & LED_RGB_ChSceneE_TypeMask) >> LED_RGB_ChSceneE_TypeShift)
-// Typ
-#define ParamLED_RGB_ChSceneE_ValueType                  ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_ValueType)) & LED_RGB_ChSceneE_ValueTypeMask) >> LED_RGB_ChSceneE_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_RGB_ChSceneE_Lockobject                 ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_Lockobject)) & LED_RGB_ChSceneE_LockobjectMask))
-// Sperren
-#define ParamLED_RGB_ChSceneE_LockobjectFunc             (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_LockobjectFunc)))
-// Speichern
-#define ParamLED_RGB_ChSceneE_AllowSave                  ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_AllowSave)) & LED_RGB_ChSceneE_AllowSaveMask))
-// Typ
-#define ParamLED_RGB_ChSceneE_Number                     (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_Number)) & LED_RGB_ChSceneE_NumberMask)
-// Funktion
-#define ParamLED_RGB_ChSceneE_Function                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_Function)) & LED_RGB_ChSceneE_FunctionMask) >> LED_RGB_ChSceneE_FunctionShift)
-// Ablauf
-#define ParamLED_RGB_ChSceneE_Sequence                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_Sequence)) & LED_RGB_ChSceneE_SequenceMask) >> LED_RGB_ChSceneE_SequenceShift)
-// Helligkeit
-#define ParamLED_RGB_ChSceneE_Brightness                 (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_Brightness)))
-// Lichtfarbe RGB
-#define ParamLED_RGB_ChSceneE_RGB                        ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_RGB)) & LED_RGB_ChSceneE_RGBMask) >> LED_RGB_ChSceneE_RGBShift)
-// Hue
-#define ParamLED_RGB_ChSceneE_Hue                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_Hue)))
-// Saturation
-#define ParamLED_RGB_ChSceneE_Sat                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneE_Sat)))
-// Typ
-#define ParamLED_RGB_ChSceneF_Type                       ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_Type)) & LED_RGB_ChSceneF_TypeMask) >> LED_RGB_ChSceneF_TypeShift)
-// Typ
-#define ParamLED_RGB_ChSceneF_ValueType                  ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_ValueType)) & LED_RGB_ChSceneF_ValueTypeMask) >> LED_RGB_ChSceneF_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_RGB_ChSceneF_Lockobject                 ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_Lockobject)) & LED_RGB_ChSceneF_LockobjectMask))
-// Sperren
-#define ParamLED_RGB_ChSceneF_LockobjectFunc             (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_LockobjectFunc)))
-// Speichern
-#define ParamLED_RGB_ChSceneF_AllowSave                  ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_AllowSave)) & LED_RGB_ChSceneF_AllowSaveMask))
-// Typ
-#define ParamLED_RGB_ChSceneF_Number                     (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_Number)) & LED_RGB_ChSceneF_NumberMask)
-// Funktion
-#define ParamLED_RGB_ChSceneF_Function                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_Function)) & LED_RGB_ChSceneF_FunctionMask) >> LED_RGB_ChSceneF_FunctionShift)
-// Ablauf
-#define ParamLED_RGB_ChSceneF_Sequence                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_Sequence)) & LED_RGB_ChSceneF_SequenceMask) >> LED_RGB_ChSceneF_SequenceShift)
-// Helligkeit
-#define ParamLED_RGB_ChSceneF_Brightness                 (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_Brightness)))
-// Lichtfarbe RGB
-#define ParamLED_RGB_ChSceneF_RGB                        ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_RGB)) & LED_RGB_ChSceneF_RGBMask) >> LED_RGB_ChSceneF_RGBShift)
-// Hue
-#define ParamLED_RGB_ChSceneF_Hue                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_Hue)))
-// Saturation
-#define ParamLED_RGB_ChSceneF_Sat                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneF_Sat)))
-// Typ
-#define ParamLED_RGB_ChSceneG_Type                       ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_Type)) & LED_RGB_ChSceneG_TypeMask) >> LED_RGB_ChSceneG_TypeShift)
-// Typ
-#define ParamLED_RGB_ChSceneG_ValueType                  ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_ValueType)) & LED_RGB_ChSceneG_ValueTypeMask) >> LED_RGB_ChSceneG_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_RGB_ChSceneG_Lockobject                 ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_Lockobject)) & LED_RGB_ChSceneG_LockobjectMask))
-// Sperren
-#define ParamLED_RGB_ChSceneG_LockobjectFunc             (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_LockobjectFunc)))
-// Speichern
-#define ParamLED_RGB_ChSceneG_AllowSave                  ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_AllowSave)) & LED_RGB_ChSceneG_AllowSaveMask))
-// Typ
-#define ParamLED_RGB_ChSceneG_Number                     (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_Number)) & LED_RGB_ChSceneG_NumberMask)
-// Funktion
-#define ParamLED_RGB_ChSceneG_Function                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_Function)) & LED_RGB_ChSceneG_FunctionMask) >> LED_RGB_ChSceneG_FunctionShift)
-// Ablauf
-#define ParamLED_RGB_ChSceneG_Sequence                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_Sequence)) & LED_RGB_ChSceneG_SequenceMask) >> LED_RGB_ChSceneG_SequenceShift)
-// Helligkeit
-#define ParamLED_RGB_ChSceneG_Brightness                 (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_Brightness)))
-// Lichtfarbe RGB
-#define ParamLED_RGB_ChSceneG_RGB                        ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_RGB)) & LED_RGB_ChSceneG_RGBMask) >> LED_RGB_ChSceneG_RGBShift)
-// Hue
-#define ParamLED_RGB_ChSceneG_Hue                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_Hue)))
-// Saturation
-#define ParamLED_RGB_ChSceneG_Sat                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneG_Sat)))
-// Typ
-#define ParamLED_RGB_ChSceneH_Type                       ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_Type)) & LED_RGB_ChSceneH_TypeMask) >> LED_RGB_ChSceneH_TypeShift)
-// Typ
-#define ParamLED_RGB_ChSceneH_ValueType                  ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_ValueType)) & LED_RGB_ChSceneH_ValueTypeMask) >> LED_RGB_ChSceneH_ValueTypeShift)
-// Sperrobjekt
-#define ParamLED_RGB_ChSceneH_Lockobject                 ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_Lockobject)) & LED_RGB_ChSceneH_LockobjectMask))
-// Sperren
-#define ParamLED_RGB_ChSceneH_LockobjectFunc             (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_LockobjectFunc)))
-// Speichern
-#define ParamLED_RGB_ChSceneH_AllowSave                  ((bool)(knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_AllowSave)) & LED_RGB_ChSceneH_AllowSaveMask))
-// Typ
-#define ParamLED_RGB_ChSceneH_Number                     (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_Number)) & LED_RGB_ChSceneH_NumberMask)
-// Funktion
-#define ParamLED_RGB_ChSceneH_Function                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_Function)) & LED_RGB_ChSceneH_FunctionMask) >> LED_RGB_ChSceneH_FunctionShift)
-// Ablauf
-#define ParamLED_RGB_ChSceneH_Sequence                   ((knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_Sequence)) & LED_RGB_ChSceneH_SequenceMask) >> LED_RGB_ChSceneH_SequenceShift)
-// Helligkeit
-#define ParamLED_RGB_ChSceneH_Brightness                 (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_Brightness)))
-// Lichtfarbe RGB
-#define ParamLED_RGB_ChSceneH_RGB                        ((knx.paramInt(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_RGB)) & LED_RGB_ChSceneH_RGBMask) >> LED_RGB_ChSceneH_RGBShift)
-// Hue
-#define ParamLED_RGB_ChSceneH_Hue                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_Hue)))
-// Saturation
-#define ParamLED_RGB_ChSceneH_Sat                        (knx.paramByte(LED_RGB_ParamCalcIndex(LED_RGB_ChSceneH_Sat)))
-
-// deprecated
-#define LED_RGB_KoOffset 302
-
-// Communication objects per channel (multiple occurrence)
-#define LED_RGB_KoBlockOffset 302
-#define LED_RGB_KoBlockSize 17
-
-#define LED_RGB_KoCalcNumber(index) (index + LED_RGB_KoBlockOffset + _channelIndex * LED_RGB_KoBlockSize)
-#define LED_RGB_KoCalcIndex(number) ((number >= LED_RGB_KoCalcNumber(0) && number < LED_RGB_KoCalcNumber(LED_RGB_KoBlockSize)) ? (number - LED_RGB_KoBlockOffset) % LED_RGB_KoBlockSize : -1)
-#define LED_RGB_KoCalcChannel(number) ((number >= LED_RGB_KoBlockOffset && number < LED_RGB_KoBlockOffset + LED_RGB_ChannelCount * LED_RGB_KoBlockSize) ? (number - LED_RGB_KoBlockOffset) / LED_RGB_KoBlockSize : -1)
-
-#define LED_RGB_KoChSwitch 0
-#define LED_RGB_KoChSwitchNoDim 1
-#define LED_RGB_KoChStateOnOff 2
-#define LED_RGB_KoChLocking 3
-#define LED_RGB_KoChStateLocking 4
-#define LED_RGB_KoChBrightness 5
-#define LED_RGB_KoChBrightnessRel 6
-#define LED_RGB_KoChBrightnessStatus 7
-#define LED_RGB_KoChColorTemperature 8
-#define LED_RGB_KoChColorTemperatureRel 9
-#define LED_RGB_KoChColorTemperatureStatus 10
-#define LED_RGB_KoChRGB 11
-#define LED_RGB_KoChRGBStatus 12
-#define LED_RGB_KoChHSV 13
-#define LED_RGB_KoChHSVStatus 14
-#define LED_RGB_KoChNight 15
-#define LED_RGB_KoChScene 16
-
-// Schalten
-#define KoLED_RGB_ChSwitch                            (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChSwitch)))
-// Schalten Sofort
-#define KoLED_RGB_ChSwitchNoDim                       (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChSwitchNoDim)))
-// Status Ein/Aus
-#define KoLED_RGB_ChStateOnOff                        (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChStateOnOff)))
-// Sperren
-#define KoLED_RGB_ChLocking                           (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChLocking)))
-// Sperren Status
-#define KoLED_RGB_ChStateLocking                      (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChStateLocking)))
-// Helligkeit
-#define KoLED_RGB_ChBrightness                        (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChBrightness)))
-// Helligkeit Relativ
-#define KoLED_RGB_ChBrightnessRel                     (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChBrightnessRel)))
-// Helligkeit Status
-#define KoLED_RGB_ChBrightnessStatus                  (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChBrightnessStatus)))
-// Farbtemperatur
-#define KoLED_RGB_ChColorTemperature                  (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChColorTemperature)))
-// Farbtemperatur Relativ
-#define KoLED_RGB_ChColorTemperatureRel               (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChColorTemperatureRel)))
-// Farbtemperatur Status
-#define KoLED_RGB_ChColorTemperatureStatus            (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChColorTemperatureStatus)))
-// RGB
-#define KoLED_RGB_ChRGB                               (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChRGB)))
-// RGB Status
-#define KoLED_RGB_ChRGBStatus                         (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChRGBStatus)))
-// HSV
-#define KoLED_RGB_ChHSV                               (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChHSV)))
-// HSV Status
-#define KoLED_RGB_ChHSVStatus                         (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChHSVStatus)))
-// Nacht
-#define KoLED_RGB_ChNight                             (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChNight)))
-// Szene
-#define KoLED_RGB_ChScene                             (knx.getGroupObject(LED_RGB_KoCalcNumber(LED_RGB_KoChScene)))
-
-#define SWA_VisibleChannels                     2338      // uint8_t
-
-// Verfügbare Kanäle
-#define ParamSWA_VisibleChannels                     (knx.paramByte(SWA_VisibleChannels))
-
-#define SWA_KoCentralFunction 387
-
-// Zentralfunktion
-#define KoSWA_CentralFunction                     (knx.getGroupObject(SWA_KoCentralFunction))
-
-#define SWA_ChannelCount 1
-
-// Parameter per channel
-#define SWA_ParamBlockOffset 2339
-#define SWA_ParamBlockSize 74
-#define SWA_ParamCalcIndex(index) (index + SWA_ParamBlockOffset + _channelIndex * SWA_ParamBlockSize)
-
-#define SWA_ChActive                             0      // 2 Bits, Bit 7-6
-#define     SWA_ChActiveMask 0xC0
-#define     SWA_ChActiveShift 6
-#define SWA_ChSyncSwitch                         0      // 1 Bit, Bit 5
-#define     SWA_ChSyncSwitchMask 0x20
-#define     SWA_ChSyncSwitchShift 5
-#define SWA_ChOperationMode                      0      // 1 Bit, Bit 4
-#define     SWA_ChOperationModeMask 0x10
-#define     SWA_ChOperationModeShift 4
-#define SWA_ChCentralFunction                    0      // 1 Bit, Bit 3
-#define     SWA_ChCentralFunctionMask 0x08
-#define     SWA_ChCentralFunctionShift 3
-#define SWA_ChStatusSend                         0      // 2 Bits, Bit 2-1
-#define     SWA_ChStatusSendMask 0x06
-#define     SWA_ChStatusSendShift 1
-#define SWA_ChStatusInverted                     0      // 1 Bit, Bit 0
-#define     SWA_ChStatusInvertedMask 0x01
-#define     SWA_ChStatusInvertedShift 0
-#define SWA_ChTurnOnDelayBase                    1      // 2 Bits, Bit 7-6
-#define     SWA_ChTurnOnDelayBaseMask 0xC0
-#define     SWA_ChTurnOnDelayBaseShift 6
-#define SWA_ChTurnOnDelayTime                    1      // 14 Bits, Bit 13-0
-#define     SWA_ChTurnOnDelayTimeMask 0x3FFF
-#define     SWA_ChTurnOnDelayTimeShift 0
-#define SWA_ChTurnOffDelayBase                   3      // 2 Bits, Bit 7-6
-#define     SWA_ChTurnOffDelayBaseMask 0xC0
-#define     SWA_ChTurnOffDelayBaseShift 6
-#define SWA_ChTurnOffDelayTime                   3      // 14 Bits, Bit 13-0
-#define     SWA_ChTurnOffDelayTimeMask 0x3FFF
-#define     SWA_ChTurnOffDelayTimeShift 0
-#define SWA_ChStatusCyclicBase                   5      // 2 Bits, Bit 7-6
-#define     SWA_ChStatusCyclicBaseMask 0xC0
-#define     SWA_ChStatusCyclicBaseShift 6
-#define SWA_ChStatusCyclicTime                   5      // 14 Bits, Bit 13-0
-#define     SWA_ChStatusCyclicTimeMask 0x3FFF
-#define     SWA_ChStatusCyclicTimeShift 0
-#define SWA_ChBehaviorLock                       7      // 2 Bits, Bit 7-6
-#define     SWA_ChBehaviorLockMask 0xC0
-#define     SWA_ChBehaviorLockShift 6
-#define SWA_ChBehaviorUnlock                     7      // 3 Bits, Bit 5-3
-#define     SWA_ChBehaviorUnlockMask 0x38
-#define     SWA_ChBehaviorUnlockShift 3
-#define SWA_ChBehaviorPowerLoss                  8      // 2 Bits, Bit 7-6
-#define     SWA_ChBehaviorPowerLossMask 0xC0
-#define     SWA_ChBehaviorPowerLossShift 6
-#define SWA_ChBehaviorPowerRegain                8      // 2 Bits, Bit 5-4
-#define     SWA_ChBehaviorPowerRegainMask 0x30
-#define     SWA_ChBehaviorPowerRegainShift 4
-#define SWA_ChStairLightActive                   9      // 1 Bit, Bit 7
-#define     SWA_ChStairLightActiveMask 0x80
-#define     SWA_ChStairLightActiveShift 7
-#define SWA_ChScenesActive                       9      // 1 Bit, Bit 6
-#define     SWA_ChScenesActiveMask 0x40
-#define     SWA_ChScenesActiveShift 6
-#define SWA_ChMeasureActive                      9      // 1 Bit, Bit 5
-#define     SWA_ChMeasureActiveMask 0x20
-#define     SWA_ChMeasureActiveShift 5
-#define SWA_ChSceneLearn                         9      // 1 Bit, Bit 0
-#define     SWA_ChSceneLearnMask 0x01
-#define     SWA_ChSceneLearnShift 0
-#define SWA_ChStairTimeBase                     10      // 2 Bits, Bit 7-6
-#define     SWA_ChStairTimeBaseMask 0xC0
-#define     SWA_ChStairTimeBaseShift 6
-#define SWA_ChStairTimeTime                     10      // 14 Bits, Bit 13-0
-#define     SWA_ChStairTimeTimeMask 0x3FFF
-#define     SWA_ChStairTimeTimeShift 0
-#define SWA_ChStairRetrigger                    12      // 1 Bit, Bit 7
-#define     SWA_ChStairRetriggerMask 0x80
-#define     SWA_ChStairRetriggerShift 7
-#define SWA_ChStairOff                          12      // 1 Bit, Bit 6
-#define     SWA_ChStairOffMask 0x40
-#define     SWA_ChStairOffShift 6
-#define SWA_ChStairBlinkBase                    13      // 2 Bits, Bit 7-6
-#define     SWA_ChStairBlinkBaseMask 0xC0
-#define     SWA_ChStairBlinkBaseShift 6
-#define SWA_ChStairBlinkTime                    13      // 14 Bits, Bit 13-0
-#define     SWA_ChStairBlinkTimeMask 0x3FFF
-#define     SWA_ChStairBlinkTimeShift 0
-#define SWA_ChPowerSend                         15      // 1 Bit, Bit 7
-#define     SWA_ChPowerSendMask 0x80
-#define     SWA_ChPowerSendShift 7
-#define SWA_ChCurrentSend                       15      // 1 Bit, Bit 6
-#define     SWA_ChCurrentSendMask 0x40
-#define     SWA_ChCurrentSendShift 6
-#define SWA_ChVoltageSend                       15      // 1 Bit, Bit 5
-#define     SWA_ChVoltageSendMask 0x20
-#define     SWA_ChVoltageSendShift 5
-#define SWA_ChPowerSendMinChangePercent         16      // uint8_t
-#define SWA_ChPowerSendMinChangeAbsolute        17      // int16_t
-#define SWA_ChPowerSendCyclicBase               19      // 2 Bits, Bit 7-6
-#define     SWA_ChPowerSendCyclicBaseMask 0xC0
-#define     SWA_ChPowerSendCyclicBaseShift 6
-#define SWA_ChPowerSendCyclicTime               19      // 14 Bits, Bit 13-0
-#define     SWA_ChPowerSendCyclicTimeMask 0x3FFF
-#define     SWA_ChPowerSendCyclicTimeShift 0
-#define SWA_ChCurrentSendMinChangePercent       21      // uint8_t
-#define SWA_ChCurrentSendMinChangeAbsolute      22      // int16_t
-#define SWA_ChCurrentSendCyclicBase             24      // 2 Bits, Bit 7-6
-#define     SWA_ChCurrentSendCyclicBaseMask 0xC0
-#define     SWA_ChCurrentSendCyclicBaseShift 6
-#define SWA_ChCurrentSendCyclicTime             24      // 14 Bits, Bit 13-0
-#define     SWA_ChCurrentSendCyclicTimeMask 0x3FFF
-#define     SWA_ChCurrentSendCyclicTimeShift 0
-#define SWA_ChVoltageSendMinChangePercent       26      // uint8_t
-#define SWA_ChVoltageSendMinChangeAbsolute      27      // int16_t
-#define SWA_ChVoltageSendCyclicBase             29      // 2 Bits, Bit 7-6
-#define     SWA_ChVoltageSendCyclicBaseMask 0xC0
-#define     SWA_ChVoltageSendCyclicBaseShift 6
-#define SWA_ChVoltageSendCyclicTime             29      // 14 Bits, Bit 13-0
-#define     SWA_ChVoltageSendCyclicTimeMask 0x3FFF
-#define     SWA_ChVoltageSendCyclicTimeShift 0
-#define SWA_ChSceneAActive                      58      // 1 Bit, Bit 7
-#define     SWA_ChSceneAActiveMask 0x80
-#define     SWA_ChSceneAActiveShift 7
-#define SWA_ChSceneABehavior                    58      // 2 Bits, Bit 6-5
-#define     SWA_ChSceneABehaviorMask 0x60
-#define     SWA_ChSceneABehaviorShift 5
-#define SWA_ChSceneANumber                      59      // 8 Bits, Bit 7-0
-#define SWA_ChSceneBActive                      60      // 1 Bit, Bit 7
-#define     SWA_ChSceneBActiveMask 0x80
-#define     SWA_ChSceneBActiveShift 7
-#define SWA_ChSceneBBehavior                    60      // 2 Bits, Bit 6-5
-#define     SWA_ChSceneBBehaviorMask 0x60
-#define     SWA_ChSceneBBehaviorShift 5
-#define SWA_ChSceneBNumber                      61      // 8 Bits, Bit 7-0
-#define SWA_ChSceneCActive                      62      // 1 Bit, Bit 7
-#define     SWA_ChSceneCActiveMask 0x80
-#define     SWA_ChSceneCActiveShift 7
-#define SWA_ChSceneCBehavior                    62      // 2 Bits, Bit 6-5
-#define     SWA_ChSceneCBehaviorMask 0x60
-#define     SWA_ChSceneCBehaviorShift 5
-#define SWA_ChSceneCNumber                      63      // 8 Bits, Bit 7-0
-#define SWA_ChSceneDActive                      64      // 1 Bit, Bit 7
-#define     SWA_ChSceneDActiveMask 0x80
-#define     SWA_ChSceneDActiveShift 7
-#define SWA_ChSceneDBehavior                    64      // 2 Bits, Bit 6-5
-#define     SWA_ChSceneDBehaviorMask 0x60
-#define     SWA_ChSceneDBehaviorShift 5
-#define SWA_ChSceneDNumber                      65      // 8 Bits, Bit 7-0
-#define SWA_ChSceneEActive                      66      // 1 Bit, Bit 7
-#define     SWA_ChSceneEActiveMask 0x80
-#define     SWA_ChSceneEActiveShift 7
-#define SWA_ChSceneEBehavior                    66      // 2 Bits, Bit 6-5
-#define     SWA_ChSceneEBehaviorMask 0x60
-#define     SWA_ChSceneEBehaviorShift 5
-#define SWA_ChSceneENumber                      67      // 8 Bits, Bit 7-0
-#define SWA_ChSceneFActive                      68      // 1 Bit, Bit 7
-#define     SWA_ChSceneFActiveMask 0x80
-#define     SWA_ChSceneFActiveShift 7
-#define SWA_ChSceneFBehavior                    68      // 2 Bits, Bit 6-5
-#define     SWA_ChSceneFBehaviorMask 0x60
-#define     SWA_ChSceneFBehaviorShift 5
-#define SWA_ChSceneFNumber                      69      // 8 Bits, Bit 7-0
-#define SWA_ChSceneGActive                      70      // 1 Bit, Bit 7
-#define     SWA_ChSceneGActiveMask 0x80
-#define     SWA_ChSceneGActiveShift 7
-#define SWA_ChSceneGBehavior                    70      // 2 Bits, Bit 6-5
-#define     SWA_ChSceneGBehaviorMask 0x60
-#define     SWA_ChSceneGBehaviorShift 5
-#define SWA_ChSceneGNumber                      71      // 8 Bits, Bit 7-0
-#define SWA_ChSceneHActive                      72      // 1 Bit, Bit 7
-#define     SWA_ChSceneHActiveMask 0x80
-#define     SWA_ChSceneHActiveShift 7
-#define SWA_ChSceneHBehavior                    72      // 2 Bits, Bit 6-5
-#define     SWA_ChSceneHBehaviorMask 0x60
-#define     SWA_ChSceneHBehaviorShift 5
-#define SWA_ChSceneHNumber                      73      // 8 Bits, Bit 7-0
-
-// Kanalaktivität
-#define ParamSWA_ChActive                            ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChActive)) & SWA_ChActiveMask) >> SWA_ChActiveShift)
-// Synchron schalten
-#define ParamSWA_ChSyncSwitch                        ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSyncSwitch)) & SWA_ChSyncSwitchMask))
-// Betriebsmodus
-#define ParamSWA_ChOperationMode                     ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChOperationMode)) & SWA_ChOperationModeMask))
-// Zentralfunktion
-#define ParamSWA_ChCentralFunction                   ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChCentralFunction)) & SWA_ChCentralFunctionMask))
-// Status senden
-#define ParamSWA_ChStatusSend                        ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChStatusSend)) & SWA_ChStatusSendMask) >> SWA_ChStatusSendShift)
-// Zusätzlicher invertierter Status
-#define ParamSWA_ChStatusInverted                    ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChStatusInverted)) & SWA_ChStatusInvertedMask))
-// Zeitbasis
-#define ParamSWA_ChTurnOnDelayBase                   ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChTurnOnDelayBase)) & SWA_ChTurnOnDelayBaseMask) >> SWA_ChTurnOnDelayBaseShift)
-// Zeit
-#define ParamSWA_ChTurnOnDelayTime                   (knx.paramWord(SWA_ParamCalcIndex(SWA_ChTurnOnDelayTime)) & SWA_ChTurnOnDelayTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSWA_ChTurnOnDelayTimeMS                 (paramDelay(knx.paramWord(SWA_ParamCalcIndex(SWA_ChTurnOnDelayTime))))
-// Zeitbasis
-#define ParamSWA_ChTurnOffDelayBase                  ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChTurnOffDelayBase)) & SWA_ChTurnOffDelayBaseMask) >> SWA_ChTurnOffDelayBaseShift)
-// Zeit
-#define ParamSWA_ChTurnOffDelayTime                  (knx.paramWord(SWA_ParamCalcIndex(SWA_ChTurnOffDelayTime)) & SWA_ChTurnOffDelayTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSWA_ChTurnOffDelayTimeMS                (paramDelay(knx.paramWord(SWA_ParamCalcIndex(SWA_ChTurnOffDelayTime))))
-// Zeitbasis
-#define ParamSWA_ChStatusCyclicBase                  ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChStatusCyclicBase)) & SWA_ChStatusCyclicBaseMask) >> SWA_ChStatusCyclicBaseShift)
-// Zeit
-#define ParamSWA_ChStatusCyclicTime                  (knx.paramWord(SWA_ParamCalcIndex(SWA_ChStatusCyclicTime)) & SWA_ChStatusCyclicTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSWA_ChStatusCyclicTimeMS                (paramDelay(knx.paramWord(SWA_ParamCalcIndex(SWA_ChStatusCyclicTime))))
-// bei Sperren
-#define ParamSWA_ChBehaviorLock                      ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChBehaviorLock)) & SWA_ChBehaviorLockMask) >> SWA_ChBehaviorLockShift)
-// bei Entsperren
-#define ParamSWA_ChBehaviorUnlock                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChBehaviorUnlock)) & SWA_ChBehaviorUnlockMask) >> SWA_ChBehaviorUnlockShift)
-// bei Busspannungsverlust
-#define ParamSWA_ChBehaviorPowerLoss                 ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChBehaviorPowerLoss)) & SWA_ChBehaviorPowerLossMask) >> SWA_ChBehaviorPowerLossShift)
-// bei Busspannungswiederkehr
-#define ParamSWA_ChBehaviorPowerRegain               ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChBehaviorPowerRegain)) & SWA_ChBehaviorPowerRegainMask) >> SWA_ChBehaviorPowerRegainShift)
-// Treppenlicht aktivieren
-#define ParamSWA_ChStairLightActive                  ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChStairLightActive)) & SWA_ChStairLightActiveMask))
-// Szenen aktivieren
-#define ParamSWA_ChScenesActive                      ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChScenesActive)) & SWA_ChScenesActiveMask))
-// Messungen aktivieren
-#define ParamSWA_ChMeasureActive                     ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChMeasureActive)) & SWA_ChMeasureActiveMask))
-// Szene lernen
-#define ParamSWA_ChSceneLearn                        ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneLearn)) & SWA_ChSceneLearnMask))
-// Zeit für Treppenlicht
-#define ParamSWA_ChStairTimeBase                     ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChStairTimeBase)) & SWA_ChStairTimeBaseMask) >> SWA_ChStairTimeBaseShift)
-// Zeit für Treppenlicht
-#define ParamSWA_ChStairTimeTime                     (knx.paramWord(SWA_ParamCalcIndex(SWA_ChStairTimeTime)) & SWA_ChStairTimeTimeMask)
-// Zeit für Treppenlicht (in Millisekunden)
-#define ParamSWA_ChStairTimeTimeMS                   (paramDelay(knx.paramWord(SWA_ParamCalcIndex(SWA_ChStairTimeTime))))
-// Treppenlicht kann verlängert werden
-#define ParamSWA_ChStairRetrigger                    ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChStairRetrigger)) & SWA_ChStairRetriggerMask))
-// Treppenlicht kann ausgeschaltet werden
-#define ParamSWA_ChStairOff                          ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChStairOff)) & SWA_ChStairOffMask))
-// Treppenlicht blinkt im Rhythmus
-#define ParamSWA_ChStairBlinkBase                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChStairBlinkBase)) & SWA_ChStairBlinkBaseMask) >> SWA_ChStairBlinkBaseShift)
-// Treppenlicht blinkt im Rhythmus
-#define ParamSWA_ChStairBlinkTime                    (knx.paramWord(SWA_ParamCalcIndex(SWA_ChStairBlinkTime)) & SWA_ChStairBlinkTimeMask)
-// Treppenlicht blinkt im Rhythmus (in Millisekunden)
-#define ParamSWA_ChStairBlinkTimeMS                  (paramDelay(knx.paramWord(SWA_ParamCalcIndex(SWA_ChStairBlinkTime))))
-// Bei Änderung senden
-#define ParamSWA_ChPowerSend                         ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChPowerSend)) & SWA_ChPowerSendMask))
-// Bei Änderung senden
-#define ParamSWA_ChCurrentSend                       ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChCurrentSend)) & SWA_ChCurrentSendMask))
-// Bei Änderung senden
-#define ParamSWA_ChVoltageSend                       ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChVoltageSend)) & SWA_ChVoltageSendMask))
-// Mindeständerung relativ
-#define ParamSWA_ChPowerSendMinChangePercent         (knx.paramByte(SWA_ParamCalcIndex(SWA_ChPowerSendMinChangePercent)))
-// Mindeständerung absolut
-#define ParamSWA_ChPowerSendMinChangeAbsolute        ((int16_t)knx.paramWord(SWA_ParamCalcIndex(SWA_ChPowerSendMinChangeAbsolute)))
-// Zeitbasis
-#define ParamSWA_ChPowerSendCyclicBase               ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChPowerSendCyclicBase)) & SWA_ChPowerSendCyclicBaseMask) >> SWA_ChPowerSendCyclicBaseShift)
-// Zeit
-#define ParamSWA_ChPowerSendCyclicTime               (knx.paramWord(SWA_ParamCalcIndex(SWA_ChPowerSendCyclicTime)) & SWA_ChPowerSendCyclicTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSWA_ChPowerSendCyclicTimeMS             (paramDelay(knx.paramWord(SWA_ParamCalcIndex(SWA_ChPowerSendCyclicTime))))
-// Mindeständerung relativ
-#define ParamSWA_ChCurrentSendMinChangePercent       (knx.paramByte(SWA_ParamCalcIndex(SWA_ChCurrentSendMinChangePercent)))
-// Mindeständerung absolut
-#define ParamSWA_ChCurrentSendMinChangeAbsolute      ((int16_t)knx.paramWord(SWA_ParamCalcIndex(SWA_ChCurrentSendMinChangeAbsolute)))
-// Zeitbasis
-#define ParamSWA_ChCurrentSendCyclicBase             ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChCurrentSendCyclicBase)) & SWA_ChCurrentSendCyclicBaseMask) >> SWA_ChCurrentSendCyclicBaseShift)
-// Zeit
-#define ParamSWA_ChCurrentSendCyclicTime             (knx.paramWord(SWA_ParamCalcIndex(SWA_ChCurrentSendCyclicTime)) & SWA_ChCurrentSendCyclicTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSWA_ChCurrentSendCyclicTimeMS           (paramDelay(knx.paramWord(SWA_ParamCalcIndex(SWA_ChCurrentSendCyclicTime))))
-// Mindeständerung relativ
-#define ParamSWA_ChVoltageSendMinChangePercent       (knx.paramByte(SWA_ParamCalcIndex(SWA_ChVoltageSendMinChangePercent)))
-// Mindeständerung absolut
-#define ParamSWA_ChVoltageSendMinChangeAbsolute      ((int16_t)knx.paramWord(SWA_ParamCalcIndex(SWA_ChVoltageSendMinChangeAbsolute)))
-// Zeitbasis
-#define ParamSWA_ChVoltageSendCyclicBase             ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChVoltageSendCyclicBase)) & SWA_ChVoltageSendCyclicBaseMask) >> SWA_ChVoltageSendCyclicBaseShift)
-// Zeit
-#define ParamSWA_ChVoltageSendCyclicTime             (knx.paramWord(SWA_ParamCalcIndex(SWA_ChVoltageSendCyclicTime)) & SWA_ChVoltageSendCyclicTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSWA_ChVoltageSendCyclicTimeMS           (paramDelay(knx.paramWord(SWA_ParamCalcIndex(SWA_ChVoltageSendCyclicTime))))
-// Szene aktiv
-#define ParamSWA_ChSceneAActive                      ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneAActive)) & SWA_ChSceneAActiveMask))
-// Szene Verhalten
-#define ParamSWA_ChSceneABehavior                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneABehavior)) & SWA_ChSceneABehaviorMask) >> SWA_ChSceneABehaviorShift)
-// Szene Nummer
-#define ParamSWA_ChSceneANumber                      (knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneANumber)))
-// Szene aktiv
-#define ParamSWA_ChSceneBActive                      ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneBActive)) & SWA_ChSceneBActiveMask))
-// Szene Verhalten
-#define ParamSWA_ChSceneBBehavior                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneBBehavior)) & SWA_ChSceneBBehaviorMask) >> SWA_ChSceneBBehaviorShift)
-// Szene Nummer
-#define ParamSWA_ChSceneBNumber                      (knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneBNumber)))
-// Szene aktiv
-#define ParamSWA_ChSceneCActive                      ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneCActive)) & SWA_ChSceneCActiveMask))
-// Szene Verhalten
-#define ParamSWA_ChSceneCBehavior                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneCBehavior)) & SWA_ChSceneCBehaviorMask) >> SWA_ChSceneCBehaviorShift)
-// Szene Nummer
-#define ParamSWA_ChSceneCNumber                      (knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneCNumber)))
-// Szene aktiv
-#define ParamSWA_ChSceneDActive                      ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneDActive)) & SWA_ChSceneDActiveMask))
-// Szene Verhalten
-#define ParamSWA_ChSceneDBehavior                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneDBehavior)) & SWA_ChSceneDBehaviorMask) >> SWA_ChSceneDBehaviorShift)
-// Szene Nummer
-#define ParamSWA_ChSceneDNumber                      (knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneDNumber)))
-// Szene aktiv
-#define ParamSWA_ChSceneEActive                      ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneEActive)) & SWA_ChSceneEActiveMask))
-// Szene Verhalten
-#define ParamSWA_ChSceneEBehavior                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneEBehavior)) & SWA_ChSceneEBehaviorMask) >> SWA_ChSceneEBehaviorShift)
-// Szene Nummer
-#define ParamSWA_ChSceneENumber                      (knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneENumber)))
-// Szene aktiv
-#define ParamSWA_ChSceneFActive                      ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneFActive)) & SWA_ChSceneFActiveMask))
-// Szene Verhalten
-#define ParamSWA_ChSceneFBehavior                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneFBehavior)) & SWA_ChSceneFBehaviorMask) >> SWA_ChSceneFBehaviorShift)
-// Szene Nummer
-#define ParamSWA_ChSceneFNumber                      (knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneFNumber)))
-// Szene aktiv
-#define ParamSWA_ChSceneGActive                      ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneGActive)) & SWA_ChSceneGActiveMask))
-// Szene Verhalten
-#define ParamSWA_ChSceneGBehavior                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneGBehavior)) & SWA_ChSceneGBehaviorMask) >> SWA_ChSceneGBehaviorShift)
-// Szene Nummer
-#define ParamSWA_ChSceneGNumber                      (knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneGNumber)))
-// Szene aktiv
-#define ParamSWA_ChSceneHActive                      ((bool)(knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneHActive)) & SWA_ChSceneHActiveMask))
-// Szene Verhalten
-#define ParamSWA_ChSceneHBehavior                    ((knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneHBehavior)) & SWA_ChSceneHBehaviorMask) >> SWA_ChSceneHBehaviorShift)
-// Szene Nummer
-#define ParamSWA_ChSceneHNumber                      (knx.paramByte(SWA_ParamCalcIndex(SWA_ChSceneHNumber)))
-
-// deprecated
-#define SWA_KoOffset 388
-
-// Communication objects per channel (multiple occurrence)
-#define SWA_KoBlockOffset 388
-#define SWA_KoBlockSize 9
-
-#define SWA_KoCalcNumber(index) (index + SWA_KoBlockOffset + _channelIndex * SWA_KoBlockSize)
-#define SWA_KoCalcIndex(number) ((number >= SWA_KoCalcNumber(0) && number < SWA_KoCalcNumber(SWA_KoBlockSize)) ? (number - SWA_KoBlockOffset) % SWA_KoBlockSize : -1)
-#define SWA_KoCalcChannel(number) ((number >= SWA_KoBlockOffset && number < SWA_KoBlockOffset + SWA_ChannelCount * SWA_KoBlockSize) ? (number - SWA_KoBlockOffset) / SWA_KoBlockSize : -1)
-
-#define SWA_KoChSwitch 0
-#define SWA_KoChStatus 1
-#define SWA_KoChStatusInverted 2
-#define SWA_KoChLock 3
-#define SWA_KoChLockStatus 4
-#define SWA_KoChScene 5
-#define SWA_KoChPower 6
-#define SWA_KoChCurrent 7
-#define SWA_KoChVoltage 8
-
-// 
-#define KoSWA_ChSwitch                            (knx.getGroupObject(SWA_KoCalcNumber(SWA_KoChSwitch)))
-// 
-#define KoSWA_ChStatus                            (knx.getGroupObject(SWA_KoCalcNumber(SWA_KoChStatus)))
-// 
-#define KoSWA_ChStatusInverted                    (knx.getGroupObject(SWA_KoCalcNumber(SWA_KoChStatusInverted)))
-// 
-#define KoSWA_ChLock                              (knx.getGroupObject(SWA_KoCalcNumber(SWA_KoChLock)))
-// 
-#define KoSWA_ChLockStatus                        (knx.getGroupObject(SWA_KoCalcNumber(SWA_KoChLockStatus)))
-// 
-#define KoSWA_ChScene                             (knx.getGroupObject(SWA_KoCalcNumber(SWA_KoChScene)))
-// 
-#define KoSWA_ChPower                             (knx.getGroupObject(SWA_KoCalcNumber(SWA_KoChPower)))
-// 
-#define KoSWA_ChCurrent                           (knx.getGroupObject(SWA_KoCalcNumber(SWA_KoChCurrent)))
-// 
-#define KoSWA_ChVoltage                           (knx.getGroupObject(SWA_KoCalcNumber(SWA_KoChVoltage)))
-
-
-
-#define BI_ChannelCount 4
-
-// Parameter per channel
-#define BI_ParamBlockOffset 2413
-#define BI_ParamBlockSize 4
-#define BI_ParamCalcIndex(index) (index + BI_ParamBlockOffset + _channelIndex * BI_ParamBlockSize)
-
-#define BI_ChannelActive                        0      // 1 Bit, Bit 7
-#define     BI_ChannelActiveMask 0x80
-#define     BI_ChannelActiveShift 7
-#define BI_ChannelOpen                          0      // 2 Bits, Bit 5-4
-#define     BI_ChannelOpenMask 0x30
-#define     BI_ChannelOpenShift 4
-#define BI_ChannelClose                         0      // 2 Bits, Bit 3-2
-#define     BI_ChannelCloseMask 0x0C
-#define     BI_ChannelCloseShift 2
-#define BI_ChannelPeriodic                      0      // 1 Bit, Bit 2
-#define     BI_ChannelPeriodicMask 0x04
-#define     BI_ChannelPeriodicShift 2
-#define BI_ChannelDebouncing                    1      // 8 Bits, Bit 7-0
-#define BI_ChannelPeriodicBase                  2      // 2 Bits, Bit 7-6
-#define     BI_ChannelPeriodicBaseMask 0xC0
-#define     BI_ChannelPeriodicBaseShift 6
-#define BI_ChannelPeriodicTime                  2      // 14 Bits, Bit 13-0
-#define     BI_ChannelPeriodicTimeMask 0x3FFF
-#define     BI_ChannelPeriodicTimeShift 0
-
-// Aktiv
-#define ParamBI_ChannelActive                       ((bool)(knx.paramByte(BI_ParamCalcIndex(BI_ChannelActive)) & BI_ChannelActiveMask))
-// Geöffnet
-#define ParamBI_ChannelOpen                         ((knx.paramByte(BI_ParamCalcIndex(BI_ChannelOpen)) & BI_ChannelOpenMask) >> BI_ChannelOpenShift)
-// Geschlossen
-#define ParamBI_ChannelClose                        ((knx.paramByte(BI_ParamCalcIndex(BI_ChannelClose)) & BI_ChannelCloseMask) >> BI_ChannelCloseShift)
-// Zyklisch senden
-#define ParamBI_ChannelPeriodic                     ((bool)(knx.paramByte(BI_ParamCalcIndex(BI_ChannelPeriodic)) & BI_ChannelPeriodicMask))
-// Entprellung
-#define ParamBI_ChannelDebouncing                   (knx.paramByte(BI_ParamCalcIndex(BI_ChannelDebouncing)))
-// Zeitbasis
-#define ParamBI_ChannelPeriodicBase                 ((knx.paramByte(BI_ParamCalcIndex(BI_ChannelPeriodicBase)) & BI_ChannelPeriodicBaseMask) >> BI_ChannelPeriodicBaseShift)
-// Zeit
-#define ParamBI_ChannelPeriodicTime                 (knx.paramWord(BI_ParamCalcIndex(BI_ChannelPeriodicTime)) & BI_ChannelPeriodicTimeMask)
-// Zeit (in Millisekunden)
-#define ParamBI_ChannelPeriodicTimeMS               (paramDelay(knx.paramWord(BI_ParamCalcIndex(BI_ChannelPeriodicTime))))
-
-// deprecated
-#define BI_KoOffset 397
-
-// Communication objects per channel (multiple occurrence)
-#define BI_KoBlockOffset 397
-#define BI_KoBlockSize 1
-
-#define BI_KoCalcNumber(index) (index + BI_KoBlockOffset + _channelIndex * BI_KoBlockSize)
-#define BI_KoCalcIndex(number) ((number >= BI_KoCalcNumber(0) && number < BI_KoCalcNumber(BI_KoBlockSize)) ? (number - BI_KoBlockOffset) % BI_KoBlockSize : -1)
-#define BI_KoCalcChannel(number) ((number >= BI_KoBlockOffset && number < BI_KoBlockOffset + BI_ChannelCount * BI_KoBlockSize) ? (number - BI_KoBlockOffset) / BI_KoBlockSize : -1)
-
-#define BI_KoChannelOutput 0
-
-// 
-#define KoBI_ChannelOutput                       (knx.getGroupObject(BI_KoCalcNumber(BI_KoChannelOutput)))
-
-#define BTN_ReactionTimeMultiClick              2429      // 8 Bits, Bit 7-0
-#define BTN_ReactionTimeLong                    2430      // 8 Bits, Bit 7-0
-#define BTN_ReactionTimeExtraLong               2431      // 8 Bits, Bit 7-0
-#define BTN_VisibleChannels                     2432      // uint8_t
-
-// Mehrfach-Klick
-#define ParamBTN_ReactionTimeMultiClick              (knx.paramByte(BTN_ReactionTimeMultiClick))
-// Langer Tastendruck
-#define ParamBTN_ReactionTimeLong                    (knx.paramByte(BTN_ReactionTimeLong))
-// Extra langer Tastendruck
-#define ParamBTN_ReactionTimeExtraLong               (knx.paramByte(BTN_ReactionTimeExtraLong))
-// Verfügbare Kanäle
-#define ParamBTN_VisibleChannels                     (knx.paramByte(BTN_VisibleChannels))
-
-#define BTN_ChannelCount 10
-
-// Parameter per channel
-#define BTN_ParamBlockOffset 2433
-#define BTN_ParamBlockSize 53
-#define BTN_ParamCalcIndex(index) (index + BTN_ParamBlockOffset + _channelIndex * BTN_ParamBlockSize)
-
-#define BTN_bMode                                0      // 7 Bits, Bit 7-1
-#define     BTN_bModeMask 0xFE
-#define     BTN_bModeShift 1
-#define BTN_bLock                                1      // 2 Bits, Bit 7-6
-#define     BTN_bLockMask 0xC0
-#define     BTN_bLockShift 6
-#define BTN_bMultiClickCount                     1      // 1 Bit, Bit 7
-#define     BTN_bMultiClickCountMask 0x80
-#define     BTN_bMultiClickCountShift 7
-#define BTN_bDynamicStatus                       1      // 1 Bit, Bit 2
-#define     BTN_bDynamicStatusMask 0x04
-#define     BTN_bDynamicStatusShift 2
-#define BTN_bInA                                 2      // 16 Bits, Bit 15-0
-#define BTN_bInB                                 4      // 16 Bits, Bit 15-0
-#define BTN_bReactionTimeMultiClick              6      // 8 Bits, Bit 7-0
-#define BTN_bReactionTimeLong                    7      // 8 Bits, Bit 7-0
-#define BTN_bReactionTimeExtraLong               8      // 8 Bits, Bit 7-0
-#define BTN_bOutShort_DPT                        9      // 8 Bits, Bit 7-0
-#define BTN_bOutLong_DPT                        10      // 8 Bits, Bit 7-0
-#define BTN_bOutExtraLong_DPT                   11      // 8 Bits, Bit 7-0
-#define BTN_bOutMulti_DPT                       12      // 8 Bits, Bit 7-0
-#define BTN_bOutMulti_Click1_Active             13      // 1 Bit, Bit 7
-#define     BTN_bOutMulti_Click1_ActiveMask 0x80
-#define     BTN_bOutMulti_Click1_ActiveShift 7
-#define BTN_bOutMulti_Click2_Active             13      // 1 Bit, Bit 6
-#define     BTN_bOutMulti_Click2_ActiveMask 0x40
-#define     BTN_bOutMulti_Click2_ActiveShift 6
-#define BTN_bOutMulti_Click3_Active             13      // 1 Bit, Bit 5
-#define     BTN_bOutMulti_Click3_ActiveMask 0x20
-#define     BTN_bOutMulti_Click3_ActiveShift 5
-#define BTN_bOutShort_T1_Active_Press           14      // 1 Bit, Bit 7
-#define     BTN_bOutShort_T1_Active_PressMask 0x80
-#define     BTN_bOutShort_T1_Active_PressShift 7
-#define BTN_bOutShort_T1_Active_Release         14      // 1 Bit, Bit 6
-#define     BTN_bOutShort_T1_Active_ReleaseMask 0x40
-#define     BTN_bOutShort_T1_Active_ReleaseShift 6
-#define BTN_bOutShort_T2_Active_Press           14      // 1 Bit, Bit 5
-#define     BTN_bOutShort_T2_Active_PressMask 0x20
-#define     BTN_bOutShort_T2_Active_PressShift 5
-#define BTN_bOutShort_T2_Active_Release         14      // 1 Bit, Bit 4
-#define     BTN_bOutShort_T2_Active_ReleaseMask 0x10
-#define     BTN_bOutShort_T2_Active_ReleaseShift 4
-#define BTN_bOutLong_T1_Active_Press            15      // 1 Bit, Bit 7
-#define     BTN_bOutLong_T1_Active_PressMask 0x80
-#define     BTN_bOutLong_T1_Active_PressShift 7
-#define BTN_bOutLong_T1_Active_Release          15      // 1 Bit, Bit 6
-#define     BTN_bOutLong_T1_Active_ReleaseMask 0x40
-#define     BTN_bOutLong_T1_Active_ReleaseShift 6
-#define BTN_bOutLong_T2_Active_Press            15      // 1 Bit, Bit 5
-#define     BTN_bOutLong_T2_Active_PressMask 0x20
-#define     BTN_bOutLong_T2_Active_PressShift 5
-#define BTN_bOutLong_T2_Active_Release          15      // 1 Bit, Bit 4
-#define     BTN_bOutLong_T2_Active_ReleaseMask 0x10
-#define     BTN_bOutLong_T2_Active_ReleaseShift 4
-#define BTN_bOutExtraLong_T1_Active_Press       16      // 1 Bit, Bit 7
-#define     BTN_bOutExtraLong_T1_Active_PressMask 0x80
-#define     BTN_bOutExtraLong_T1_Active_PressShift 7
-#define BTN_bOutExtraLong_T1_Active_Release     16      // 1 Bit, Bit 6
-#define     BTN_bOutExtraLong_T1_Active_ReleaseMask 0x40
-#define     BTN_bOutExtraLong_T1_Active_ReleaseShift 6
-#define BTN_bOutExtraLong_T2_Active_Press       16      // 1 Bit, Bit 5
-#define     BTN_bOutExtraLong_T2_Active_PressMask 0x20
-#define     BTN_bOutExtraLong_T2_Active_PressShift 5
-#define BTN_bOutExtraLong_T2_Active_Release     16      // 1 Bit, Bit 4
-#define     BTN_bOutExtraLong_T2_Active_ReleaseMask 0x10
-#define     BTN_bOutExtraLong_T2_Active_ReleaseShift 4
-#define BTN_bOutShort_T1_Dpt1_Press             17      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T1_Dpt1_Release           19      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T2_Dpt1_Press             21      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T2_Dpt1_Release           23      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt1_Press              25      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt1_Release            27      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt1_Press              29      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt1_Release            31      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T1_Dpt1_Press         33      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T1_Dpt1_Release       35      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T2_Dpt1_Press         37      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T2_Dpt1_Release       39      // 16 Bits, Bit 15-0
-#define BTN_bOutMulti_Click1_Dpt1               41      // 16 Bits, Bit 15-0
-#define BTN_bOutMulti_Click2_Dpt1               43      // 16 Bits, Bit 15-0
-#define BTN_bOutMulti_Click3_Dpt1               45      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T1_Dpt2_Press             17      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T1_Dpt2_Release           19      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T2_Dpt2_Press             21      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T2_Dpt2_Release           23      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt2_Press              25      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt2_Release            27      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt2_Press              29      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt2_Release            31      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T1_Dpt2_Press         33      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T1_Dpt2_Release       35      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T2_Dpt2_Press         37      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T2_Dpt2_Release       39      // 16 Bits, Bit 15-0
-#define BTN_bOutMulti_Click1_Dpt2               41      // 16 Bits, Bit 15-0
-#define BTN_bOutMulti_Click2_Dpt2               43      // 16 Bits, Bit 15-0
-#define BTN_bOutMulti_Click3_Dpt2               45      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T1_Dpt5_Press             17      // uint16_t
-#define BTN_bOutShort_T1_Dpt5_Release           19      // uint16_t
-#define BTN_bOutShort_T2_Dpt5_Press             21      // uint16_t
-#define BTN_bOutShort_T2_Dpt5_Release           23      // uint16_t
-#define BTN_bOutLong_T1_Dpt5_Press              25      // uint16_t
-#define BTN_bOutLong_T1_Dpt5_Release            27      // uint16_t
-#define BTN_bOutLong_T2_Dpt5_Press              29      // uint16_t
-#define BTN_bOutLong_T2_Dpt5_Release            31      // uint16_t
-#define BTN_bOutExtraLong_T1_Dpt5_Press         33      // uint16_t
-#define BTN_bOutExtraLong_T1_Dpt5_Release       35      // uint16_t
-#define BTN_bOutExtraLong_T2_Dpt5_Press         37      // uint16_t
-#define BTN_bOutExtraLong_T2_Dpt5_Release       39      // uint16_t
-#define BTN_bOutMulti_Click1_Dpt5               41      // uint16_t
-#define BTN_bOutMulti_Click2_Dpt5               43      // uint16_t
-#define BTN_bOutMulti_Click3_Dpt5               45      // uint16_t
-#define BTN_bOutShort_T1_Dpt5001_Press          17      // uint16_t
-#define BTN_bOutShort_T1_Dpt5001_Release        19      // uint16_t
-#define BTN_bOutShort_T2_Dpt5001_Press          21      // uint16_t
-#define BTN_bOutShort_T2_Dpt5001_Release        23      // uint16_t
-#define BTN_bOutLong_T1_Dpt5001_Press           25      // uint16_t
-#define BTN_bOutLong_T1_Dpt5001_Release         27      // uint16_t
-#define BTN_bOutLong_T2_Dpt5001_Press           29      // uint16_t
-#define BTN_bOutLong_T2_Dpt5001_Release         31      // uint16_t
-#define BTN_bOutExtraLong_T1_Dpt5001_Press      33      // uint16_t
-#define BTN_bOutExtraLong_T1_Dpt5001_Release    35      // uint16_t
-#define BTN_bOutExtraLong_T2_Dpt5001_Press      37      // uint16_t
-#define BTN_bOutExtraLong_T2_Dpt5001_Release    39      // uint16_t
-#define BTN_bOutMulti_Click1_Dpt5001            41      // uint16_t
-#define BTN_bOutMulti_Click2_Dpt5001            43      // uint16_t
-#define BTN_bOutMulti_Click3_Dpt5001            45      // uint16_t
-#define BTN_bOutShort_T1_Dpt7_Press             17      // uint16_t
-#define BTN_bOutShort_T1_Dpt7_Release           19      // uint16_t
-#define BTN_bOutShort_T2_Dpt7_Press             21      // uint16_t
-#define BTN_bOutShort_T2_Dpt7_Release           23      // uint16_t
-#define BTN_bOutLong_T1_Dpt7_Press              25      // uint16_t
-#define BTN_bOutLong_T1_Dpt7_Release            27      // uint16_t
-#define BTN_bOutLong_T2_Dpt7_Press              29      // uint16_t
-#define BTN_bOutLong_T2_Dpt7_Release            31      // uint16_t
-#define BTN_bOutExtraLong_T1_Dpt7_Press         33      // uint16_t
-#define BTN_bOutExtraLong_T1_Dpt7_Release       35      // uint16_t
-#define BTN_bOutExtraLong_T2_Dpt7_Press         37      // uint16_t
-#define BTN_bOutExtraLong_T2_Dpt7_Release       39      // uint16_t
-#define BTN_bOutMulti_Click1_Dpt7               41      // uint16_t
-#define BTN_bOutMulti_Click2_Dpt7               43      // uint16_t
-#define BTN_bOutMulti_Click3_Dpt7               45      // uint16_t
-#define BTN_bOutShort_T1_Dpt18_Press            17      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T1_Dpt18_Release          19      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T2_Dpt18_Press            21      // 16 Bits, Bit 15-0
-#define BTN_bOutShort_T2_Dpt18_Release          23      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt18_Press             25      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt18_Release           27      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt18_Press             29      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt18_Release           31      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T1_Dpt18_Press        33      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T1_Dpt18_Release      35      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T2_Dpt18_Press        37      // 16 Bits, Bit 15-0
-#define BTN_bOutExtraLong_T2_Dpt18_Release      39      // 16 Bits, Bit 15-0
-#define BTN_bOutMulti_Click1_Dpt18              41      // 16 Bits, Bit 15-0
-#define BTN_bOutMulti_Click2_Dpt18              43      // 16 Bits, Bit 15-0
-#define BTN_bOutMulti_Click3_Dpt18              45      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt3007_Press           25      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt3007_PressSingle     25      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt3007_Release         27      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt3007_Press           29      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt3007_Release         31      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt3008_Press           25      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt3008_PressSingle     25      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T1_Dpt3008_Release         27      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt3008_Press           29      // 16 Bits, Bit 15-0
-#define BTN_bOutLong_T2_Dpt3008_Release         31      // 16 Bits, Bit 15-0
-#define BTN_bOut2Short_T1                       47      // 2 Bits, Bit 7-6
-#define     BTN_bOut2Short_T1Mask 0xC0
-#define     BTN_bOut2Short_T1Shift 6
-#define BTN_bOut2Short_T2                       47      // 2 Bits, Bit 5-4
-#define     BTN_bOut2Short_T2Mask 0x30
-#define     BTN_bOut2Short_T2Shift 4
-#define BTN_bOut2Long_T1                        47      // 2 Bits, Bit 3-2
-#define     BTN_bOut2Long_T1Mask 0x0C
-#define     BTN_bOut2Long_T1Shift 2
-#define BTN_bOut2Long_T2                        47      // 2 Bits, Bit 1-0
-#define     BTN_bOut2Long_T2Mask 0x03
-#define     BTN_bOut2Long_T2Shift 0
-#define BTN_bOut2ExtraLong_T1                   48      // 2 Bits, Bit 7-6
-#define     BTN_bOut2ExtraLong_T1Mask 0xC0
-#define     BTN_bOut2ExtraLong_T1Shift 6
-#define BTN_bOut2ExtraLong_T2                   48      // 2 Bits, Bit 5-4
-#define     BTN_bOut2ExtraLong_T2Mask 0x30
-#define     BTN_bOut2ExtraLong_T2Shift 4
-#define BTN_bStatusFallbackTime                 49      // uint16_t
-#define BTN_bStatusThresholdHigh                51      // uint8_t
-#define BTN_bStatusThresholdLow                 52      // uint8_t
-
-// Modus
-#define ParamBTN_bMode                               ((knx.paramByte(BTN_ParamCalcIndex(BTN_bMode)) & BTN_bModeMask) >> BTN_bModeShift)
-// Sperre
-#define ParamBTN_bLock                               ((knx.paramByte(BTN_ParamCalcIndex(BTN_bLock)) & BTN_bLockMask) >> BTN_bLockShift)
-// Ausgabe der Klickanzahl
-#define ParamBTN_bMultiClickCount                    ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bMultiClickCount)) & BTN_bMultiClickCountMask))
-// Dynamische Richtung
-#define ParamBTN_bDynamicStatus                      ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bDynamicStatus)) & BTN_bDynamicStatusMask))
-//    1. Taster
-#define ParamBTN_bInA                                (knx.paramWord(BTN_ParamCalcIndex(BTN_bInA)))
-//    2. Taster
-#define ParamBTN_bInB                                (knx.paramWord(BTN_ParamCalcIndex(BTN_bInB)))
-// Mehrfach-Klick
-#define ParamBTN_bReactionTimeMultiClick             (knx.paramByte(BTN_ParamCalcIndex(BTN_bReactionTimeMultiClick)))
-// Langer Tastendruck
-#define ParamBTN_bReactionTimeLong                   (knx.paramByte(BTN_ParamCalcIndex(BTN_bReactionTimeLong)))
-// Extra langer Tastendruck
-#define ParamBTN_bReactionTimeExtraLong              (knx.paramByte(BTN_ParamCalcIndex(BTN_bReactionTimeExtraLong)))
-// Datentyp
-#define ParamBTN_bOutShort_DPT                       (knx.paramByte(BTN_ParamCalcIndex(BTN_bOutShort_DPT)))
-// Datentyp
-#define ParamBTN_bOutLong_DPT                        (knx.paramByte(BTN_ParamCalcIndex(BTN_bOutLong_DPT)))
-// Datentyp
-#define ParamBTN_bOutExtraLong_DPT                   (knx.paramByte(BTN_ParamCalcIndex(BTN_bOutExtraLong_DPT)))
-// Datentyp
-#define ParamBTN_bOutMulti_DPT                       (knx.paramByte(BTN_ParamCalcIndex(BTN_bOutMulti_DPT)))
-// 1. Klick
-#define ParamBTN_bOutMulti_Click1_Active             ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutMulti_Click1_Active)) & BTN_bOutMulti_Click1_ActiveMask))
-// 2. Klick
-#define ParamBTN_bOutMulti_Click2_Active             ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutMulti_Click2_Active)) & BTN_bOutMulti_Click2_ActiveMask))
-// 3. Klick
-#define ParamBTN_bOutMulti_Click3_Active             ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutMulti_Click3_Active)) & BTN_bOutMulti_Click3_ActiveMask))
-// Wert beim Drücken
-#define ParamBTN_bOutShort_T1_Active_Press           ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutShort_T1_Active_Press)) & BTN_bOutShort_T1_Active_PressMask))
-// Wert beim Loslassen
-#define ParamBTN_bOutShort_T1_Active_Release         ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutShort_T1_Active_Release)) & BTN_bOutShort_T1_Active_ReleaseMask))
-// Wert beim Drücken
-#define ParamBTN_bOutShort_T2_Active_Press           ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutShort_T2_Active_Press)) & BTN_bOutShort_T2_Active_PressMask))
-// Wert beim Loslassen
-#define ParamBTN_bOutShort_T2_Active_Release         ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutShort_T2_Active_Release)) & BTN_bOutShort_T2_Active_ReleaseMask))
-// Wert beim Drücken
-#define ParamBTN_bOutLong_T1_Active_Press            ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutLong_T1_Active_Press)) & BTN_bOutLong_T1_Active_PressMask))
-// Wert beim Loslassen
-#define ParamBTN_bOutLong_T1_Active_Release          ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutLong_T1_Active_Release)) & BTN_bOutLong_T1_Active_ReleaseMask))
-// Wert beim Drücken
-#define ParamBTN_bOutLong_T2_Active_Press            ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutLong_T2_Active_Press)) & BTN_bOutLong_T2_Active_PressMask))
-// Wert beim Loslassen
-#define ParamBTN_bOutLong_T2_Active_Release          ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutLong_T2_Active_Release)) & BTN_bOutLong_T2_Active_ReleaseMask))
-// Wert beim Drücken
-#define ParamBTN_bOutExtraLong_T1_Active_Press       ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Active_Press)) & BTN_bOutExtraLong_T1_Active_PressMask))
-// Wert beim Loslassen
-#define ParamBTN_bOutExtraLong_T1_Active_Release     ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Active_Release)) & BTN_bOutExtraLong_T1_Active_ReleaseMask))
-// Wert beim Drücken
-#define ParamBTN_bOutExtraLong_T2_Active_Press       ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Active_Press)) & BTN_bOutExtraLong_T2_Active_PressMask))
-// Wert beim Loslassen
-#define ParamBTN_bOutExtraLong_T2_Active_Release     ((bool)(knx.paramByte(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Active_Release)) & BTN_bOutExtraLong_T2_Active_ReleaseMask))
-// 
-#define ParamBTN_bOutShort_T1_Dpt1_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt1_Press)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt1_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt1_Release)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt1_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt1_Press)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt1_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt1_Release)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt1_Press              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt1_Press)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt1_Release            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt1_Release)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt1_Press              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt1_Press)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt1_Release            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt1_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt1_Press         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt1_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt1_Release       (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt1_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt1_Press         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt1_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt1_Release       (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt1_Release)))
-// 
-#define ParamBTN_bOutMulti_Click1_Dpt1               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click1_Dpt1)))
-// 
-#define ParamBTN_bOutMulti_Click2_Dpt1               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click2_Dpt1)))
-// 
-#define ParamBTN_bOutMulti_Click3_Dpt1               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click3_Dpt1)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt2_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt2_Press)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt2_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt2_Release)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt2_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt2_Press)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt2_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt2_Release)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt2_Press              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt2_Press)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt2_Release            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt2_Release)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt2_Press              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt2_Press)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt2_Release            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt2_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt2_Press         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt2_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt2_Release       (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt2_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt2_Press         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt2_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt2_Release       (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt2_Release)))
-// 
-#define ParamBTN_bOutMulti_Click1_Dpt2               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click1_Dpt2)))
-// 
-#define ParamBTN_bOutMulti_Click2_Dpt2               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click2_Dpt2)))
-// 
-#define ParamBTN_bOutMulti_Click3_Dpt2               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click3_Dpt2)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt5_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt5_Press)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt5_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt5_Release)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt5_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt5_Press)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt5_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt5_Release)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt5_Press              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt5_Press)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt5_Release            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt5_Release)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt5_Press              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt5_Press)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt5_Release            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt5_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt5_Press         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt5_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt5_Release       (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt5_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt5_Press         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt5_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt5_Release       (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt5_Release)))
-// 
-#define ParamBTN_bOutMulti_Click1_Dpt5               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click1_Dpt5)))
-// 
-#define ParamBTN_bOutMulti_Click2_Dpt5               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click2_Dpt5)))
-// 
-#define ParamBTN_bOutMulti_Click3_Dpt5               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click3_Dpt5)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt5001_Press          (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt5001_Press)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt5001_Release        (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt5001_Release)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt5001_Press          (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt5001_Press)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt5001_Release        (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt5001_Release)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt5001_Press           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt5001_Press)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt5001_Release         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt5001_Release)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt5001_Press           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt5001_Press)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt5001_Release         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt5001_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt5001_Press      (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt5001_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt5001_Release    (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt5001_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt5001_Press      (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt5001_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt5001_Release    (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt5001_Release)))
-// 
-#define ParamBTN_bOutMulti_Click1_Dpt5001            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click1_Dpt5001)))
-// 
-#define ParamBTN_bOutMulti_Click2_Dpt5001            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click2_Dpt5001)))
-// 
-#define ParamBTN_bOutMulti_Click3_Dpt5001            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click3_Dpt5001)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt7_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt7_Press)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt7_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt7_Release)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt7_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt7_Press)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt7_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt7_Release)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt7_Press              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt7_Press)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt7_Release            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt7_Release)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt7_Press              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt7_Press)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt7_Release            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt7_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt7_Press         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt7_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt7_Release       (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt7_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt7_Press         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt7_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt7_Release       (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt7_Release)))
-// 
-#define ParamBTN_bOutMulti_Click1_Dpt7               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click1_Dpt7)))
-// 
-#define ParamBTN_bOutMulti_Click2_Dpt7               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click2_Dpt7)))
-// 
-#define ParamBTN_bOutMulti_Click3_Dpt7               (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click3_Dpt7)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt18_Press            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt18_Press)))
-// 
-#define ParamBTN_bOutShort_T1_Dpt18_Release          (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T1_Dpt18_Release)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt18_Press            (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt18_Press)))
-// 
-#define ParamBTN_bOutShort_T2_Dpt18_Release          (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutShort_T2_Dpt18_Release)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt18_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt18_Press)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt18_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt18_Release)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt18_Press             (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt18_Press)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt18_Release           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt18_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt18_Press        (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt18_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T1_Dpt18_Release      (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T1_Dpt18_Release)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt18_Press        (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt18_Press)))
-// 
-#define ParamBTN_bOutExtraLong_T2_Dpt18_Release      (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutExtraLong_T2_Dpt18_Release)))
-// 
-#define ParamBTN_bOutMulti_Click1_Dpt18              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click1_Dpt18)))
-// 
-#define ParamBTN_bOutMulti_Click2_Dpt18              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click2_Dpt18)))
-// 
-#define ParamBTN_bOutMulti_Click3_Dpt18              (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutMulti_Click3_Dpt18)))
-// Wert beim Drücken
-#define ParamBTN_bOutLong_T1_Dpt3007_Press           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt3007_Press)))
-// Wert beim Drücken
-#define ParamBTN_bOutLong_T1_Dpt3007_PressSingle     (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt3007_PressSingle)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt3007_Release         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt3007_Release)))
-// Wert beim Drücken
-#define ParamBTN_bOutLong_T2_Dpt3007_Press           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt3007_Press)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt3007_Release         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt3007_Release)))
-// Wert beim Drücken
-#define ParamBTN_bOutLong_T1_Dpt3008_Press           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt3008_Press)))
-// Wert beim Drücken
-#define ParamBTN_bOutLong_T1_Dpt3008_PressSingle     (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt3008_PressSingle)))
-// 
-#define ParamBTN_bOutLong_T1_Dpt3008_Release         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T1_Dpt3008_Release)))
-// Wert beim Drücken
-#define ParamBTN_bOutLong_T2_Dpt3008_Press           (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt3008_Press)))
-// 
-#define ParamBTN_bOutLong_T2_Dpt3008_Release         (knx.paramWord(BTN_ParamCalcIndex(BTN_bOutLong_T2_Dpt3008_Release)))
-// Zusatzausgang (DPT1 beim Loslassen)
-#define ParamBTN_bOut2Short_T1                       ((knx.paramByte(BTN_ParamCalcIndex(BTN_bOut2Short_T1)) & BTN_bOut2Short_T1Mask) >> BTN_bOut2Short_T1Shift)
-// Zusatzausgang (DPT1 beim Loslassen)
-#define ParamBTN_bOut2Short_T2                       ((knx.paramByte(BTN_ParamCalcIndex(BTN_bOut2Short_T2)) & BTN_bOut2Short_T2Mask) >> BTN_bOut2Short_T2Shift)
-// Zusatzausgang (DPT1 beim Loslassen)
-#define ParamBTN_bOut2Long_T1                        ((knx.paramByte(BTN_ParamCalcIndex(BTN_bOut2Long_T1)) & BTN_bOut2Long_T1Mask) >> BTN_bOut2Long_T1Shift)
-// Zusatzausgang (DPT1 beim Loslassen)
-#define ParamBTN_bOut2Long_T2                        (knx.paramByte(BTN_ParamCalcIndex(BTN_bOut2Long_T2)) & BTN_bOut2Long_T2Mask)
-// Zusatzausgang (DPT1 beim Loslassen)
-#define ParamBTN_bOut2ExtraLong_T1                   ((knx.paramByte(BTN_ParamCalcIndex(BTN_bOut2ExtraLong_T1)) & BTN_bOut2ExtraLong_T1Mask) >> BTN_bOut2ExtraLong_T1Shift)
-// Zusatzausgang (DPT1 beim Loslassen)
-#define ParamBTN_bOut2ExtraLong_T2                   ((knx.paramByte(BTN_ParamCalcIndex(BTN_bOut2ExtraLong_T2)) & BTN_bOut2ExtraLong_T2Mask) >> BTN_bOut2ExtraLong_T2Shift)
-// Verzögerung
-#define ParamBTN_bStatusFallbackTime                 (knx.paramWord(BTN_ParamCalcIndex(BTN_bStatusFallbackTime)))
-// Oberer Schwellwert
-#define ParamBTN_bStatusThresholdHigh                (knx.paramByte(BTN_ParamCalcIndex(BTN_bStatusThresholdHigh)))
-// Unterer Schwellwert
-#define ParamBTN_bStatusThresholdLow                 (knx.paramByte(BTN_ParamCalcIndex(BTN_bStatusThresholdLow)))
-
-// deprecated
-#define BTN_KoOffset 401
-
-// Communication objects per channel (multiple occurrence)
-#define BTN_KoBlockOffset 401
-#define BTN_KoBlockSize 12
-
-#define BTN_KoCalcNumber(index) (index + BTN_KoBlockOffset + _channelIndex * BTN_KoBlockSize)
-#define BTN_KoCalcIndex(number) ((number >= BTN_KoCalcNumber(0) && number < BTN_KoCalcNumber(BTN_KoBlockSize)) ? (number - BTN_KoBlockOffset) % BTN_KoBlockSize : -1)
-#define BTN_KoCalcChannel(number) ((number >= BTN_KoBlockOffset && number < BTN_KoBlockOffset + BTN_ChannelCount * BTN_KoBlockSize) ? (number - BTN_KoBlockOffset) / BTN_KoBlockSize : -1)
-
-#define BTN_KoLock 0
-#define BTN_KoIn1 1
-#define BTN_KoIn2 2
-#define BTN_KoOut1Status 3
-#define BTN_KoOut2Status 4
-#define BTN_KoOut3Status 5
-#define BTN_KoOut1 6
-#define BTN_KoOut2 7
-#define BTN_KoOut3 8
-#define BTN_KoOut4 9
-#define BTN_KoOut5 10
-#define BTN_KoOut6 11
-
-// 
-#define KoBTN_Lock                                (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoLock)))
-// 
-#define KoBTN_In1                                 (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoIn1)))
-// 
-#define KoBTN_In2                                 (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoIn2)))
-// 
-#define KoBTN_Out1Status                          (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoOut1Status)))
-// 
-#define KoBTN_Out2Status                          (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoOut2Status)))
-// 
-#define KoBTN_Out3Status                          (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoOut3Status)))
-// 
-#define KoBTN_Out1                                (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoOut1)))
-// 
-#define KoBTN_Out2                                (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoOut2)))
-// 
-#define KoBTN_Out3                                (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoOut3)))
-// 
-#define KoBTN_Out4                                (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoOut4)))
-// 
-#define KoBTN_Out5                                (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoOut5)))
-// 
-#define KoBTN_Out6                                (knx.getGroupObject(BTN_KoCalcNumber(BTN_KoOut6)))
-
-#define SENS_Error                               2963      // 1 Bit, Bit 7
-#define     SENS_ErrorMask 0x80
-#define     SENS_ErrorShift 7
-#define SENS_Dewpoint                            2963      // 1 Bit, Bit 6
-#define     SENS_DewpointMask 0x40
-#define     SENS_DewpointShift 6
-#define SENS_Comfort                             2963      // 1 Bit, Bit 5
-#define     SENS_ComfortMask 0x20
-#define     SENS_ComfortShift 5
-#define SENS_Airquality                          2963      // 1 Bit, Bit 4
-#define     SENS_AirqualityMask 0x10
-#define     SENS_AirqualityShift 4
-#define SENS_Accuracy                            2963      // 1 Bit, Bit 3
-#define     SENS_AccuracyMask 0x08
-#define     SENS_AccuracyShift 3
-#define SENS_DeleteData                          2963      // 1 Bit, Bit 2
-#define     SENS_DeleteDataMask 0x04
-#define     SENS_DeleteDataShift 2
-#define SENS_TempOffset                          2964      // int8_t
-#define SENS_TempCycleBase                       2965      // 2 Bits, Bit 7-6
-#define     SENS_TempCycleBaseMask 0xC0
-#define     SENS_TempCycleBaseShift 6
-#define SENS_TempCycleTime                       2965      // 14 Bits, Bit 13-0
-#define     SENS_TempCycleTimeMask 0x3FFF
-#define     SENS_TempCycleTimeShift 0
-#define SENS_TempDeltaAbs                        2967      // uint16_t
-#define SENS_TempDeltaPercent                    2969      // uint8_t
-#define SENS_TempSmooth                          2970      // uint8_t
-#define SENS_TempExtCount                        2971      // 2 Bits, Bit 1-0
-#define     SENS_TempExtCountMask 0x03
-#define     SENS_TempExtCountShift 0
-#define SENS_TempExtRead                         2971      // 1 Bit, Bit 2
-#define     SENS_TempExtReadMask 0x04
-#define     SENS_TempExtReadShift 2
-#define SENS_TempIntPercent                      2972      // uint8_t
-#define SENS_TempExt1Percent                     2973      // uint8_t
-#define SENS_TempExt2Percent                     2974      // uint8_t
-#define SENS_HumOffset                           2975      // int8_t
-#define SENS_HumCycleBase                        2976      // 2 Bits, Bit 7-6
-#define     SENS_HumCycleBaseMask 0xC0
-#define     SENS_HumCycleBaseShift 6
-#define SENS_HumCycleTime                        2976      // 14 Bits, Bit 13-0
-#define     SENS_HumCycleTimeMask 0x3FFF
-#define     SENS_HumCycleTimeShift 0
-#define SENS_HumDeltaAbs                         2978      // uint16_t
-#define SENS_HumDeltaPercent                     2980      // uint8_t
-#define SENS_HumSmooth                           2981      // uint8_t
-#define SENS_HumExtCount                         2982      // 2 Bits, Bit 1-0
-#define     SENS_HumExtCountMask 0x03
-#define     SENS_HumExtCountShift 0
-#define SENS_HumExtRead                          2982      // 1 Bit, Bit 2
-#define     SENS_HumExtReadMask 0x04
-#define     SENS_HumExtReadShift 2
-#define SENS_HumIntPercent                       2983      // uint8_t
-#define SENS_HumExt1Percent                      2984      // uint8_t
-#define SENS_HumExt2Percent                      2985      // uint8_t
-#define SENS_PreOffset                           2986      // int8_t
-#define SENS_PreCycleBase                        2987      // 2 Bits, Bit 7-6
-#define     SENS_PreCycleBaseMask 0xC0
-#define     SENS_PreCycleBaseShift 6
-#define SENS_PreCycleTime                        2987      // 14 Bits, Bit 13-0
-#define     SENS_PreCycleTimeMask 0x3FFF
-#define     SENS_PreCycleTimeShift 0
-#define SENS_PreDeltaAbs                         2989      // uint16_t
-#define SENS_PreDeltaPercent                     2991      // uint8_t
-#define SENS_PreSmooth                           2992      // uint8_t
-#define SENS_PreExtCount                         2993      // 2 Bits, Bit 1-0
-#define     SENS_PreExtCountMask 0x03
-#define     SENS_PreExtCountShift 0
-#define SENS_PreExtRead                          2993      // 1 Bit, Bit 2
-#define     SENS_PreExtReadMask 0x04
-#define     SENS_PreExtReadShift 2
-#define SENS_PreIntPercent                       2994      // uint8_t
-#define SENS_PreExt1Percent                      2995      // uint8_t
-#define SENS_PreExt2Percent                      2996      // uint8_t
-#define SENS_VocOffset                           2997      // int8_t
-#define SENS_VocCycleBase                        2998      // 2 Bits, Bit 7-6
-#define     SENS_VocCycleBaseMask 0xC0
-#define     SENS_VocCycleBaseShift 6
-#define SENS_VocCycleTime                        2998      // 14 Bits, Bit 13-0
-#define     SENS_VocCycleTimeMask 0x3FFF
-#define     SENS_VocCycleTimeShift 0
-#define SENS_VocDeltaAbs                         3000      // uint16_t
-#define SENS_VocDeltaPercent                     3002      // uint8_t
-#define SENS_VocSmooth                           3003      // uint8_t
-#define SENS_VocExtCount                         3004      // 2 Bits, Bit 1-0
-#define     SENS_VocExtCountMask 0x03
-#define     SENS_VocExtCountShift 0
-#define SENS_VocExtRead                          3004      // 1 Bit, Bit 2
-#define     SENS_VocExtReadMask 0x04
-#define     SENS_VocExtReadShift 2
-#define SENS_VocIntPercent                       3005      // uint8_t
-#define SENS_VocExt1Percent                      3006      // uint8_t
-#define SENS_VocExt2Percent                      3007      // uint8_t
-#define SENS_Co2Offset                           3008      // int8_t
-#define SENS_Co2CycleBase                        3009      // 2 Bits, Bit 7-6
-#define     SENS_Co2CycleBaseMask 0xC0
-#define     SENS_Co2CycleBaseShift 6
-#define SENS_Co2CycleTime                        3009      // 14 Bits, Bit 13-0
-#define     SENS_Co2CycleTimeMask 0x3FFF
-#define     SENS_Co2CycleTimeShift 0
-#define SENS_Co2DeltaAbs                         3011      // uint16_t
-#define SENS_Co2DeltaPercent                     3013      // uint8_t
-#define SENS_Co2Smooth                           3014      // uint8_t
-#define SENS_Co2ExtCount                         3015      // 2 Bits, Bit 1-0
-#define     SENS_Co2ExtCountMask 0x03
-#define     SENS_Co2ExtCountShift 0
-#define SENS_Co2ExtRead                          3015      // 1 Bit, Bit 2
-#define     SENS_Co2ExtReadMask 0x04
-#define     SENS_Co2ExtReadShift 2
-#define SENS_Co2IntPercent                       3016      // uint8_t
-#define SENS_Co2Ext1Percent                      3017      // uint8_t
-#define SENS_Co2Ext2Percent                      3018      // uint8_t
-#define SENS_DewOffset                           3020      // int8_t
-#define SENS_DewCycleBase                        3021      // 2 Bits, Bit 7-6
-#define     SENS_DewCycleBaseMask 0xC0
-#define     SENS_DewCycleBaseShift 6
-#define SENS_DewCycleTime                        3021      // 14 Bits, Bit 13-0
-#define     SENS_DewCycleTimeMask 0x3FFF
-#define     SENS_DewCycleTimeShift 0
-#define SENS_DewDeltaAbs                         3023      // uint16_t
-#define SENS_DewDeltaPercent                     3025      // uint8_t
-#define SENS_DewSmooth                           3026      // uint8_t
-#define SENS_LuxOffset                           3027      // int8_t
-#define SENS_LuxCycleBase                        3028      // 2 Bits, Bit 7-6
-#define     SENS_LuxCycleBaseMask 0xC0
-#define     SENS_LuxCycleBaseShift 6
-#define SENS_LuxCycleTime                        3028      // 14 Bits, Bit 13-0
-#define     SENS_LuxCycleTimeMask 0x3FFF
-#define     SENS_LuxCycleTimeShift 0
-#define SENS_LuxDeltaAbs                         3030      // uint16_t
-#define SENS_LuxDeltaPercent                     3032      // uint8_t
-#define SENS_LuxSmooth                           3033      // uint8_t
-#define SENS_LuxExtCount                         3034      // 2 Bits, Bit 1-0
-#define     SENS_LuxExtCountMask 0x03
-#define     SENS_LuxExtCountShift 0
-#define SENS_LuxExtRead                          3034      // 1 Bit, Bit 2
-#define     SENS_LuxExtReadMask 0x04
-#define     SENS_LuxExtReadShift 2
-#define SENS_LuxIntPercent                       3035      // uint8_t
-#define SENS_LuxExt1Percent                      3036      // uint8_t
-#define SENS_LuxExt2Percent                      3037      // uint8_t
-#define SENS_TofOffset                           3038      // int8_t
-#define SENS_TofCycleBase                        3039      // 2 Bits, Bit 7-6
-#define     SENS_TofCycleBaseMask 0xC0
-#define     SENS_TofCycleBaseShift 6
-#define SENS_TofCycleTime                        3039      // 14 Bits, Bit 13-0
-#define     SENS_TofCycleTimeMask 0x3FFF
-#define     SENS_TofCycleTimeShift 0
-#define SENS_TofDeltaAbs                         3041      // uint16_t
-#define SENS_TofDeltaPercent                     3043      // uint8_t
-#define SENS_TofSmooth                           3044      // uint8_t
-#define SENS_TofExtCount                         3045      // 2 Bits, Bit 1-0
-#define     SENS_TofExtCountMask 0x03
-#define     SENS_TofExtCountShift 0
-#define SENS_TofExtRead                          3045      // 1 Bit, Bit 2
-#define     SENS_TofExtReadMask 0x04
-#define     SENS_TofExtReadShift 2
-#define SENS_TofIntPercent                       3046      // uint8_t
-#define SENS_TofExt1Percent                      3047      // uint8_t
-#define SENS_TofExt2Percent                      3048      // uint8_t
-#define SENS_TempSensor                          3049      // 4 Bits, Bit 7-4
-#define     SENS_TempSensorMask 0xF0
-#define     SENS_TempSensorShift 4
-#define SENS_HumSensor                           3049      // 4 Bits, Bit 3-0
-#define     SENS_HumSensorMask 0x0F
-#define     SENS_HumSensorShift 0
-#define SENS_PreSensor                           3050      // 4 Bits, Bit 7-4
-#define     SENS_PreSensorMask 0xF0
-#define     SENS_PreSensorShift 4
-#define SENS_VocSensor                           3050      // 4 Bits, Bit 3-0
-#define     SENS_VocSensorMask 0x0F
-#define     SENS_VocSensorShift 0
-#define SENS_Co2Sensor                           3051      // 4 Bits, Bit 7-4
-#define     SENS_Co2SensorMask 0xF0
-#define     SENS_Co2SensorShift 4
-#define SENS_LuxSensor                           3051      // 4 Bits, Bit 3-0
-#define     SENS_LuxSensorMask 0x0F
-#define     SENS_LuxSensorShift 0
-#define SENS_TofSensor                           3052      // 4 Bits, Bit 7-4
-#define     SENS_TofSensorMask 0xF0
-#define     SENS_TofSensorShift 4
-#define SENS_SCD41MeasureIntervalDelayBase       3053      // 2 Bits, Bit 7-6
-#define     SENS_SCD41MeasureIntervalDelayBaseMask 0xC0
-#define     SENS_SCD41MeasureIntervalDelayBaseShift 6
-#define SENS_SCD41MeasureIntervalDelayTime       3053      // 14 Bits, Bit 13-0
-#define     SENS_SCD41MeasureIntervalDelayTimeMask 0x3FFF
-#define     SENS_SCD41MeasureIntervalDelayTimeShift 0
-
-// Fehlerobjekt für Standardmesswerte anzeigen
-#define ParamSENS_Error                               ((bool)(knx.paramByte(SENS_Error) & SENS_ErrorMask))
-// Taupunkt berechnen
-#define ParamSENS_Dewpoint                            ((bool)(knx.paramByte(SENS_Dewpoint) & SENS_DewpointMask))
-// Behaglichkeitszone ausgeben
-#define ParamSENS_Comfort                             ((bool)(knx.paramByte(SENS_Comfort) & SENS_ComfortMask))
-// Luftqualitätsampel ausgeben
-#define ParamSENS_Airquality                          ((bool)(knx.paramByte(SENS_Airquality) & SENS_AirqualityMask))
-// Kalibrierungsfortschritt ausgeben
-#define ParamSENS_Accuracy                            ((bool)(knx.paramByte(SENS_Accuracy) & SENS_AccuracyMask))
-// Kalibrierungsdaten löschen
-#define ParamSENS_DeleteData                          ((bool)(knx.paramByte(SENS_DeleteData) & SENS_DeleteDataMask))
-// Temperatur anpassen (interner Messwert)
-#define ParamSENS_TempOffset                          ((int8_t)knx.paramByte(SENS_TempOffset))
-// Zeitbasis
-#define ParamSENS_TempCycleBase                       ((knx.paramByte(SENS_TempCycleBase) & SENS_TempCycleBaseMask) >> SENS_TempCycleBaseShift)
-// Zeit
-#define ParamSENS_TempCycleTime                       (knx.paramWord(SENS_TempCycleTime) & SENS_TempCycleTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSENS_TempCycleTimeMS                     (paramDelay(knx.paramWord(SENS_TempCycleTime)))
-// Temperatur bei absoluter Abweichung senden(0=nicht senden)
-#define ParamSENS_TempDeltaAbs                        (knx.paramWord(SENS_TempDeltaAbs))
-// Temperatur bei Abweichung vom vorherigen Wert senden(0=nicht senden)
-#define ParamSENS_TempDeltaPercent                    (knx.paramByte(SENS_TempDeltaPercent))
-// Temperatur glätten: P =
-#define ParamSENS_TempSmooth                          (knx.paramByte(SENS_TempSmooth))
-// Externe Messwerte berücksichtigen
-#define ParamSENS_TempExtCount                        (knx.paramByte(SENS_TempExtCount) & SENS_TempExtCountMask)
-//     Externe Messwerte beim Start lesen
-#define ParamSENS_TempExtRead                         ((bool)(knx.paramByte(SENS_TempExtRead) & SENS_TempExtReadMask))
-//     Anteil interner Messwert
-#define ParamSENS_TempIntPercent                      (knx.paramByte(SENS_TempIntPercent))
-//     Anteil externer Messwert 1
-#define ParamSENS_TempExt1Percent                     (knx.paramByte(SENS_TempExt1Percent))
-//     Anteil externer Messwert 2
-#define ParamSENS_TempExt2Percent                     (knx.paramByte(SENS_TempExt2Percent))
-// Luftfeuchte anpassen (interner Messwert)
-#define ParamSENS_HumOffset                           ((int8_t)knx.paramByte(SENS_HumOffset))
-// Zeitbasis
-#define ParamSENS_HumCycleBase                        ((knx.paramByte(SENS_HumCycleBase) & SENS_HumCycleBaseMask) >> SENS_HumCycleBaseShift)
-// Zeit
-#define ParamSENS_HumCycleTime                        (knx.paramWord(SENS_HumCycleTime) & SENS_HumCycleTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSENS_HumCycleTimeMS                      (paramDelay(knx.paramWord(SENS_HumCycleTime)))
-// Luftfeuchte bei absoluter Abweichung senden(0=nicht senden)
-#define ParamSENS_HumDeltaAbs                         (knx.paramWord(SENS_HumDeltaAbs))
-// Luftfeuchte bei Abweichung vom vorherigen Wert senden(0=nicht senden)
-#define ParamSENS_HumDeltaPercent                     (knx.paramByte(SENS_HumDeltaPercent))
-// Luftfeuchte glätten: P =
-#define ParamSENS_HumSmooth                           (knx.paramByte(SENS_HumSmooth))
-// Externe Messwerte berücksichtigen
-#define ParamSENS_HumExtCount                         (knx.paramByte(SENS_HumExtCount) & SENS_HumExtCountMask)
-//     Externe Messwerte beim Start lesen
-#define ParamSENS_HumExtRead                          ((bool)(knx.paramByte(SENS_HumExtRead) & SENS_HumExtReadMask))
-//     Anteil interner Messwert
-#define ParamSENS_HumIntPercent                       (knx.paramByte(SENS_HumIntPercent))
-//     Anteil externer Messwert 1
-#define ParamSENS_HumExt1Percent                      (knx.paramByte(SENS_HumExt1Percent))
-//     Anteil externer Messwert 2
-#define ParamSENS_HumExt2Percent                      (knx.paramByte(SENS_HumExt2Percent))
-// Luftdruck anpassen (interner Messwert)
-#define ParamSENS_PreOffset                           ((int8_t)knx.paramByte(SENS_PreOffset))
-// Zeitbasis
-#define ParamSENS_PreCycleBase                        ((knx.paramByte(SENS_PreCycleBase) & SENS_PreCycleBaseMask) >> SENS_PreCycleBaseShift)
-// Zeit
-#define ParamSENS_PreCycleTime                        (knx.paramWord(SENS_PreCycleTime) & SENS_PreCycleTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSENS_PreCycleTimeMS                      (paramDelay(knx.paramWord(SENS_PreCycleTime)))
-// Luftdruck bei absoluter Abweichung senden(0=nicht senden)
-#define ParamSENS_PreDeltaAbs                         (knx.paramWord(SENS_PreDeltaAbs))
-// Luftdruck bei Abweichung vom vorherigen Wert senden(0=nicht senden)
-#define ParamSENS_PreDeltaPercent                     (knx.paramByte(SENS_PreDeltaPercent))
-// Luftdruck glätten: P =
-#define ParamSENS_PreSmooth                           (knx.paramByte(SENS_PreSmooth))
-// Externe Messwerte berücksichtigen
-#define ParamSENS_PreExtCount                         (knx.paramByte(SENS_PreExtCount) & SENS_PreExtCountMask)
-//     Externe Messwerte beim Start lesen
-#define ParamSENS_PreExtRead                          ((bool)(knx.paramByte(SENS_PreExtRead) & SENS_PreExtReadMask))
-//     Anteil interner Messwert
-#define ParamSENS_PreIntPercent                       (knx.paramByte(SENS_PreIntPercent))
-//     Anteil externer Messwert 1
-#define ParamSENS_PreExt1Percent                      (knx.paramByte(SENS_PreExt1Percent))
-//     Anteil externer Messwert 2
-#define ParamSENS_PreExt2Percent                      (knx.paramByte(SENS_PreExt2Percent))
-// VOC anpassen (interner Messwert)
-#define ParamSENS_VocOffset                           ((int8_t)knx.paramByte(SENS_VocOffset))
-// Zeitbasis
-#define ParamSENS_VocCycleBase                        ((knx.paramByte(SENS_VocCycleBase) & SENS_VocCycleBaseMask) >> SENS_VocCycleBaseShift)
-// Zeit
-#define ParamSENS_VocCycleTime                        (knx.paramWord(SENS_VocCycleTime) & SENS_VocCycleTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSENS_VocCycleTimeMS                      (paramDelay(knx.paramWord(SENS_VocCycleTime)))
-// VOC bei absoluter Abweichung senden(0=nicht senden)
-#define ParamSENS_VocDeltaAbs                         (knx.paramWord(SENS_VocDeltaAbs))
-// VOC bei Abweichung vom vorherigen Wert senden(0=nicht senden)
-#define ParamSENS_VocDeltaPercent                     (knx.paramByte(SENS_VocDeltaPercent))
-// VOC glätten: P =
-#define ParamSENS_VocSmooth                           (knx.paramByte(SENS_VocSmooth))
-// Externe Messwerte berücksichtigen
-#define ParamSENS_VocExtCount                         (knx.paramByte(SENS_VocExtCount) & SENS_VocExtCountMask)
-//     Externe Messwerte beim Start lesen
-#define ParamSENS_VocExtRead                          ((bool)(knx.paramByte(SENS_VocExtRead) & SENS_VocExtReadMask))
-//     Anteil interner Messwert
-#define ParamSENS_VocIntPercent                       (knx.paramByte(SENS_VocIntPercent))
-//     Anteil externer Messwert 1
-#define ParamSENS_VocExt1Percent                      (knx.paramByte(SENS_VocExt1Percent))
-//     Anteil externer Messwert 2
-#define ParamSENS_VocExt2Percent                      (knx.paramByte(SENS_VocExt2Percent))
-// CO2 anpassen (interner Messwert)
-#define ParamSENS_Co2Offset                           ((int8_t)knx.paramByte(SENS_Co2Offset))
-// Zeitbasis
-#define ParamSENS_Co2CycleBase                        ((knx.paramByte(SENS_Co2CycleBase) & SENS_Co2CycleBaseMask) >> SENS_Co2CycleBaseShift)
-// Zeit
-#define ParamSENS_Co2CycleTime                        (knx.paramWord(SENS_Co2CycleTime) & SENS_Co2CycleTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSENS_Co2CycleTimeMS                      (paramDelay(knx.paramWord(SENS_Co2CycleTime)))
-// CO2 bei absoluter Abweichung senden(0=nicht senden)
-#define ParamSENS_Co2DeltaAbs                         (knx.paramWord(SENS_Co2DeltaAbs))
-// CO2 bei Abweichung vom vorherigen Wert senden(0=nicht senden)
-#define ParamSENS_Co2DeltaPercent                     (knx.paramByte(SENS_Co2DeltaPercent))
-// CO2 glätten: P =
-#define ParamSENS_Co2Smooth                           (knx.paramByte(SENS_Co2Smooth))
-// Externe Messwerte berücksichtigen
-#define ParamSENS_Co2ExtCount                         (knx.paramByte(SENS_Co2ExtCount) & SENS_Co2ExtCountMask)
-//     Externe Messwerte beim Start lesen
-#define ParamSENS_Co2ExtRead                          ((bool)(knx.paramByte(SENS_Co2ExtRead) & SENS_Co2ExtReadMask))
-//     Anteil interner Messwert
-#define ParamSENS_Co2IntPercent                       (knx.paramByte(SENS_Co2IntPercent))
-//     Anteil externer Messwert 1
-#define ParamSENS_Co2Ext1Percent                      (knx.paramByte(SENS_Co2Ext1Percent))
-//     Anteil externer Messwert 2
-#define ParamSENS_Co2Ext2Percent                      (knx.paramByte(SENS_Co2Ext2Percent))
-// Taupunkt anpassen
-#define ParamSENS_DewOffset                           ((int8_t)knx.paramByte(SENS_DewOffset))
-// Zeitbasis
-#define ParamSENS_DewCycleBase                        ((knx.paramByte(SENS_DewCycleBase) & SENS_DewCycleBaseMask) >> SENS_DewCycleBaseShift)
-// Zeit
-#define ParamSENS_DewCycleTime                        (knx.paramWord(SENS_DewCycleTime) & SENS_DewCycleTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSENS_DewCycleTimeMS                      (paramDelay(knx.paramWord(SENS_DewCycleTime)))
-// Taupunkt bei absoluter Abweichung senden(0=nicht senden)
-#define ParamSENS_DewDeltaAbs                         (knx.paramWord(SENS_DewDeltaAbs))
-// Taupunkt bei Abweichung vom vorherigen Wert senden(0=nicht senden)
-#define ParamSENS_DewDeltaPercent                     (knx.paramByte(SENS_DewDeltaPercent))
-// Taupunkt glätten: P =
-#define ParamSENS_DewSmooth                           (knx.paramByte(SENS_DewSmooth))
-// Helligkeit anpassen (interner Messwert)
-#define ParamSENS_LuxOffset                           ((int8_t)knx.paramByte(SENS_LuxOffset))
-// Zeitbasis
-#define ParamSENS_LuxCycleBase                        ((knx.paramByte(SENS_LuxCycleBase) & SENS_LuxCycleBaseMask) >> SENS_LuxCycleBaseShift)
-// Zeit
-#define ParamSENS_LuxCycleTime                        (knx.paramWord(SENS_LuxCycleTime) & SENS_LuxCycleTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSENS_LuxCycleTimeMS                      (paramDelay(knx.paramWord(SENS_LuxCycleTime)))
-// Helligkeit bei absoluter Abweichung senden(0=nicht senden)
-#define ParamSENS_LuxDeltaAbs                         (knx.paramWord(SENS_LuxDeltaAbs))
-// Helligkeit bei Abweichung vom vorherigen Wert senden(0=nicht senden)
-#define ParamSENS_LuxDeltaPercent                     (knx.paramByte(SENS_LuxDeltaPercent))
-// Helligkeit glätten: P =
-#define ParamSENS_LuxSmooth                           (knx.paramByte(SENS_LuxSmooth))
-// Externe Messwerte berücksichtigen
-#define ParamSENS_LuxExtCount                         (knx.paramByte(SENS_LuxExtCount) & SENS_LuxExtCountMask)
-//     Externe Messwerte beim Start lesen
-#define ParamSENS_LuxExtRead                          ((bool)(knx.paramByte(SENS_LuxExtRead) & SENS_LuxExtReadMask))
-//     Anteil interner Messwert
-#define ParamSENS_LuxIntPercent                       (knx.paramByte(SENS_LuxIntPercent))
-//     Anteil externer Messwert 1
-#define ParamSENS_LuxExt1Percent                      (knx.paramByte(SENS_LuxExt1Percent))
-//     Anteil externer Messwert 2
-#define ParamSENS_LuxExt2Percent                      (knx.paramByte(SENS_LuxExt2Percent))
-// Entfernung anpassen (interner Messwert)
-#define ParamSENS_TofOffset                           ((int8_t)knx.paramByte(SENS_TofOffset))
-// Zeitbasis
-#define ParamSENS_TofCycleBase                        ((knx.paramByte(SENS_TofCycleBase) & SENS_TofCycleBaseMask) >> SENS_TofCycleBaseShift)
-// Zeit
-#define ParamSENS_TofCycleTime                        (knx.paramWord(SENS_TofCycleTime) & SENS_TofCycleTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSENS_TofCycleTimeMS                      (paramDelay(knx.paramWord(SENS_TofCycleTime)))
-// Entfernung bei absoluter Abweichung senden(0=nicht senden)
-#define ParamSENS_TofDeltaAbs                         (knx.paramWord(SENS_TofDeltaAbs))
-// Entfernung bei Abweichung vom vorherigen Wert senden(0=nicht senden)
-#define ParamSENS_TofDeltaPercent                     (knx.paramByte(SENS_TofDeltaPercent))
-// Entfernung glätten: P =
-#define ParamSENS_TofSmooth                           (knx.paramByte(SENS_TofSmooth))
-// Externe Messwerte berücksichtigen
-#define ParamSENS_TofExtCount                         (knx.paramByte(SENS_TofExtCount) & SENS_TofExtCountMask)
-//     Externe Messwerte beim Start lesen
-#define ParamSENS_TofExtRead                          ((bool)(knx.paramByte(SENS_TofExtRead) & SENS_TofExtReadMask))
-//     Anteil interner Messwert
-#define ParamSENS_TofIntPercent                       (knx.paramByte(SENS_TofIntPercent))
-//     Anteil externer Messwert 1
-#define ParamSENS_TofExt1Percent                      (knx.paramByte(SENS_TofExt1Percent))
-//     Anteil externer Messwert 2
-#define ParamSENS_TofExt2Percent                      (knx.paramByte(SENS_TofExt2Percent))
-// Temperatursensor
-#define ParamSENS_TempSensor                          ((knx.paramByte(SENS_TempSensor) & SENS_TempSensorMask) >> SENS_TempSensorShift)
-// Luftfeuchtesensor
-#define ParamSENS_HumSensor                           (knx.paramByte(SENS_HumSensor) & SENS_HumSensorMask)
-// Luftdrucksensor
-#define ParamSENS_PreSensor                           ((knx.paramByte(SENS_PreSensor) & SENS_PreSensorMask) >> SENS_PreSensorShift)
-// Voc-Sensor
-#define ParamSENS_VocSensor                           (knx.paramByte(SENS_VocSensor) & SENS_VocSensorMask)
-// Co2-Sensor
-#define ParamSENS_Co2Sensor                           ((knx.paramByte(SENS_Co2Sensor) & SENS_Co2SensorMask) >> SENS_Co2SensorShift)
-// Helligkeitssensor
-#define ParamSENS_LuxSensor                           (knx.paramByte(SENS_LuxSensor) & SENS_LuxSensorMask)
-// Füllstands- und Näherungssensor
-#define ParamSENS_TofSensor                           ((knx.paramByte(SENS_TofSensor) & SENS_TofSensorMask) >> SENS_TofSensorShift)
-// Zeitbasis
-#define ParamSENS_SCD41MeasureIntervalDelayBase       ((knx.paramByte(SENS_SCD41MeasureIntervalDelayBase) & SENS_SCD41MeasureIntervalDelayBaseMask) >> SENS_SCD41MeasureIntervalDelayBaseShift)
-// Zeit
-#define ParamSENS_SCD41MeasureIntervalDelayTime       (knx.paramWord(SENS_SCD41MeasureIntervalDelayTime) & SENS_SCD41MeasureIntervalDelayTimeMask)
-// Zeit (in Millisekunden)
-#define ParamSENS_SCD41MeasureIntervalDelayTimeMS     (paramDelay(knx.paramWord(SENS_SCD41MeasureIntervalDelayTime)))
-
-#define SENS_KoRequestValues 564
-#define SENS_KoError 565
-#define SENS_KoTemp 581
-#define SENS_KoExt1Temp 591
-#define SENS_KoExt2Temp 592
-#define SENS_KoHum 582
-#define SENS_KoExt1Hum 593
-#define SENS_KoExt2Hum 594
-#define SENS_KoPre 583
-#define SENS_KoExt1Pre 595
-#define SENS_KoExt2Pre 596
-#define SENS_KoVoc 584
-#define SENS_KoExt1Voc 597
-#define SENS_KoExt2Voc 598
-#define SENS_KoCo2 585
-#define SENS_KoExt1Co2 599
-#define SENS_KoExt2Co2 600
-#define SENS_KoLux 608
-#define SENS_KoExt1Lux 601
-#define SENS_KoExt2Lux 602
-#define SENS_KoTof 609
-#define SENS_KoExt1Tof 603
-#define SENS_KoExt2Tof 604
-#define SENS_KoCo2b 586
-#define SENS_KoDewpoint 587
-#define SENS_KoComfort 588
-#define SENS_KoAirquality 589
-#define SENS_KoSensorAccuracy 590
-
-// Sensorwerte anfordern
-#define KoSENS_RequestValues                       (knx.getGroupObject(SENS_KoRequestValues))
-// Sensorfehler
-#define KoSENS_Error                               (knx.getGroupObject(SENS_KoError))
-// Temperatur
-#define KoSENS_Temp                                (knx.getGroupObject(SENS_KoTemp))
-// Extern: Temperatur 1
-#define KoSENS_Ext1Temp                            (knx.getGroupObject(SENS_KoExt1Temp))
-// Extern: Temperatur 2
-#define KoSENS_Ext2Temp                            (knx.getGroupObject(SENS_KoExt2Temp))
-// Luftfeuchte
-#define KoSENS_Hum                                 (knx.getGroupObject(SENS_KoHum))
-// Extern: Luftfeuchte 1
-#define KoSENS_Ext1Hum                             (knx.getGroupObject(SENS_KoExt1Hum))
-// Extern: Luftfeuchte 2
-#define KoSENS_Ext2Hum                             (knx.getGroupObject(SENS_KoExt2Hum))
-// Luftdruck
-#define KoSENS_Pre                                 (knx.getGroupObject(SENS_KoPre))
-// Extern: Luftdruck 1
-#define KoSENS_Ext1Pre                             (knx.getGroupObject(SENS_KoExt1Pre))
-// Extern: Luftdruck 2
-#define KoSENS_Ext2Pre                             (knx.getGroupObject(SENS_KoExt2Pre))
-// VOC
-#define KoSENS_Voc                                 (knx.getGroupObject(SENS_KoVoc))
-// Extern: VOC 1
-#define KoSENS_Ext1Voc                             (knx.getGroupObject(SENS_KoExt1Voc))
-// Extern: VOC 2
-#define KoSENS_Ext2Voc                             (knx.getGroupObject(SENS_KoExt2Voc))
-// CO2
-#define KoSENS_Co2                                 (knx.getGroupObject(SENS_KoCo2))
-// Extern: CO2 1
-#define KoSENS_Ext1Co2                             (knx.getGroupObject(SENS_KoExt1Co2))
-// Extern: CO2 2
-#define KoSENS_Ext2Co2                             (knx.getGroupObject(SENS_KoExt2Co2))
-// Helligkeit
-#define KoSENS_Lux                                 (knx.getGroupObject(SENS_KoLux))
-// Extern: Helligkeit 1
-#define KoSENS_Ext1Lux                             (knx.getGroupObject(SENS_KoExt1Lux))
-// Extern: Helligkeit 2
-#define KoSENS_Ext2Lux                             (knx.getGroupObject(SENS_KoExt2Lux))
-// Entfernung
-#define KoSENS_Tof                                 (knx.getGroupObject(SENS_KoTof))
-// Extern: Entfernung 1
-#define KoSENS_Ext1Tof                             (knx.getGroupObject(SENS_KoExt1Tof))
-// Extern: Entfernung 2
-#define KoSENS_Ext2Tof                             (knx.getGroupObject(SENS_KoExt2Tof))
-// CO2-VOC
-#define KoSENS_Co2b                                (knx.getGroupObject(SENS_KoCo2b))
-// Taupunkt
-#define KoSENS_Dewpoint                            (knx.getGroupObject(SENS_KoDewpoint))
-// Behaglichkeit
-#define KoSENS_Comfort                             (knx.getGroupObject(SENS_KoComfort))
-// Luftqualitätsampel (1-6)
-#define KoSENS_Airquality                          (knx.getGroupObject(SENS_KoAirquality))
-// Kalibrierungfortschritt
-#define KoSENS_SensorAccuracy                      (knx.getGroupObject(SENS_KoSensorAccuracy))
-
-#define LOG_BuzzerInstalled                     3055      // 1 Bit, Bit 7
-#define     LOG_BuzzerInstalledMask 0x80
-#define     LOG_BuzzerInstalledShift 7
-#define LOG_LedInstalled                        3055      // 1 Bit, Bit 6
-#define     LOG_LedInstalledMask 0x40
-#define     LOG_LedInstalledShift 6
-#define LOG_VacationKo                          3055      // 1 Bit, Bit 5
-#define     LOG_VacationKoMask 0x20
-#define     LOG_VacationKoShift 5
-#define LOG_HolidayKo                           3055      // 1 Bit, Bit 4
-#define     LOG_HolidayKoMask 0x10
-#define     LOG_HolidayKoShift 4
-#define LOG_VacationRead                        3055      // 1 Bit, Bit 3
-#define     LOG_VacationReadMask 0x08
-#define     LOG_VacationReadShift 3
-#define LOG_HolidaySend                         3055      // 1 Bit, Bit 2
-#define     LOG_HolidaySendMask 0x04
-#define     LOG_HolidaySendShift 2
-#define LOG_Neujahr                             3056      // 1 Bit, Bit 7
+#define OPTO_OPTO_200_Par_CH1_active_WWOben      116      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_WWObenMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_WWObenShift 7
+#define OPTO_OPTO_200_Par_CH1_active_WWUnten     117      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_WWUntenMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_WWUntenShift 7
+#define OPTO_OPTO_200_Par_CH1_active_WWSoll      118      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_WWSollMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_WWSollShift 7
+#define OPTO_OPTO_200_Par_CH1_active_AussenTemp  119      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_AussenTempMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_AussenTempShift 7
+#define OPTO_OPTO_200_Par_CH1_active_FaktorEnergie 120      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_FaktorEnergieMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_FaktorEnergieShift 7
+#define OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizung 121      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizungMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizungShift 7
+#define OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasser 122      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasserMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasserShift 7
+#define OPTO_OPTO_200_Par_CH1_active_EnergieHeizung 123      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_EnergieHeizungMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_EnergieHeizungShift 7
+#define OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasser 124      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasserMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasserShift 7
+#define OPTO_OPTO_200_Par_CH1_active_JAZges      125      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_JAZgesMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_JAZgesShift 7
+#define OPTO_OPTO_200_Par_CH1_active_JAZhe       126      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_JAZheMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_JAZheShift 7
+#define OPTO_OPTO_200_Par_CH1_active_JAZww       127      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_JAZwwMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_JAZwwShift 7
+#define OPTO_OPTO_200_Par_CH1_active_VerdichterStatus 128      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_VerdichterStatusMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_VerdichterStatusShift 7
+#define OPTO_OPTO_200_Par_CH1_active_VerdichterProz 129      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_VerdichterProzMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_VerdichterProzShift 7
+#define OPTO_OPTO_200_Par_CH1_active_KaelteUmkehr 130      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_KaelteUmkehrMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_KaelteUmkehrShift 7
+#define OPTO_OPTO_200_Par_CH1_active_ECV         131      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_ECVMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_ECVShift 7
+#define OPTO_OPTO_200_Par_CH1_active_PrimVL      132      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_PrimVLMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_PrimVLShift 7
+#define OPTO_OPTO_200_Par_CH1_active_PrimRL      133      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_PrimRLMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_PrimRLShift 7
+#define OPTO_OPTO_200_Par_CH1_active_LüfterSt    134      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_LüfterStMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_LüfterStShift 7
+#define OPTO_OPTO_200_Par_CH1_active_LüfterProzatus 135      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_LüfterProzatusMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_LüfterProzatusShift 7
+#define OPTO_OPTO_200_Par_CH1_active_Sauggas     136      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_SauggasMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_SauggasShift 7
+#define OPTO_OPTO_200_Par_CH1_active_Heissgas    137      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HeissgasMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HeissgasShift 7
+#define OPTO_OPTO_200_Par_CH1_active_SekPumpeStatus 138      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_SekPumpeStatusMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_SekPumpeStatusShift 7
+#define OPTO_OPTO_200_Par_CH1_active_SekPumpeProz 139      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_SekPumpeProzMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_SekPumpeProzShift 7
+#define OPTO_OPTO_200_Par_CH1_active_SekVorlauf  140      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_SekVorlaufMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_SekVorlaufShift 7
+#define OPTO_OPTO_200_Par_CH1_active_SekRuecklauf 141      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_SekRuecklaufMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_SekRuecklaufShift 7
+#define OPTO_OPTO_200_Par_CH1_active_HeizSpeicher 142      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HeizSpeicherMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HeizSpeicherShift 7
+#define OPTO_OPTO_200_Par_CH1_active_HK2VL       143      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HK2VLMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HK2VLShift 7
+#define OPTO_OPTO_200_Par_CH1_active_HK2niveau   144      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HK2niveauMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HK2niveauShift 7
+#define OPTO_OPTO_200_Par_CH1_active_HK2level    145      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HK2levelMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HK2levelShift 7
+#define OPTO_OPTO_200_Par_CH1_active_HK3VL       146      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HK3VLMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HK3VLShift 7
+#define OPTO_OPTO_200_Par_CH1_active_HK3niveau   147      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HK3niveauMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HK3niveauShift 7
+#define OPTO_OPTO_200_Par_CH1_active_HK3level    148      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_CH1_active_HK3levelMask 0x80
+#define     OPTO_OPTO_200_Par_CH1_active_HK3levelShift 7
+#define OPTO_OPTO_200_Par_CH1_time_WWOben        216      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_WWObenMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_WWObenShift 4
+#define OPTO_OPTO_200_Par_CH1_time_WWUnten       228      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_WWUntenMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_WWUntenShift 4
+#define OPTO_OPTO_200_Par_CH1_time_WWSoll        240      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_WWSollMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_WWSollShift 4
+#define OPTO_OPTO_200_Par_CH1_time_AussenTemp    252      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_AussenTempMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_AussenTempShift 4
+#define OPTO_OPTO_200_Par_CH1_time_FaktorEnergie 264      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_FaktorEnergieMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_FaktorEnergieShift 4
+#define OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizung 276      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizungMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizungShift 4
+#define OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasser 288      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasserMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasserShift 4
+#define OPTO_OPTO_200_Par_CH1_time_EnergieHeizung 300      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_EnergieHeizungMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_EnergieHeizungShift 4
+#define OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasser 312      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasserMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasserShift 4
+#define OPTO_OPTO_200_Par_CH1_time_JAZges        324      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_JAZgesMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_JAZgesShift 4
+#define OPTO_OPTO_200_Par_CH1_time_JAZhe         336      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_JAZheMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_JAZheShift 4
+#define OPTO_OPTO_200_Par_CH1_time_JAZww         348      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_JAZwwMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_JAZwwShift 4
+#define OPTO_OPTO_200_Par_CH1_time_VerdichterStatus 360      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_VerdichterStatusMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_VerdichterStatusShift 4
+#define OPTO_OPTO_200_Par_CH1_time_VerdichterProz 372      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_VerdichterProzMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_VerdichterProzShift 4
+#define OPTO_OPTO_200_Par_CH1_time_KaelteUmkehr  384      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_KaelteUmkehrMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_KaelteUmkehrShift 4
+#define OPTO_OPTO_200_Par_CH1_time_ECV           396      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_ECVMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_ECVShift 4
+#define OPTO_OPTO_200_Par_CH1_time_PrimVL        408      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_PrimVLMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_PrimVLShift 4
+#define OPTO_OPTO_200_Par_CH1_time_PrimRL        420      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_PrimRLMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_PrimRLShift 4
+#define OPTO_OPTO_200_Par_CH1_time_LüfterSt      432      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_LüfterStMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_LüfterStShift 4
+#define OPTO_OPTO_200_Par_CH1_time_LüfterProzatus 444      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_LüfterProzatusMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_LüfterProzatusShift 4
+#define OPTO_OPTO_200_Par_CH1_time_Sauggas       456      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_SauggasMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_SauggasShift 4
+#define OPTO_OPTO_200_Par_CH1_time_Heissgas      468      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HeissgasMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HeissgasShift 4
+#define OPTO_OPTO_200_Par_CH1_time_SekPumpeStatus 480      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_SekPumpeStatusMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_SekPumpeStatusShift 4
+#define OPTO_OPTO_200_Par_CH1_time_SekPumpeProz  492      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_SekPumpeProzMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_SekPumpeProzShift 4
+#define OPTO_OPTO_200_Par_CH1_time_SekVorlauf    504      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_SekVorlaufMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_SekVorlaufShift 4
+#define OPTO_OPTO_200_Par_CH1_time_SekRuecklauf  516      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_SekRuecklaufMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_SekRuecklaufShift 4
+#define OPTO_OPTO_200_Par_CH1_time_HeizSpeicher  528      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HeizSpeicherMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HeizSpeicherShift 4
+#define OPTO_OPTO_200_Par_CH1_time_HK2VL         540      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HK2VLMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HK2VLShift 4
+#define OPTO_OPTO_200_Par_CH1_time_HK2niveau     552      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HK2niveauMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HK2niveauShift 4
+#define OPTO_OPTO_200_Par_CH1_time_HK2level      564      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HK2levelMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HK2levelShift 4
+#define OPTO_OPTO_200_Par_CH1_time_HK3VL         576      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HK3VLMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HK3VLShift 4
+#define OPTO_OPTO_200_Par_CH1_time_HK3niveau     588      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HK3niveauMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HK3niveauShift 4
+#define OPTO_OPTO_200_Par_CH1_time_HK3level      600      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_CH1_time_HK3levelMask 0xFFF0
+#define     OPTO_OPTO_200_Par_CH1_time_HK3levelShift 4
+#define OPTO_HardwareVersion                     115      // 2 Bits, Bit 7-6
+#define     OPTO_HardwareVersionMask 0xC0
+#define     OPTO_HardwareVersionShift 6
+#define OPTO_HeaterType                          115      // 6 Bits, Bit 5-0
+#define     OPTO_HeaterTypeMask 0x3F
+#define     OPTO_HeaterTypeShift 0
+
+// WWOben
+#define ParamOPTO_OPTO_200_Par_CH1_active_WWOben      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_WWOben) & OPTO_OPTO_200_Par_CH1_active_WWObenMask))
+// WWUnten
+#define ParamOPTO_OPTO_200_Par_CH1_active_WWUnten     ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_WWUnten) & OPTO_OPTO_200_Par_CH1_active_WWUntenMask))
+// WWSoll
+#define ParamOPTO_OPTO_200_Par_CH1_active_WWSoll      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_WWSoll) & OPTO_OPTO_200_Par_CH1_active_WWSollMask))
+// AussenTemp
+#define ParamOPTO_OPTO_200_Par_CH1_active_AussenTemp  ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_AussenTemp) & OPTO_OPTO_200_Par_CH1_active_AussenTempMask))
+// FaktorEnergie
+#define ParamOPTO_OPTO_200_Par_CH1_active_FaktorEnergie ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_FaktorEnergie) & OPTO_OPTO_200_Par_CH1_active_FaktorEnergieMask))
+// HeizWärmeHeizung
+#define ParamOPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizung ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizung) & OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizungMask))
+// HeizWärmeWarmwasser
+#define ParamOPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasser ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasser) & OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasserMask))
+// EnergieHeizung
+#define ParamOPTO_OPTO_200_Par_CH1_active_EnergieHeizung ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_EnergieHeizung) & OPTO_OPTO_200_Par_CH1_active_EnergieHeizungMask))
+// EnergieWarmwasser
+#define ParamOPTO_OPTO_200_Par_CH1_active_EnergieWarmwasser ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasser) & OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasserMask))
+// JAZges
+#define ParamOPTO_OPTO_200_Par_CH1_active_JAZges      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_JAZges) & OPTO_OPTO_200_Par_CH1_active_JAZgesMask))
+// JAZhe
+#define ParamOPTO_OPTO_200_Par_CH1_active_JAZhe       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_JAZhe) & OPTO_OPTO_200_Par_CH1_active_JAZheMask))
+// JAZww
+#define ParamOPTO_OPTO_200_Par_CH1_active_JAZww       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_JAZww) & OPTO_OPTO_200_Par_CH1_active_JAZwwMask))
+// VerdichterStatus
+#define ParamOPTO_OPTO_200_Par_CH1_active_VerdichterStatus ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_VerdichterStatus) & OPTO_OPTO_200_Par_CH1_active_VerdichterStatusMask))
+// VerdichterProz
+#define ParamOPTO_OPTO_200_Par_CH1_active_VerdichterProz ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_VerdichterProz) & OPTO_OPTO_200_Par_CH1_active_VerdichterProzMask))
+// KaelteUmkehr
+#define ParamOPTO_OPTO_200_Par_CH1_active_KaelteUmkehr ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_KaelteUmkehr) & OPTO_OPTO_200_Par_CH1_active_KaelteUmkehrMask))
+// ECV
+#define ParamOPTO_OPTO_200_Par_CH1_active_ECV         ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_ECV) & OPTO_OPTO_200_Par_CH1_active_ECVMask))
+// PrimVL
+#define ParamOPTO_OPTO_200_Par_CH1_active_PrimVL      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_PrimVL) & OPTO_OPTO_200_Par_CH1_active_PrimVLMask))
+// PrimRL
+#define ParamOPTO_OPTO_200_Par_CH1_active_PrimRL      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_PrimRL) & OPTO_OPTO_200_Par_CH1_active_PrimRLMask))
+// LüfterStatus
+#define ParamOPTO_OPTO_200_Par_CH1_active_LüfterSt    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_LüfterSt) & OPTO_OPTO_200_Par_CH1_active_LüfterStMask))
+// LüfterProz
+#define ParamOPTO_OPTO_200_Par_CH1_active_LüfterProzatus ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_LüfterProzatus) & OPTO_OPTO_200_Par_CH1_active_LüfterProzatusMask))
+// Sauggas
+#define ParamOPTO_OPTO_200_Par_CH1_active_Sauggas     ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_Sauggas) & OPTO_OPTO_200_Par_CH1_active_SauggasMask))
+// Heissgas
+#define ParamOPTO_OPTO_200_Par_CH1_active_Heissgas    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_Heissgas) & OPTO_OPTO_200_Par_CH1_active_HeissgasMask))
+// SekPumpeStatus
+#define ParamOPTO_OPTO_200_Par_CH1_active_SekPumpeStatus ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_SekPumpeStatus) & OPTO_OPTO_200_Par_CH1_active_SekPumpeStatusMask))
+// SekPumpeProz
+#define ParamOPTO_OPTO_200_Par_CH1_active_SekPumpeProz ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_SekPumpeProz) & OPTO_OPTO_200_Par_CH1_active_SekPumpeProzMask))
+// SekVorlauf
+#define ParamOPTO_OPTO_200_Par_CH1_active_SekVorlauf  ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_SekVorlauf) & OPTO_OPTO_200_Par_CH1_active_SekVorlaufMask))
+// SekRuecklauf
+#define ParamOPTO_OPTO_200_Par_CH1_active_SekRuecklauf ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_SekRuecklauf) & OPTO_OPTO_200_Par_CH1_active_SekRuecklaufMask))
+// HeizSpeicher
+#define ParamOPTO_OPTO_200_Par_CH1_active_HeizSpeicher ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HeizSpeicher) & OPTO_OPTO_200_Par_CH1_active_HeizSpeicherMask))
+// HK2VL
+#define ParamOPTO_OPTO_200_Par_CH1_active_HK2VL       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK2VL) & OPTO_OPTO_200_Par_CH1_active_HK2VLMask))
+// HK2niveau
+#define ParamOPTO_OPTO_200_Par_CH1_active_HK2niveau   ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK2niveau) & OPTO_OPTO_200_Par_CH1_active_HK2niveauMask))
+// HK2level
+#define ParamOPTO_OPTO_200_Par_CH1_active_HK2level    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK2level) & OPTO_OPTO_200_Par_CH1_active_HK2levelMask))
+// HK3VL
+#define ParamOPTO_OPTO_200_Par_CH1_active_HK3VL       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK3VL) & OPTO_OPTO_200_Par_CH1_active_HK3VLMask))
+// HK3niveau
+#define ParamOPTO_OPTO_200_Par_CH1_active_HK3niveau   ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK3niveau) & OPTO_OPTO_200_Par_CH1_active_HK3niveauMask))
+// HK3level
+#define ParamOPTO_OPTO_200_Par_CH1_active_HK3level    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK3level) & OPTO_OPTO_200_Par_CH1_active_HK3levelMask))
+// WWOben
+#define ParamOPTO_OPTO_200_Par_CH1_time_WWOben        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_WWOben) & OPTO_OPTO_200_Par_CH1_time_WWObenMask) >> OPTO_OPTO_200_Par_CH1_time_WWObenShift)
+// WWUnten
+#define ParamOPTO_OPTO_200_Par_CH1_time_WWUnten       ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_WWUnten) & OPTO_OPTO_200_Par_CH1_time_WWUntenMask) >> OPTO_OPTO_200_Par_CH1_time_WWUntenShift)
+// WWSoll
+#define ParamOPTO_OPTO_200_Par_CH1_time_WWSoll        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_WWSoll) & OPTO_OPTO_200_Par_CH1_time_WWSollMask) >> OPTO_OPTO_200_Par_CH1_time_WWSollShift)
+// AussenTemp
+#define ParamOPTO_OPTO_200_Par_CH1_time_AussenTemp    ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_AussenTemp) & OPTO_OPTO_200_Par_CH1_time_AussenTempMask) >> OPTO_OPTO_200_Par_CH1_time_AussenTempShift)
+// FaktorEnergie
+#define ParamOPTO_OPTO_200_Par_CH1_time_FaktorEnergie ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_FaktorEnergie) & OPTO_OPTO_200_Par_CH1_time_FaktorEnergieMask) >> OPTO_OPTO_200_Par_CH1_time_FaktorEnergieShift)
+// HeizWärmeHeizung
+#define ParamOPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizung ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizung) & OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizungMask) >> OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizungShift)
+// HeizWärmeWarmwasser
+#define ParamOPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasser ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasser) & OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasserMask) >> OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasserShift)
+// EnergieHeizung
+#define ParamOPTO_OPTO_200_Par_CH1_time_EnergieHeizung ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_EnergieHeizung) & OPTO_OPTO_200_Par_CH1_time_EnergieHeizungMask) >> OPTO_OPTO_200_Par_CH1_time_EnergieHeizungShift)
+// EnergieWarmwasser
+#define ParamOPTO_OPTO_200_Par_CH1_time_EnergieWarmwasser ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasser) & OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasserMask) >> OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasserShift)
+// JAZges
+#define ParamOPTO_OPTO_200_Par_CH1_time_JAZges        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_JAZges) & OPTO_OPTO_200_Par_CH1_time_JAZgesMask) >> OPTO_OPTO_200_Par_CH1_time_JAZgesShift)
+// JAZhe
+#define ParamOPTO_OPTO_200_Par_CH1_time_JAZhe         ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_JAZhe) & OPTO_OPTO_200_Par_CH1_time_JAZheMask) >> OPTO_OPTO_200_Par_CH1_time_JAZheShift)
+// JAZww
+#define ParamOPTO_OPTO_200_Par_CH1_time_JAZww         ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_JAZww) & OPTO_OPTO_200_Par_CH1_time_JAZwwMask) >> OPTO_OPTO_200_Par_CH1_time_JAZwwShift)
+// VerdichterStatus
+#define ParamOPTO_OPTO_200_Par_CH1_time_VerdichterStatus ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_VerdichterStatus) & OPTO_OPTO_200_Par_CH1_time_VerdichterStatusMask) >> OPTO_OPTO_200_Par_CH1_time_VerdichterStatusShift)
+// VerdichterProz
+#define ParamOPTO_OPTO_200_Par_CH1_time_VerdichterProz ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_VerdichterProz) & OPTO_OPTO_200_Par_CH1_time_VerdichterProzMask) >> OPTO_OPTO_200_Par_CH1_time_VerdichterProzShift)
+// KaelteUmkehr
+#define ParamOPTO_OPTO_200_Par_CH1_time_KaelteUmkehr  ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_KaelteUmkehr) & OPTO_OPTO_200_Par_CH1_time_KaelteUmkehrMask) >> OPTO_OPTO_200_Par_CH1_time_KaelteUmkehrShift)
+// ECV
+#define ParamOPTO_OPTO_200_Par_CH1_time_ECV           ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_ECV) & OPTO_OPTO_200_Par_CH1_time_ECVMask) >> OPTO_OPTO_200_Par_CH1_time_ECVShift)
+// PrimVL
+#define ParamOPTO_OPTO_200_Par_CH1_time_PrimVL        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_PrimVL) & OPTO_OPTO_200_Par_CH1_time_PrimVLMask) >> OPTO_OPTO_200_Par_CH1_time_PrimVLShift)
+// PrimRL
+#define ParamOPTO_OPTO_200_Par_CH1_time_PrimRL        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_PrimRL) & OPTO_OPTO_200_Par_CH1_time_PrimRLMask) >> OPTO_OPTO_200_Par_CH1_time_PrimRLShift)
+// LüfterStatus
+#define ParamOPTO_OPTO_200_Par_CH1_time_LüfterSt      ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_LüfterSt) & OPTO_OPTO_200_Par_CH1_time_LüfterStMask) >> OPTO_OPTO_200_Par_CH1_time_LüfterStShift)
+// LüfterProz
+#define ParamOPTO_OPTO_200_Par_CH1_time_LüfterProzatus ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_LüfterProzatus) & OPTO_OPTO_200_Par_CH1_time_LüfterProzatusMask) >> OPTO_OPTO_200_Par_CH1_time_LüfterProzatusShift)
+// Sauggas
+#define ParamOPTO_OPTO_200_Par_CH1_time_Sauggas       ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_Sauggas) & OPTO_OPTO_200_Par_CH1_time_SauggasMask) >> OPTO_OPTO_200_Par_CH1_time_SauggasShift)
+// Heissgas
+#define ParamOPTO_OPTO_200_Par_CH1_time_Heissgas      ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_Heissgas) & OPTO_OPTO_200_Par_CH1_time_HeissgasMask) >> OPTO_OPTO_200_Par_CH1_time_HeissgasShift)
+// SekPumpeStatus
+#define ParamOPTO_OPTO_200_Par_CH1_time_SekPumpeStatus ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_SekPumpeStatus) & OPTO_OPTO_200_Par_CH1_time_SekPumpeStatusMask) >> OPTO_OPTO_200_Par_CH1_time_SekPumpeStatusShift)
+// SekPumpeProz
+#define ParamOPTO_OPTO_200_Par_CH1_time_SekPumpeProz  ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_SekPumpeProz) & OPTO_OPTO_200_Par_CH1_time_SekPumpeProzMask) >> OPTO_OPTO_200_Par_CH1_time_SekPumpeProzShift)
+// SekVorlauf
+#define ParamOPTO_OPTO_200_Par_CH1_time_SekVorlauf    ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_SekVorlauf) & OPTO_OPTO_200_Par_CH1_time_SekVorlaufMask) >> OPTO_OPTO_200_Par_CH1_time_SekVorlaufShift)
+// SekRuecklauf
+#define ParamOPTO_OPTO_200_Par_CH1_time_SekRuecklauf  ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_SekRuecklauf) & OPTO_OPTO_200_Par_CH1_time_SekRuecklaufMask) >> OPTO_OPTO_200_Par_CH1_time_SekRuecklaufShift)
+// HeizSpeicher
+#define ParamOPTO_OPTO_200_Par_CH1_time_HeizSpeicher  ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HeizSpeicher) & OPTO_OPTO_200_Par_CH1_time_HeizSpeicherMask) >> OPTO_OPTO_200_Par_CH1_time_HeizSpeicherShift)
+// HK2VL
+#define ParamOPTO_OPTO_200_Par_CH1_time_HK2VL         ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK2VL) & OPTO_OPTO_200_Par_CH1_time_HK2VLMask) >> OPTO_OPTO_200_Par_CH1_time_HK2VLShift)
+// HK2niveau
+#define ParamOPTO_OPTO_200_Par_CH1_time_HK2niveau     ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK2niveau) & OPTO_OPTO_200_Par_CH1_time_HK2niveauMask) >> OPTO_OPTO_200_Par_CH1_time_HK2niveauShift)
+// HK2level
+#define ParamOPTO_OPTO_200_Par_CH1_time_HK2level      ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK2level) & OPTO_OPTO_200_Par_CH1_time_HK2levelMask) >> OPTO_OPTO_200_Par_CH1_time_HK2levelShift)
+// HK3VL
+#define ParamOPTO_OPTO_200_Par_CH1_time_HK3VL         ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK3VL) & OPTO_OPTO_200_Par_CH1_time_HK3VLMask) >> OPTO_OPTO_200_Par_CH1_time_HK3VLShift)
+// HK3niveau
+#define ParamOPTO_OPTO_200_Par_CH1_time_HK3niveau     ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK3niveau) & OPTO_OPTO_200_Par_CH1_time_HK3niveauMask) >> OPTO_OPTO_200_Par_CH1_time_HK3niveauShift)
+// HK3level
+#define ParamOPTO_OPTO_200_Par_CH1_time_HK3level      ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK3level) & OPTO_OPTO_200_Par_CH1_time_HK3levelMask) >> OPTO_OPTO_200_Par_CH1_time_HK3levelShift)
+// Hardware-Version
+#define ParamOPTO_HardwareVersion                     ((knx.paramByte(OPTO_HardwareVersion) & OPTO_HardwareVersionMask) >> OPTO_HardwareVersionShift)
+// HeaterType
+#define ParamOPTO_HeaterType                          (knx.paramByte(OPTO_HeaterType) & OPTO_HeaterTypeMask)
+
+#define LOG_VisibleChannels                     602      // uint8_t
+#define LOG_VacationKo                          603      // 1 Bit, Bit 7
+#define     LOG_VacationKoMask 0x80
+#define     LOG_VacationKoShift 7
+#define LOG_HolidayKo                           603      // 1 Bit, Bit 6
+#define     LOG_HolidayKoMask 0x40
+#define     LOG_HolidayKoShift 6
+#define LOG_VacationRead                        603      // 1 Bit, Bit 5
+#define     LOG_VacationReadMask 0x20
+#define     LOG_VacationReadShift 5
+#define LOG_HolidaySend                         603      // 1 Bit, Bit 4
+#define     LOG_HolidaySendMask 0x10
+#define     LOG_HolidaySendShift 4
+#define LOG_Neujahr                             604      // 1 Bit, Bit 7
 #define     LOG_NeujahrMask 0x80
 #define     LOG_NeujahrShift 7
-#define LOG_DreiKoenige                         3056      // 1 Bit, Bit 6
+#define LOG_DreiKoenige                         604      // 1 Bit, Bit 6
 #define     LOG_DreiKoenigeMask 0x40
 #define     LOG_DreiKoenigeShift 6
-#define LOG_Weiberfastnacht                     3056      // 1 Bit, Bit 5
+#define LOG_Weiberfastnacht                     604      // 1 Bit, Bit 5
 #define     LOG_WeiberfastnachtMask 0x20
 #define     LOG_WeiberfastnachtShift 5
-#define LOG_Rosenmontag                         3056      // 1 Bit, Bit 4
+#define LOG_Rosenmontag                         604      // 1 Bit, Bit 4
 #define     LOG_RosenmontagMask 0x10
 #define     LOG_RosenmontagShift 4
-#define LOG_Fastnachtsdienstag                  3056      // 1 Bit, Bit 3
+#define LOG_Fastnachtsdienstag                  604      // 1 Bit, Bit 3
 #define     LOG_FastnachtsdienstagMask 0x08
 #define     LOG_FastnachtsdienstagShift 3
-#define LOG_Aschermittwoch                      3056      // 1 Bit, Bit 2
+#define LOG_Aschermittwoch                      604      // 1 Bit, Bit 2
 #define     LOG_AschermittwochMask 0x04
 #define     LOG_AschermittwochShift 2
-#define LOG_Frauentag                           3056      // 1 Bit, Bit 1
+#define LOG_Frauentag                           604      // 1 Bit, Bit 1
 #define     LOG_FrauentagMask 0x02
 #define     LOG_FrauentagShift 1
-#define LOG_Gruendonnerstag                     3056      // 1 Bit, Bit 0
+#define LOG_Gruendonnerstag                     604      // 1 Bit, Bit 0
 #define     LOG_GruendonnerstagMask 0x01
 #define     LOG_GruendonnerstagShift 0
-#define LOG_Karfreitag                          3057      // 1 Bit, Bit 7
+#define LOG_Karfreitag                          605      // 1 Bit, Bit 7
 #define     LOG_KarfreitagMask 0x80
 #define     LOG_KarfreitagShift 7
-#define LOG_Ostersonntag                        3057      // 1 Bit, Bit 6
+#define LOG_Ostersonntag                        605      // 1 Bit, Bit 6
 #define     LOG_OstersonntagMask 0x40
 #define     LOG_OstersonntagShift 6
-#define LOG_Ostermontag                         3057      // 1 Bit, Bit 5
+#define LOG_Ostermontag                         605      // 1 Bit, Bit 5
 #define     LOG_OstermontagMask 0x20
 #define     LOG_OstermontagShift 5
-#define LOG_TagDerArbeit                        3057      // 1 Bit, Bit 4
+#define LOG_TagDerArbeit                        605      // 1 Bit, Bit 4
 #define     LOG_TagDerArbeitMask 0x10
 #define     LOG_TagDerArbeitShift 4
-#define LOG_Himmelfahrt                         3057      // 1 Bit, Bit 3
+#define LOG_Himmelfahrt                         605      // 1 Bit, Bit 3
 #define     LOG_HimmelfahrtMask 0x08
 #define     LOG_HimmelfahrtShift 3
-#define LOG_Pfingstsonntag                      3057      // 1 Bit, Bit 2
+#define LOG_Pfingstsonntag                      605      // 1 Bit, Bit 2
 #define     LOG_PfingstsonntagMask 0x04
 #define     LOG_PfingstsonntagShift 2
-#define LOG_Pfingstmontag                       3057      // 1 Bit, Bit 1
+#define LOG_Pfingstmontag                       605      // 1 Bit, Bit 1
 #define     LOG_PfingstmontagMask 0x02
 #define     LOG_PfingstmontagShift 1
-#define LOG_Fronleichnam                        3057      // 1 Bit, Bit 0
+#define LOG_Fronleichnam                        605      // 1 Bit, Bit 0
 #define     LOG_FronleichnamMask 0x01
 #define     LOG_FronleichnamShift 0
-#define LOG_Friedensfest                        3058      // 1 Bit, Bit 7
+#define LOG_Friedensfest                        606      // 1 Bit, Bit 7
 #define     LOG_FriedensfestMask 0x80
 #define     LOG_FriedensfestShift 7
-#define LOG_MariaHimmelfahrt                    3058      // 1 Bit, Bit 6
+#define LOG_MariaHimmelfahrt                    606      // 1 Bit, Bit 6
 #define     LOG_MariaHimmelfahrtMask 0x40
 #define     LOG_MariaHimmelfahrtShift 6
-#define LOG_DeutscheEinheit                     3058      // 1 Bit, Bit 5
+#define LOG_DeutscheEinheit                     606      // 1 Bit, Bit 5
 #define     LOG_DeutscheEinheitMask 0x20
 #define     LOG_DeutscheEinheitShift 5
-#define LOG_Reformationstag                     3058      // 1 Bit, Bit 4
+#define LOG_Reformationstag                     606      // 1 Bit, Bit 4
 #define     LOG_ReformationstagMask 0x10
 #define     LOG_ReformationstagShift 4
-#define LOG_Allerheiligen                       3058      // 1 Bit, Bit 3
+#define LOG_Allerheiligen                       606      // 1 Bit, Bit 3
 #define     LOG_AllerheiligenMask 0x08
 #define     LOG_AllerheiligenShift 3
-#define LOG_BussBettag                          3058      // 1 Bit, Bit 2
+#define LOG_BussBettag                          606      // 1 Bit, Bit 2
 #define     LOG_BussBettagMask 0x04
 #define     LOG_BussBettagShift 2
-#define LOG_Advent1                             3058      // 1 Bit, Bit 1
+#define LOG_Advent1                             606      // 1 Bit, Bit 1
 #define     LOG_Advent1Mask 0x02
 #define     LOG_Advent1Shift 1
-#define LOG_Advent2                             3058      // 1 Bit, Bit 0
+#define LOG_Advent2                             606      // 1 Bit, Bit 0
 #define     LOG_Advent2Mask 0x01
 #define     LOG_Advent2Shift 0
-#define LOG_Advent3                             3059      // 1 Bit, Bit 7
+#define LOG_Advent3                             607      // 1 Bit, Bit 7
 #define     LOG_Advent3Mask 0x80
 #define     LOG_Advent3Shift 7
-#define LOG_Advent4                             3059      // 1 Bit, Bit 6
+#define LOG_Advent4                             607      // 1 Bit, Bit 6
 #define     LOG_Advent4Mask 0x40
 #define     LOG_Advent4Shift 6
-#define LOG_Heiligabend                         3059      // 1 Bit, Bit 5
+#define LOG_Heiligabend                         607      // 1 Bit, Bit 5
 #define     LOG_HeiligabendMask 0x20
 #define     LOG_HeiligabendShift 5
-#define LOG_Weihnachtstag1                      3059      // 1 Bit, Bit 4
+#define LOG_Weihnachtstag1                      607      // 1 Bit, Bit 4
 #define     LOG_Weihnachtstag1Mask 0x10
 #define     LOG_Weihnachtstag1Shift 4
-#define LOG_Weihnachtstag2                      3059      // 1 Bit, Bit 3
+#define LOG_Weihnachtstag2                      607      // 1 Bit, Bit 3
 #define     LOG_Weihnachtstag2Mask 0x08
 #define     LOG_Weihnachtstag2Shift 3
-#define LOG_Silvester                           3059      // 1 Bit, Bit 2
+#define LOG_Silvester                           607      // 1 Bit, Bit 2
 #define     LOG_SilvesterMask 0x04
 #define     LOG_SilvesterShift 2
-#define LOG_Nationalfeiertag                    3059      // 1 Bit, Bit 1
+#define LOG_Nationalfeiertag                    607      // 1 Bit, Bit 1
 #define     LOG_NationalfeiertagMask 0x02
 #define     LOG_NationalfeiertagShift 1
-#define LOG_MariaEmpfaengnis                    3059      // 1 Bit, Bit 0
+#define LOG_MariaEmpfaengnis                    607      // 1 Bit, Bit 0
 #define     LOG_MariaEmpfaengnisMask 0x01
 #define     LOG_MariaEmpfaengnisShift 0
-#define LOG_NationalfeiertagSchweiz             3060      // 1 Bit, Bit 7
+#define LOG_NationalfeiertagSchweiz             608      // 1 Bit, Bit 7
 #define     LOG_NationalfeiertagSchweizMask 0x80
 #define     LOG_NationalfeiertagSchweizShift 7
-#define LOG_Totensonntag                        3060      // 1 Bit, Bit 6
+#define LOG_Totensonntag                        608      // 1 Bit, Bit 6
 #define     LOG_TotensonntagMask 0x40
 #define     LOG_TotensonntagShift 6
-#define LOG_Weltkindertag                       3060      // 1 Bit, Bit 5
+#define LOG_Weltkindertag                       608      // 1 Bit, Bit 5
 #define     LOG_WeltkindertagMask 0x20
 #define     LOG_WeltkindertagShift 5
-#define LOG_BuzzerSilent                        3061      // uint16_t
-#define LOG_BuzzerNormal                        3063      // uint16_t
-#define LOG_BuzzerLoud                          3065      // uint16_t
-#define LOG_VisibleChannels                     3067      // uint8_t
-#define LOG_LedMapping                          3068      // 3 Bits, Bit 7-5
-#define     LOG_LedMappingMask 0xE0
-#define     LOG_LedMappingShift 5
-#define LOG_UserFormula1                        3069      // char*, 99 Byte
-#define LOG_UserFormula1Active                  3168      // 1 Bit, Bit 7
+#define LOG_UserFormula1                        609      // char*, 99 Byte
+#define     LOG_UserFormula1Length 99
+#define LOG_UserFormula1Active                  708      // 1 Bit, Bit 7
 #define     LOG_UserFormula1ActiveMask 0x80
 #define     LOG_UserFormula1ActiveShift 7
-#define LOG_UserFormula2                        3169      // char*, 99 Byte
-#define LOG_UserFormula2Active                  3268      // 1 Bit, Bit 7
+#define LOG_UserFormula2                        709      // char*, 99 Byte
+#define     LOG_UserFormula2Length 99
+#define LOG_UserFormula2Active                  808      // 1 Bit, Bit 7
 #define     LOG_UserFormula2ActiveMask 0x80
 #define     LOG_UserFormula2ActiveShift 7
-#define LOG_UserFormula3                        3269      // char*, 99 Byte
-#define LOG_UserFormula3Active                  3368      // 1 Bit, Bit 7
+#define LOG_UserFormula3                        809      // char*, 99 Byte
+#define     LOG_UserFormula3Length 99
+#define LOG_UserFormula3Active                  908      // 1 Bit, Bit 7
 #define     LOG_UserFormula3ActiveMask 0x80
 #define     LOG_UserFormula3ActiveShift 7
-#define LOG_UserFormula4                        3369      // char*, 99 Byte
-#define LOG_UserFormula4Active                  3468      // 1 Bit, Bit 7
+#define LOG_UserFormula4                        909      // char*, 99 Byte
+#define     LOG_UserFormula4Length 99
+#define LOG_UserFormula4Active                  1008      // 1 Bit, Bit 7
 #define     LOG_UserFormula4ActiveMask 0x80
 #define     LOG_UserFormula4ActiveShift 7
-#define LOG_UserFormula5                        3469      // char*, 99 Byte
-#define LOG_UserFormula5Active                  3568      // 1 Bit, Bit 7
+#define LOG_UserFormula5                        1009      // char*, 99 Byte
+#define     LOG_UserFormula5Length 99
+#define LOG_UserFormula5Active                  1108      // 1 Bit, Bit 7
 #define     LOG_UserFormula5ActiveMask 0x80
 #define     LOG_UserFormula5ActiveShift 7
-#define LOG_UserFormula6                        3569      // char*, 99 Byte
-#define LOG_UserFormula6Active                  3668      // 1 Bit, Bit 7
+#define LOG_UserFormula6                        1109      // char*, 99 Byte
+#define     LOG_UserFormula6Length 99
+#define LOG_UserFormula6Active                  1208      // 1 Bit, Bit 7
 #define     LOG_UserFormula6ActiveMask 0x80
 #define     LOG_UserFormula6ActiveShift 7
-#define LOG_UserFormula7                        3669      // char*, 99 Byte
-#define LOG_UserFormula7Active                  3768      // 1 Bit, Bit 7
+#define LOG_UserFormula7                        1209      // char*, 99 Byte
+#define     LOG_UserFormula7Length 99
+#define LOG_UserFormula7Active                  1308      // 1 Bit, Bit 7
 #define     LOG_UserFormula7ActiveMask 0x80
 #define     LOG_UserFormula7ActiveShift 7
-#define LOG_UserFormula8                        3769      // char*, 99 Byte
-#define LOG_UserFormula8Active                  3868      // 1 Bit, Bit 7
+#define LOG_UserFormula8                        1309      // char*, 99 Byte
+#define     LOG_UserFormula8Length 99
+#define LOG_UserFormula8Active                  1408      // 1 Bit, Bit 7
 #define     LOG_UserFormula8ActiveMask 0x80
 #define     LOG_UserFormula8ActiveShift 7
-#define LOG_UserFormula9                        3869      // char*, 99 Byte
-#define LOG_UserFormula9Active                  3968      // 1 Bit, Bit 7
+#define LOG_UserFormula9                        1409      // char*, 99 Byte
+#define     LOG_UserFormula9Length 99
+#define LOG_UserFormula9Active                  1508      // 1 Bit, Bit 7
 #define     LOG_UserFormula9ActiveMask 0x80
 #define     LOG_UserFormula9ActiveShift 7
-#define LOG_UserFormula10                       3969      // char*, 99 Byte
-#define LOG_UserFormula10Active                 4068      // 1 Bit, Bit 7
+#define LOG_UserFormula10                       1509      // char*, 99 Byte
+#define     LOG_UserFormula10Length 99
+#define LOG_UserFormula10Active                 1608      // 1 Bit, Bit 7
 #define     LOG_UserFormula10ActiveMask 0x80
 #define     LOG_UserFormula10ActiveShift 7
-#define LOG_UserFormula11                       4069      // char*, 99 Byte
-#define LOG_UserFormula11Active                 4168      // 1 Bit, Bit 7
+#define LOG_UserFormula11                       1609      // char*, 99 Byte
+#define     LOG_UserFormula11Length 99
+#define LOG_UserFormula11Active                 1708      // 1 Bit, Bit 7
 #define     LOG_UserFormula11ActiveMask 0x80
 #define     LOG_UserFormula11ActiveShift 7
-#define LOG_UserFormula12                       4169      // char*, 99 Byte
-#define LOG_UserFormula12Active                 4268      // 1 Bit, Bit 7
+#define LOG_UserFormula12                       1709      // char*, 99 Byte
+#define     LOG_UserFormula12Length 99
+#define LOG_UserFormula12Active                 1808      // 1 Bit, Bit 7
 #define     LOG_UserFormula12ActiveMask 0x80
 #define     LOG_UserFormula12ActiveShift 7
-#define LOG_UserFormula13                       4269      // char*, 99 Byte
-#define LOG_UserFormula13Active                 4368      // 1 Bit, Bit 7
+#define LOG_UserFormula13                       1809      // char*, 99 Byte
+#define     LOG_UserFormula13Length 99
+#define LOG_UserFormula13Active                 1908      // 1 Bit, Bit 7
 #define     LOG_UserFormula13ActiveMask 0x80
 #define     LOG_UserFormula13ActiveShift 7
-#define LOG_UserFormula14                       4369      // char*, 99 Byte
-#define LOG_UserFormula14Active                 4468      // 1 Bit, Bit 7
+#define LOG_UserFormula14                       1909      // char*, 99 Byte
+#define     LOG_UserFormula14Length 99
+#define LOG_UserFormula14Active                 2008      // 1 Bit, Bit 7
 #define     LOG_UserFormula14ActiveMask 0x80
 #define     LOG_UserFormula14ActiveShift 7
-#define LOG_UserFormula15                       4469      // char*, 99 Byte
-#define LOG_UserFormula15Active                 4568      // 1 Bit, Bit 7
+#define LOG_UserFormula15                       2009      // char*, 99 Byte
+#define     LOG_UserFormula15Length 99
+#define LOG_UserFormula15Active                 2108      // 1 Bit, Bit 7
 #define     LOG_UserFormula15ActiveMask 0x80
 #define     LOG_UserFormula15ActiveShift 7
-#define LOG_UserFormula16                       4569      // char*, 99 Byte
-#define LOG_UserFormula16Active                 4668      // 1 Bit, Bit 7
+#define LOG_UserFormula16                       2109      // char*, 99 Byte
+#define     LOG_UserFormula16Length 99
+#define LOG_UserFormula16Active                 2208      // 1 Bit, Bit 7
 #define     LOG_UserFormula16ActiveMask 0x80
 #define     LOG_UserFormula16ActiveShift 7
-#define LOG_UserFormula17                       4669      // char*, 99 Byte
-#define LOG_UserFormula17Active                 4768      // 1 Bit, Bit 7
+#define LOG_UserFormula17                       2209      // char*, 99 Byte
+#define     LOG_UserFormula17Length 99
+#define LOG_UserFormula17Active                 2308      // 1 Bit, Bit 7
 #define     LOG_UserFormula17ActiveMask 0x80
 #define     LOG_UserFormula17ActiveShift 7
-#define LOG_UserFormula18                       4769      // char*, 99 Byte
-#define LOG_UserFormula18Active                 4868      // 1 Bit, Bit 7
+#define LOG_UserFormula18                       2309      // char*, 99 Byte
+#define     LOG_UserFormula18Length 99
+#define LOG_UserFormula18Active                 2408      // 1 Bit, Bit 7
 #define     LOG_UserFormula18ActiveMask 0x80
 #define     LOG_UserFormula18ActiveShift 7
-#define LOG_UserFormula19                       4869      // char*, 99 Byte
-#define LOG_UserFormula19Active                 4968      // 1 Bit, Bit 7
+#define LOG_UserFormula19                       2409      // char*, 99 Byte
+#define     LOG_UserFormula19Length 99
+#define LOG_UserFormula19Active                 2508      // 1 Bit, Bit 7
 #define     LOG_UserFormula19ActiveMask 0x80
 #define     LOG_UserFormula19ActiveShift 7
-#define LOG_UserFormula20                       4969      // char*, 99 Byte
-#define LOG_UserFormula20Active                 5068      // 1 Bit, Bit 7
+#define LOG_UserFormula20                       2509      // char*, 99 Byte
+#define     LOG_UserFormula20Length 99
+#define LOG_UserFormula20Active                 2608      // 1 Bit, Bit 7
 #define     LOG_UserFormula20ActiveMask 0x80
 #define     LOG_UserFormula20ActiveShift 7
-#define LOG_UserFormula21                       5069      // char*, 99 Byte
-#define LOG_UserFormula21Active                 5168      // 1 Bit, Bit 7
+#define LOG_UserFormula21                       2609      // char*, 99 Byte
+#define     LOG_UserFormula21Length 99
+#define LOG_UserFormula21Active                 2708      // 1 Bit, Bit 7
 #define     LOG_UserFormula21ActiveMask 0x80
 #define     LOG_UserFormula21ActiveShift 7
-#define LOG_UserFormula22                       5169      // char*, 99 Byte
-#define LOG_UserFormula22Active                 5268      // 1 Bit, Bit 7
+#define LOG_UserFormula22                       2709      // char*, 99 Byte
+#define     LOG_UserFormula22Length 99
+#define LOG_UserFormula22Active                 2808      // 1 Bit, Bit 7
 #define     LOG_UserFormula22ActiveMask 0x80
 #define     LOG_UserFormula22ActiveShift 7
-#define LOG_UserFormula23                       5269      // char*, 99 Byte
-#define LOG_UserFormula23Active                 5368      // 1 Bit, Bit 7
+#define LOG_UserFormula23                       2809      // char*, 99 Byte
+#define     LOG_UserFormula23Length 99
+#define LOG_UserFormula23Active                 2908      // 1 Bit, Bit 7
 #define     LOG_UserFormula23ActiveMask 0x80
 #define     LOG_UserFormula23ActiveShift 7
-#define LOG_UserFormula24                       5369      // char*, 99 Byte
-#define LOG_UserFormula24Active                 5468      // 1 Bit, Bit 7
+#define LOG_UserFormula24                       2909      // char*, 99 Byte
+#define     LOG_UserFormula24Length 99
+#define LOG_UserFormula24Active                 3008      // 1 Bit, Bit 7
 #define     LOG_UserFormula24ActiveMask 0x80
 #define     LOG_UserFormula24ActiveShift 7
-#define LOG_UserFormula25                       5469      // char*, 99 Byte
-#define LOG_UserFormula25Active                 5568      // 1 Bit, Bit 7
+#define LOG_UserFormula25                       3009      // char*, 99 Byte
+#define     LOG_UserFormula25Length 99
+#define LOG_UserFormula25Active                 3108      // 1 Bit, Bit 7
 #define     LOG_UserFormula25ActiveMask 0x80
 #define     LOG_UserFormula25ActiveShift 7
-#define LOG_UserFormula26                       5569      // char*, 99 Byte
-#define LOG_UserFormula26Active                 5668      // 1 Bit, Bit 7
+#define LOG_UserFormula26                       3109      // char*, 99 Byte
+#define     LOG_UserFormula26Length 99
+#define LOG_UserFormula26Active                 3208      // 1 Bit, Bit 7
 #define     LOG_UserFormula26ActiveMask 0x80
 #define     LOG_UserFormula26ActiveShift 7
-#define LOG_UserFormula27                       5669      // char*, 99 Byte
-#define LOG_UserFormula27Active                 5768      // 1 Bit, Bit 7
+#define LOG_UserFormula27                       3209      // char*, 99 Byte
+#define     LOG_UserFormula27Length 99
+#define LOG_UserFormula27Active                 3308      // 1 Bit, Bit 7
 #define     LOG_UserFormula27ActiveMask 0x80
 #define     LOG_UserFormula27ActiveShift 7
-#define LOG_UserFormula28                       5769      // char*, 99 Byte
-#define LOG_UserFormula28Active                 5868      // 1 Bit, Bit 7
+#define LOG_UserFormula28                       3309      // char*, 99 Byte
+#define     LOG_UserFormula28Length 99
+#define LOG_UserFormula28Active                 3408      // 1 Bit, Bit 7
 #define     LOG_UserFormula28ActiveMask 0x80
 #define     LOG_UserFormula28ActiveShift 7
-#define LOG_UserFormula29                       5869      // char*, 99 Byte
-#define LOG_UserFormula29Active                 5968      // 1 Bit, Bit 7
+#define LOG_UserFormula29                       3409      // char*, 99 Byte
+#define     LOG_UserFormula29Length 99
+#define LOG_UserFormula29Active                 3508      // 1 Bit, Bit 7
 #define     LOG_UserFormula29ActiveMask 0x80
 #define     LOG_UserFormula29ActiveShift 7
-#define LOG_UserFormula30                       5969      // char*, 99 Byte
-#define LOG_UserFormula30Active                 6068      // 1 Bit, Bit 7
+#define LOG_UserFormula30                       3509      // char*, 99 Byte
+#define     LOG_UserFormula30Length 99
+#define LOG_UserFormula30Active                 3608      // 1 Bit, Bit 7
 #define     LOG_UserFormula30ActiveMask 0x80
 #define     LOG_UserFormula30ActiveShift 7
 
-// Akustischer Signalgeber vorhanden (Buzzer)?
-#define ParamLOG_BuzzerInstalled                     ((bool)(knx.paramByte(LOG_BuzzerInstalled) & LOG_BuzzerInstalledMask))
-// Optischer Signalgeber vorhanden (RGB-LED)?
-#define ParamLOG_LedInstalled                        ((bool)(knx.paramByte(LOG_LedInstalled) & LOG_LedInstalledMask))
+// Verfügbare Kanäle
+#define ParamLOG_VisibleChannels                     (knx.paramByte(LOG_VisibleChannels))
 // Urlaubsbehandlung aktivieren?
 #define ParamLOG_VacationKo                          ((bool)(knx.paramByte(LOG_VacationKo) & LOG_VacationKoMask))
 // Feiertage auf dem Bus verfügbar machen?
@@ -3898,142 +895,160 @@
 #define ParamLOG_Totensonntag                        ((bool)(knx.paramByte(LOG_Totensonntag) & LOG_TotensonntagMask))
 // 35. Weltkindertag
 #define ParamLOG_Weltkindertag                       ((bool)(knx.paramByte(LOG_Weltkindertag) & LOG_WeltkindertagMask))
-// Frequenz für Buzzer (leise)
-#define ParamLOG_BuzzerSilent                        (knx.paramWord(LOG_BuzzerSilent))
-// Frequenz für Buzzer (normal)
-#define ParamLOG_BuzzerNormal                        (knx.paramWord(LOG_BuzzerNormal))
-// Frequenz für Buzzer (laut)
-#define ParamLOG_BuzzerLoud                          (knx.paramWord(LOG_BuzzerLoud))
-// Verfügbare Kanäle
-#define ParamLOG_VisibleChannels                     (knx.paramByte(LOG_VisibleChannels))
-// Lötpad A / B / C entspricht
-#define ParamLOG_LedMapping                          ((knx.paramByte(LOG_LedMapping) & LOG_LedMappingMask) >> LOG_LedMappingShift)
 // Formeldefinition
 #define ParamLOG_UserFormula1                        (knx.paramData(LOG_UserFormula1))
+#define ParamLOG_UserFormula1Str                     (knx.paramString(LOG_UserFormula1, LOG_UserFormula1Length))
 // Benutzerformel 1 aktiv
 #define ParamLOG_UserFormula1Active                  ((bool)(knx.paramByte(LOG_UserFormula1Active) & LOG_UserFormula1ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula2                        (knx.paramData(LOG_UserFormula2))
+#define ParamLOG_UserFormula2Str                     (knx.paramString(LOG_UserFormula2, LOG_UserFormula2Length))
 // Benutzerformel 2 aktiv
 #define ParamLOG_UserFormula2Active                  ((bool)(knx.paramByte(LOG_UserFormula2Active) & LOG_UserFormula2ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula3                        (knx.paramData(LOG_UserFormula3))
+#define ParamLOG_UserFormula3Str                     (knx.paramString(LOG_UserFormula3, LOG_UserFormula3Length))
 // Benutzerformel 3 aktiv
 #define ParamLOG_UserFormula3Active                  ((bool)(knx.paramByte(LOG_UserFormula3Active) & LOG_UserFormula3ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula4                        (knx.paramData(LOG_UserFormula4))
+#define ParamLOG_UserFormula4Str                     (knx.paramString(LOG_UserFormula4, LOG_UserFormula4Length))
 // Benutzerformel 4 aktiv
 #define ParamLOG_UserFormula4Active                  ((bool)(knx.paramByte(LOG_UserFormula4Active) & LOG_UserFormula4ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula5                        (knx.paramData(LOG_UserFormula5))
+#define ParamLOG_UserFormula5Str                     (knx.paramString(LOG_UserFormula5, LOG_UserFormula5Length))
 // Benutzerformel 5 aktiv
 #define ParamLOG_UserFormula5Active                  ((bool)(knx.paramByte(LOG_UserFormula5Active) & LOG_UserFormula5ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula6                        (knx.paramData(LOG_UserFormula6))
+#define ParamLOG_UserFormula6Str                     (knx.paramString(LOG_UserFormula6, LOG_UserFormula6Length))
 // Benutzerformel 6 aktiv
 #define ParamLOG_UserFormula6Active                  ((bool)(knx.paramByte(LOG_UserFormula6Active) & LOG_UserFormula6ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula7                        (knx.paramData(LOG_UserFormula7))
+#define ParamLOG_UserFormula7Str                     (knx.paramString(LOG_UserFormula7, LOG_UserFormula7Length))
 // Benutzerformel 7 aktiv
 #define ParamLOG_UserFormula7Active                  ((bool)(knx.paramByte(LOG_UserFormula7Active) & LOG_UserFormula7ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula8                        (knx.paramData(LOG_UserFormula8))
+#define ParamLOG_UserFormula8Str                     (knx.paramString(LOG_UserFormula8, LOG_UserFormula8Length))
 // Benutzerformel 8 aktiv
 #define ParamLOG_UserFormula8Active                  ((bool)(knx.paramByte(LOG_UserFormula8Active) & LOG_UserFormula8ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula9                        (knx.paramData(LOG_UserFormula9))
+#define ParamLOG_UserFormula9Str                     (knx.paramString(LOG_UserFormula9, LOG_UserFormula9Length))
 // Benutzerformel 9 aktiv
 #define ParamLOG_UserFormula9Active                  ((bool)(knx.paramByte(LOG_UserFormula9Active) & LOG_UserFormula9ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula10                       (knx.paramData(LOG_UserFormula10))
+#define ParamLOG_UserFormula10Str                    (knx.paramString(LOG_UserFormula10, LOG_UserFormula10Length))
 // Benutzerformel 10 aktiv
 #define ParamLOG_UserFormula10Active                 ((bool)(knx.paramByte(LOG_UserFormula10Active) & LOG_UserFormula10ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula11                       (knx.paramData(LOG_UserFormula11))
+#define ParamLOG_UserFormula11Str                    (knx.paramString(LOG_UserFormula11, LOG_UserFormula11Length))
 // Benutzerformel 11 aktiv
 #define ParamLOG_UserFormula11Active                 ((bool)(knx.paramByte(LOG_UserFormula11Active) & LOG_UserFormula11ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula12                       (knx.paramData(LOG_UserFormula12))
+#define ParamLOG_UserFormula12Str                    (knx.paramString(LOG_UserFormula12, LOG_UserFormula12Length))
 // Benutzerformel 12 aktiv
 #define ParamLOG_UserFormula12Active                 ((bool)(knx.paramByte(LOG_UserFormula12Active) & LOG_UserFormula12ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula13                       (knx.paramData(LOG_UserFormula13))
+#define ParamLOG_UserFormula13Str                    (knx.paramString(LOG_UserFormula13, LOG_UserFormula13Length))
 // Benutzerformel 13 aktiv
 #define ParamLOG_UserFormula13Active                 ((bool)(knx.paramByte(LOG_UserFormula13Active) & LOG_UserFormula13ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula14                       (knx.paramData(LOG_UserFormula14))
+#define ParamLOG_UserFormula14Str                    (knx.paramString(LOG_UserFormula14, LOG_UserFormula14Length))
 // Benutzerformel 14 aktiv
 #define ParamLOG_UserFormula14Active                 ((bool)(knx.paramByte(LOG_UserFormula14Active) & LOG_UserFormula14ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula15                       (knx.paramData(LOG_UserFormula15))
+#define ParamLOG_UserFormula15Str                    (knx.paramString(LOG_UserFormula15, LOG_UserFormula15Length))
 // Benutzerformel 15 aktiv
 #define ParamLOG_UserFormula15Active                 ((bool)(knx.paramByte(LOG_UserFormula15Active) & LOG_UserFormula15ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula16                       (knx.paramData(LOG_UserFormula16))
+#define ParamLOG_UserFormula16Str                    (knx.paramString(LOG_UserFormula16, LOG_UserFormula16Length))
 // Benutzerformel 16 aktiv
 #define ParamLOG_UserFormula16Active                 ((bool)(knx.paramByte(LOG_UserFormula16Active) & LOG_UserFormula16ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula17                       (knx.paramData(LOG_UserFormula17))
+#define ParamLOG_UserFormula17Str                    (knx.paramString(LOG_UserFormula17, LOG_UserFormula17Length))
 // Benutzerformel 17 aktiv
 #define ParamLOG_UserFormula17Active                 ((bool)(knx.paramByte(LOG_UserFormula17Active) & LOG_UserFormula17ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula18                       (knx.paramData(LOG_UserFormula18))
+#define ParamLOG_UserFormula18Str                    (knx.paramString(LOG_UserFormula18, LOG_UserFormula18Length))
 // Benutzerformel 18 aktiv
 #define ParamLOG_UserFormula18Active                 ((bool)(knx.paramByte(LOG_UserFormula18Active) & LOG_UserFormula18ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula19                       (knx.paramData(LOG_UserFormula19))
+#define ParamLOG_UserFormula19Str                    (knx.paramString(LOG_UserFormula19, LOG_UserFormula19Length))
 // Benutzerformel 19 aktiv
 #define ParamLOG_UserFormula19Active                 ((bool)(knx.paramByte(LOG_UserFormula19Active) & LOG_UserFormula19ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula20                       (knx.paramData(LOG_UserFormula20))
+#define ParamLOG_UserFormula20Str                    (knx.paramString(LOG_UserFormula20, LOG_UserFormula20Length))
 // Benutzerformel 20 aktiv
 #define ParamLOG_UserFormula20Active                 ((bool)(knx.paramByte(LOG_UserFormula20Active) & LOG_UserFormula20ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula21                       (knx.paramData(LOG_UserFormula21))
+#define ParamLOG_UserFormula21Str                    (knx.paramString(LOG_UserFormula21, LOG_UserFormula21Length))
 // Benutzerformel 21 aktiv
 #define ParamLOG_UserFormula21Active                 ((bool)(knx.paramByte(LOG_UserFormula21Active) & LOG_UserFormula21ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula22                       (knx.paramData(LOG_UserFormula22))
+#define ParamLOG_UserFormula22Str                    (knx.paramString(LOG_UserFormula22, LOG_UserFormula22Length))
 // Benutzerformel 22 aktiv
 #define ParamLOG_UserFormula22Active                 ((bool)(knx.paramByte(LOG_UserFormula22Active) & LOG_UserFormula22ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula23                       (knx.paramData(LOG_UserFormula23))
+#define ParamLOG_UserFormula23Str                    (knx.paramString(LOG_UserFormula23, LOG_UserFormula23Length))
 // Benutzerformel 23 aktiv
 #define ParamLOG_UserFormula23Active                 ((bool)(knx.paramByte(LOG_UserFormula23Active) & LOG_UserFormula23ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula24                       (knx.paramData(LOG_UserFormula24))
+#define ParamLOG_UserFormula24Str                    (knx.paramString(LOG_UserFormula24, LOG_UserFormula24Length))
 // Benutzerformel 24 aktiv
 #define ParamLOG_UserFormula24Active                 ((bool)(knx.paramByte(LOG_UserFormula24Active) & LOG_UserFormula24ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula25                       (knx.paramData(LOG_UserFormula25))
+#define ParamLOG_UserFormula25Str                    (knx.paramString(LOG_UserFormula25, LOG_UserFormula25Length))
 // Benutzerformel 25 aktiv
 #define ParamLOG_UserFormula25Active                 ((bool)(knx.paramByte(LOG_UserFormula25Active) & LOG_UserFormula25ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula26                       (knx.paramData(LOG_UserFormula26))
+#define ParamLOG_UserFormula26Str                    (knx.paramString(LOG_UserFormula26, LOG_UserFormula26Length))
 // Benutzerformel 26 aktiv
 #define ParamLOG_UserFormula26Active                 ((bool)(knx.paramByte(LOG_UserFormula26Active) & LOG_UserFormula26ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula27                       (knx.paramData(LOG_UserFormula27))
+#define ParamLOG_UserFormula27Str                    (knx.paramString(LOG_UserFormula27, LOG_UserFormula27Length))
 // Benutzerformel 27 aktiv
 #define ParamLOG_UserFormula27Active                 ((bool)(knx.paramByte(LOG_UserFormula27Active) & LOG_UserFormula27ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula28                       (knx.paramData(LOG_UserFormula28))
+#define ParamLOG_UserFormula28Str                    (knx.paramString(LOG_UserFormula28, LOG_UserFormula28Length))
 // Benutzerformel 28 aktiv
 #define ParamLOG_UserFormula28Active                 ((bool)(knx.paramByte(LOG_UserFormula28Active) & LOG_UserFormula28ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula29                       (knx.paramData(LOG_UserFormula29))
+#define ParamLOG_UserFormula29Str                    (knx.paramString(LOG_UserFormula29, LOG_UserFormula29Length))
 // Benutzerformel 29 aktiv
 #define ParamLOG_UserFormula29Active                 ((bool)(knx.paramByte(LOG_UserFormula29Active) & LOG_UserFormula29ActiveMask))
 // Formeldefinition
 #define ParamLOG_UserFormula30                       (knx.paramData(LOG_UserFormula30))
+#define ParamLOG_UserFormula30Str                    (knx.paramString(LOG_UserFormula30, LOG_UserFormula30Length))
 // Benutzerformel 30 aktiv
 #define ParamLOG_UserFormula30Active                 ((bool)(knx.paramByte(LOG_UserFormula30Active) & LOG_UserFormula30ActiveMask))
 
 #define LOG_KoVacation 15
 #define LOG_KoHoliday1 16
 #define LOG_KoHoliday2 17
-#define LOG_KoLedLock 18
-#define LOG_KoBuzzerLock 19
 
 // Urlaub
 #define KoLOG_Vacation                            (knx.getGroupObject(LOG_KoVacation))
@@ -4041,16 +1056,12 @@
 #define KoLOG_Holiday1                            (knx.getGroupObject(LOG_KoHoliday1))
 // Welcher Feiertag ist morgen?
 #define KoLOG_Holiday2                            (knx.getGroupObject(LOG_KoHoliday2))
-// LED sperren
-#define KoLOG_LedLock                             (knx.getGroupObject(LOG_KoLedLock))
-// Buzzer sperren
-#define KoLOG_BuzzerLock                          (knx.getGroupObject(LOG_KoBuzzerLock))
 
 #define LOG_ChannelCount 3
 
 // Parameter per channel
-#define LOG_ParamBlockOffset 6069
-#define LOG_ParamBlockSize 85
+#define LOG_ParamBlockOffset 3609
+#define LOG_ParamBlockSize 89
 #define LOG_ParamCalcIndex(index) (index + LOG_ParamBlockOffset + _channelIndex * LOG_ParamBlockSize)
 
 #define LOG_fChannelDelayBase                    0      // 2 Bits, Bit 7-6
@@ -4066,9 +1077,6 @@
 #define LOG_fDisable                             3      // 1 Bit, Bit 2
 #define     LOG_fDisableMask 0x04
 #define     LOG_fDisableShift 2
-#define LOG_fAlarm                               3      // 1 Bit, Bit 3
-#define     LOG_fAlarmMask 0x08
-#define     LOG_fAlarmShift 3
 #define LOG_fTGate                               3      // 1 Bit, Bit 4
 #define     LOG_fTGateMask 0x10
 #define     LOG_fTGateShift 4
@@ -4142,10 +1150,10 @@
 #define     LOG_fE1UseOtherKOShift 4
 #define LOG_fE1LowDelta                         13      // int32_t
 #define LOG_fE1HighDelta                        17      // int32_t
-#define LOG_fE1LowDeltaFloat                    13      // float
-#define LOG_fE1HighDeltaFloat                   17      // float
-#define LOG_fE1LowDeltaDouble                   13      // float
-#define LOG_fE1HighDeltaDouble                  17      // float
+#define LOG_fE1LowDeltaFloat                    13      // float (4 Byte)
+#define LOG_fE1HighDeltaFloat                   17      // float (4 Byte)
+#define LOG_fE1LowDeltaDouble                   13      // float (4 Byte)
+#define LOG_fE1HighDeltaDouble                  17      // float (4 Byte)
 #define LOG_fE1Low0Valid                        20      // 1 Bit, Bit 7
 #define     LOG_fE1Low0ValidMask 0x80
 #define     LOG_fE1Low0ValidShift 7
@@ -4244,18 +1252,18 @@
 #define LOG_fE1Low1Dpt8In                       15      // int16_t
 #define LOG_fE1Low2Dpt8In                       17      // int16_t
 #define LOG_fE1LowDpt8Fix                       13      // int16_t
-#define LOG_fE1LowDpt9                          13      // float
-#define LOG_fE1HighDpt9                         17      // float
-#define LOG_fE1LowDpt9Fix                       13      // float
+#define LOG_fE1LowDpt9                          13      // float (4 Byte)
+#define LOG_fE1HighDpt9                         17      // float (4 Byte)
+#define LOG_fE1LowDpt9Fix                       13      // float (4 Byte)
 #define LOG_fE1LowDpt12                         13      // uint32_t
 #define LOG_fE1HighDpt12                        17      // uint32_t
 #define LOG_fE1LowDpt12Fix                      13      // uint32_t
 #define LOG_fE1LowDpt13                         13      // int32_t
 #define LOG_fE1HighDpt13                        17      // int32_t
 #define LOG_fE1LowDpt13Fix                      13      // int32_t
-#define LOG_fE1LowDpt14                         13      // float
-#define LOG_fE1HighDpt14                        17      // float
-#define LOG_fE1LowDpt14Fix                      13      // float
+#define LOG_fE1LowDpt14                         13      // float (4 Byte)
+#define LOG_fE1HighDpt14                        17      // float (4 Byte)
+#define LOG_fE1LowDpt14Fix                      13      // float (4 Byte)
 #define LOG_fE1Low0Dpt17                        13      // 8 Bits, Bit 7-0
 #define LOG_fE1Low1Dpt17                        14      // 8 Bits, Bit 7-0
 #define LOG_fE1Low2Dpt17                        15      // 8 Bits, Bit 7-0
@@ -4312,10 +1320,10 @@
 #define     LOG_fE2UseOtherKOShift 4
 #define LOG_fE2LowDelta                         28      // int32_t
 #define LOG_fE2HighDelta                        32      // int32_t
-#define LOG_fE2LowDeltaFloat                    28      // float
-#define LOG_fE2HighDeltaFloat                   32      // float
-#define LOG_fE2LowDeltaDouble                   28      // float
-#define LOG_fE2HighDeltaDouble                  32      // float
+#define LOG_fE2LowDeltaFloat                    28      // float (4 Byte)
+#define LOG_fE2HighDeltaFloat                   32      // float (4 Byte)
+#define LOG_fE2LowDeltaDouble                   28      // float (4 Byte)
+#define LOG_fE2HighDeltaDouble                  32      // float (4 Byte)
 #define LOG_fE2Low0Valid                        35      // 1 Bit, Bit 7
 #define     LOG_fE2Low0ValidMask 0x80
 #define     LOG_fE2Low0ValidShift 7
@@ -4414,18 +1422,18 @@
 #define LOG_fE2Low1Dpt8In                       30      // int16_t
 #define LOG_fE2Low2Dpt8In                       32      // int16_t
 #define LOG_fE2LowDpt8Fix                       28      // int16_t
-#define LOG_fE2LowDpt9                          28      // float
-#define LOG_fE2HighDpt9                         32      // float
-#define LOG_fE2LowDpt9Fix                       28      // float
+#define LOG_fE2LowDpt9                          28      // float (4 Byte)
+#define LOG_fE2HighDpt9                         32      // float (4 Byte)
+#define LOG_fE2LowDpt9Fix                       28      // float (4 Byte)
 #define LOG_fE2LowDpt12                         28      // uint32_t
 #define LOG_fE2HighDpt12                        32      // uint32_t
 #define LOG_fE2LowDpt12Fix                      28      // uint32_t
 #define LOG_fE2LowDpt13                         28      // int32_t
 #define LOG_fE2HighDpt13                        32      // int32_t
 #define LOG_fE2LowDpt13Fix                      28      // int32_t
-#define LOG_fE2LowDpt14                         28      // float
-#define LOG_fE2HighDpt14                        32      // float
-#define LOG_fE2LowDpt14Fix                      28      // float
+#define LOG_fE2LowDpt14                         28      // float (4 Byte)
+#define LOG_fE2HighDpt14                        32      // float (4 Byte)
+#define LOG_fE2LowDpt14Fix                      28      // float (4 Byte)
 #define LOG_fE2Low0Dpt17                        28      // 8 Bits, Bit 7-0
 #define LOG_fE2Low1Dpt17                        29      // 8 Bits, Bit 7-0
 #define LOG_fE2Low2Dpt17                        30      // 8 Bits, Bit 7-0
@@ -4771,196 +1779,227 @@
 #define LOG_fI1AsTrigger                        36      // 1 Bit, Bit 3
 #define     LOG_fI1AsTriggerMask 0x08
 #define     LOG_fI1AsTriggerShift 3
+#define LOG_fI1InternalInputType                36      // 1 Bit, Bit 2
+#define     LOG_fI1InternalInputTypeMask 0x04
+#define     LOG_fI1InternalInputTypeShift 2
 #define LOG_fI1Function                         37      // uint8_t
 #define LOG_fI1FunctionRel                      37      // int8_t
-#define LOG_fI2                                 38      // 2 Bits, Bit 7-6
+#define LOG_fI1StatusLed                        37      // 16 Bits, Bit 15-0
+#define LOG_fI2                                 39      // 2 Bits, Bit 7-6
 #define     LOG_fI2Mask 0xC0
 #define     LOG_fI2Shift 6
-#define LOG_fI2Kind                             38      // 2 Bits, Bit 5-4
+#define LOG_fI2Kind                             39      // 2 Bits, Bit 5-4
 #define     LOG_fI2KindMask 0x30
 #define     LOG_fI2KindShift 4
-#define LOG_fI2AsTrigger                        38      // 1 Bit, Bit 3
+#define LOG_fI2AsTrigger                        39      // 1 Bit, Bit 3
 #define     LOG_fI2AsTriggerMask 0x08
 #define     LOG_fI2AsTriggerShift 3
-#define LOG_fI2Function                         39      // uint8_t
-#define LOG_fI2FunctionRel                      39      // int8_t
-#define LOG_fOStairtimeBase                     40      // 2 Bits, Bit 7-6
+#define LOG_fI2InternalInputType                39      // 1 Bit, Bit 2
+#define     LOG_fI2InternalInputTypeMask 0x04
+#define     LOG_fI2InternalInputTypeShift 2
+#define LOG_fI2Function                         40      // uint8_t
+#define LOG_fI2FunctionRel                      40      // int8_t
+#define LOG_fI2StatusLed                        40      // 16 Bits, Bit 15-0
+#define LOG_fOStairtimeBase                     42      // 2 Bits, Bit 7-6
 #define     LOG_fOStairtimeBaseMask 0xC0
 #define     LOG_fOStairtimeBaseShift 6
-#define LOG_fOStairtimeTime                     40      // 14 Bits, Bit 13-0
+#define LOG_fOStairtimeTime                     42      // 14 Bits, Bit 13-0
 #define     LOG_fOStairtimeTimeMask 0x3FFF
 #define     LOG_fOStairtimeTimeShift 0
-#define LOG_fOBlinkBase                         42      // 2 Bits, Bit 7-6
+#define LOG_fOBlinkBase                         44      // 2 Bits, Bit 7-6
 #define     LOG_fOBlinkBaseMask 0xC0
 #define     LOG_fOBlinkBaseShift 6
-#define LOG_fOBlinkTime                         42      // 14 Bits, Bit 13-0
+#define LOG_fOBlinkTime                         44      // 14 Bits, Bit 13-0
 #define     LOG_fOBlinkTimeMask 0x3FFF
 #define     LOG_fOBlinkTimeShift 0
-#define LOG_fODelayOnBase                       44      // 2 Bits, Bit 7-6
+#define LOG_fODelayOnBase                       46      // 2 Bits, Bit 7-6
 #define     LOG_fODelayOnBaseMask 0xC0
 #define     LOG_fODelayOnBaseShift 6
-#define LOG_fODelayOnTime                       44      // 14 Bits, Bit 13-0
+#define LOG_fODelayOnTime                       46      // 14 Bits, Bit 13-0
 #define     LOG_fODelayOnTimeMask 0x3FFF
 #define     LOG_fODelayOnTimeShift 0
-#define LOG_fODelayOffBase                      46      // 2 Bits, Bit 7-6
+#define LOG_fODelayOffBase                      48      // 2 Bits, Bit 7-6
 #define     LOG_fODelayOffBaseMask 0xC0
 #define     LOG_fODelayOffBaseShift 6
-#define LOG_fODelayOffTime                      46      // 14 Bits, Bit 13-0
+#define LOG_fODelayOffTime                      48      // 14 Bits, Bit 13-0
 #define     LOG_fODelayOffTimeMask 0x3FFF
 #define     LOG_fODelayOffTimeShift 0
-#define LOG_fORepeatOnBase                      48      // 2 Bits, Bit 7-6
+#define LOG_fORepeatOnBase                      50      // 2 Bits, Bit 7-6
 #define     LOG_fORepeatOnBaseMask 0xC0
 #define     LOG_fORepeatOnBaseShift 6
-#define LOG_fORepeatOnTime                      48      // 14 Bits, Bit 13-0
+#define LOG_fORepeatOnTime                      50      // 14 Bits, Bit 13-0
 #define     LOG_fORepeatOnTimeMask 0x3FFF
 #define     LOG_fORepeatOnTimeShift 0
-#define LOG_fORepeatOffBase                     50      // 2 Bits, Bit 7-6
+#define LOG_fORepeatOffBase                     52      // 2 Bits, Bit 7-6
 #define     LOG_fORepeatOffBaseMask 0xC0
 #define     LOG_fORepeatOffBaseShift 6
-#define LOG_fORepeatOffTime                     50      // 14 Bits, Bit 13-0
+#define LOG_fORepeatOffTime                     52      // 14 Bits, Bit 13-0
 #define     LOG_fORepeatOffTimeMask 0x3FFF
 #define     LOG_fORepeatOffTimeShift 0
-#define LOG_fODelay                             52      // 1 Bit, Bit 7
+#define LOG_fODelay                             54      // 1 Bit, Bit 7
 #define     LOG_fODelayMask 0x80
 #define     LOG_fODelayShift 7
-#define LOG_fODelayOnRepeat                     52      // 2 Bits, Bit 6-5
+#define LOG_fODelayOnRepeat                     54      // 2 Bits, Bit 6-5
 #define     LOG_fODelayOnRepeatMask 0x60
 #define     LOG_fODelayOnRepeatShift 5
-#define LOG_fODelayOnReset                      52      // 1 Bit, Bit 4
+#define LOG_fODelayOnReset                      54      // 1 Bit, Bit 4
 #define     LOG_fODelayOnResetMask 0x10
 #define     LOG_fODelayOnResetShift 4
-#define LOG_fODelayOffRepeat                    52      // 2 Bits, Bit 3-2
+#define LOG_fODelayOffRepeat                    54      // 2 Bits, Bit 3-2
 #define     LOG_fODelayOffRepeatMask 0x0C
 #define     LOG_fODelayOffRepeatShift 2
-#define LOG_fODelayOffReset                     52      // 1 Bit, Bit 1
+#define LOG_fODelayOffReset                     54      // 1 Bit, Bit 1
 #define     LOG_fODelayOffResetMask 0x02
 #define     LOG_fODelayOffResetShift 1
-#define LOG_fOStair                             52      // 1 Bit, Bit 0
+#define LOG_fOStair                             54      // 1 Bit, Bit 0
 #define     LOG_fOStairMask 0x01
 #define     LOG_fOStairShift 0
-#define LOG_fORetrigger                         53      // 1 Bit, Bit 7
+#define LOG_fORetrigger                         55      // 1 Bit, Bit 7
 #define     LOG_fORetriggerMask 0x80
 #define     LOG_fORetriggerShift 7
-#define LOG_fOStairOff                          53      // 1 Bit, Bit 6
+#define LOG_fOStairOff                          55      // 1 Bit, Bit 6
 #define     LOG_fOStairOffMask 0x40
 #define     LOG_fOStairOffShift 6
-#define LOG_fORepeat                            53      // 1 Bit, Bit 5
+#define LOG_fORepeat                            55      // 1 Bit, Bit 5
 #define     LOG_fORepeatMask 0x20
 #define     LOG_fORepeatShift 5
-#define LOG_fOOutputFilter                      53      // 2 Bits, Bit 4-3
+#define LOG_fOOutputFilter                      55      // 2 Bits, Bit 4-3
 #define     LOG_fOOutputFilterMask 0x18
 #define     LOG_fOOutputFilterShift 3
-#define LOG_fOSendOnChange                      53      // 1 Bit, Bit 2
+#define LOG_fOSendOnChange                      55      // 1 Bit, Bit 2
 #define     LOG_fOSendOnChangeMask 0x04
 #define     LOG_fOSendOnChangeShift 2
-#define LOG_fODpt                               54      // 8 Bits, Bit 7-0
-#define LOG_fOOn                                55      // 8 Bits, Bit 7-0
-#define LOG_fOOnBuzzer                          55      // 8 Bits, Bit 7-0
-#define LOG_fOOnLed                             55      // 8 Bits, Bit 7-0
-#define LOG_fOOnAll                             55      // 8 Bits, Bit 7-0
-#define LOG_fOOnTone                            56      // 8 Bits, Bit 7-0
-#define LOG_fOOnDpt1                            56      // 8 Bits, Bit 7-0
-#define LOG_fOOnDpt2                            56      // 8 Bits, Bit 7-0
-#define LOG_fOOnDpt3Dir                         56      // 5 Bits, Bit 7-3
+#define LOG_fOLockEnabled                       55      // 1 Bit, Bit 1
+#define     LOG_fOLockEnabledMask 0x02
+#define     LOG_fOLockEnabledShift 1
+#define LOG_fODpt                               56      // 8 Bits, Bit 7-0
+#define LOG_fOLockTriggerLock                   57      // 2 Bits, Bit 7-6
+#define     LOG_fOLockTriggerLockMask 0xC0
+#define     LOG_fOLockTriggerLockShift 6
+#define LOG_fOLockTriggerUnlock                 57      // 2 Bits, Bit 5-4
+#define     LOG_fOLockTriggerUnlockMask 0x30
+#define     LOG_fOLockTriggerUnlockShift 4
+#define LOG_fOLockResetQueue                    57      // 2 Bits, Bit 3-2
+#define     LOG_fOLockResetQueueMask 0x0C
+#define     LOG_fOLockResetQueueShift 2
+#define LOG_fOLockKind                          57      // 2 Bits, Bit 1-0
+#define     LOG_fOLockKindMask 0x03
+#define     LOG_fOLockKindShift 0
+#define LOG_fOLockFunction                      58      // uint8_t
+#define LOG_fOLockFunctionRel                   58      // int8_t
+#define LOG_fOOnAll                             59      // 8 Bits, Bit 7-0
+#define LOG_fOOnDpt1                            60      // 8 Bits, Bit 7-0
+#define LOG_fOOnDpt2                            60      // 8 Bits, Bit 7-0
+#define LOG_fOOnDpt3Dir                         60      // 5 Bits, Bit 7-3
 #define     LOG_fOOnDpt3DirMask 0xF8
 #define     LOG_fOOnDpt3DirShift 3
-#define LOG_fOOnDpt3Dim                         56      // 3 Bits, Bit 2-0
+#define LOG_fOOnDpt3Dim                         60      // 3 Bits, Bit 2-0
 #define     LOG_fOOnDpt3DimMask 0x07
 #define     LOG_fOOnDpt3DimShift 0
-#define LOG_fOOnDpt5                            56      // uint8_t
-#define LOG_fOOnDpt5001                         56      // uint8_t
-#define LOG_fOOnDpt6                            56      // int8_t
-#define LOG_fOOnDpt7                            56      // uint16_t
-#define LOG_fOOnDpt8                            56      // int16_t
-#define LOG_fOOnDpt9                            56      // float
-#define LOG_fOOnDpt12                           56      // uint32_t
-#define LOG_fOOnDpt13                           56      // int32_t
-#define LOG_fOOnDpt14                           56      // float
-#define LOG_fOOnDpt16                           56      // char*, 14 Byte
-#define LOG_fOOnDpt17                           56      // 8 Bits, Bit 7-0
-#define LOG_fOOnRGB                             56      // 24 Bits, Bit 31-8
+#define LOG_fOOnDpt5                            60      // uint8_t
+#define LOG_fOOnDpt5001                         60      // uint8_t
+#define LOG_fOOnDpt6                            60      // int8_t
+#define LOG_fOOnDpt7                            60      // uint16_t
+#define LOG_fOOnDpt8                            60      // int16_t
+#define LOG_fOOnDpt9                            60      // float (4 Byte)
+#define LOG_fOOnDpt12                           60      // uint32_t
+#define LOG_fOOnDpt13                           60      // int32_t
+#define LOG_fOOnDpt14                           60      // float (4 Byte)
+#define LOG_fOOnDpt16                           60      // char*, 14 Byte
+#define     LOG_fOOnDpt16Length 14
+#define LOG_fOOnDpt17                           60      // 8 Bits, Bit 7-0
+#define LOG_fOOnRGB                             60      // 24 Bits, Bit 31-8
 #define     LOG_fOOnRGBMask 0xFFFFFF00
 #define     LOG_fOOnRGBShift 8
-#define LOG_fOOnPAArea                          56      // 4 Bits, Bit 7-4
+#define LOG_fOOnLedProvider                     64      // 3 Bits, Bit 2-0
+#define     LOG_fOOnLedProviderMask 0x07
+#define     LOG_fOOnLedProviderShift 0
+#define LOG_fOOnLedEffect                       65      // 3 Bits, Bit 2-0
+#define     LOG_fOOnLedEffectMask 0x07
+#define     LOG_fOOnLedEffectShift 0
+#define LOG_fOOnLedDuration                     66      // uint16_t
+#define LOG_fOOnPAArea                          60      // 4 Bits, Bit 7-4
 #define     LOG_fOOnPAAreaMask 0xF0
 #define     LOG_fOOnPAAreaShift 4
-#define LOG_fOOnPALine                          56      // 4 Bits, Bit 3-0
+#define LOG_fOOnPALine                          60      // 4 Bits, Bit 3-0
 #define     LOG_fOOnPALineMask 0x0F
 #define     LOG_fOOnPALineShift 0
-#define LOG_fOOnPADevice                        57      // uint8_t
-#define LOG_fOOnFunction                        56      // 8 Bits, Bit 7-0
-#define LOG_fOOnKOKind                          61      // 2 Bits, Bit 7-6
+#define LOG_fOOnPADevice                        61      // uint8_t
+#define LOG_fOOnFunction                        60      // 8 Bits, Bit 7-0
+#define LOG_fOOnKOKind                          65      // 2 Bits, Bit 7-6
 #define     LOG_fOOnKOKindMask 0xC0
 #define     LOG_fOOnKOKindShift 6
-#define LOG_fOOnKONumber                        56      // uint16_t
-#define LOG_fOOnKONumberRel                     56      // int16_t
-#define LOG_fOOnKODpt                           58      // 8 Bits, Bit 7-0
-#define LOG_fOOnKOSend                          61      // 2 Bits, Bit 5-4
+#define LOG_fOOnKONumber                        60      // uint16_t
+#define LOG_fOOnKONumberRel                     60      // int16_t
+#define LOG_fOOnKODpt                           62      // 8 Bits, Bit 7-0
+#define LOG_fOOnKOSend                          65      // 2 Bits, Bit 5-4
 #define     LOG_fOOnKOSendMask 0x30
 #define     LOG_fOOnKOSendShift 4
-#define LOG_fOOnKOSendNumber                    62      // uint16_t
-#define LOG_fOOnKOSendNumberRel                 62      // int16_t
-#define LOG_fOOff                               70      // 8 Bits, Bit 7-0
-#define LOG_fOOffBuzzer                         70      // 8 Bits, Bit 7-0
-#define LOG_fOOffLed                            70      // 8 Bits, Bit 7-0
-#define LOG_fOOffAll                            70      // 8 Bits, Bit 7-0
-#define LOG_fOOffTone                           71      // 8 Bits, Bit 7-0
-#define LOG_fOOffDpt1                           71      // 8 Bits, Bit 7-0
-#define LOG_fOOffDpt2                           71      // 8 Bits, Bit 7-0
-#define LOG_fOOffDpt3Dir                        71      // 5 Bits, Bit 7-3
+#define LOG_fOOnKOSendNumber                    66      // uint16_t
+#define LOG_fOOnKOSendNumberRel                 66      // int16_t
+#define LOG_fOOffAll                            74      // 8 Bits, Bit 7-0
+#define LOG_fOOffDpt1                           75      // 8 Bits, Bit 7-0
+#define LOG_fOOffDpt2                           75      // 8 Bits, Bit 7-0
+#define LOG_fOOffDpt3Dir                        75      // 5 Bits, Bit 7-3
 #define     LOG_fOOffDpt3DirMask 0xF8
 #define     LOG_fOOffDpt3DirShift 3
-#define LOG_fOOffDpt3Dim                        71      // 3 Bits, Bit 2-0
+#define LOG_fOOffDpt3Dim                        75      // 3 Bits, Bit 2-0
 #define     LOG_fOOffDpt3DimMask 0x07
 #define     LOG_fOOffDpt3DimShift 0
-#define LOG_fOOffDpt5                           71      // uint8_t
-#define LOG_fOOffDpt5001                        71      // uint8_t
-#define LOG_fOOffDpt6                           71      // int8_t
-#define LOG_fOOffDpt7                           71      // uint16_t
-#define LOG_fOOffDpt8                           71      // int16_t
-#define LOG_fOOffDpt9                           71      // float
-#define LOG_fOOffDpt12                          71      // uint32_t
-#define LOG_fOOffDpt13                          71      // int32_t
-#define LOG_fOOffDpt14                          71      // float
-#define LOG_fOOffDpt16                          71      // char*, 14 Byte
-#define LOG_fOOffDpt17                          71      // 8 Bits, Bit 7-0
-#define LOG_fOOffRGB                            71      // 24 Bits, Bit 31-8
+#define LOG_fOOffDpt5                           75      // uint8_t
+#define LOG_fOOffDpt5001                        75      // uint8_t
+#define LOG_fOOffDpt6                           75      // int8_t
+#define LOG_fOOffDpt7                           75      // uint16_t
+#define LOG_fOOffDpt8                           75      // int16_t
+#define LOG_fOOffDpt9                           75      // float (4 Byte)
+#define LOG_fOOffDpt12                          75      // uint32_t
+#define LOG_fOOffDpt13                          75      // int32_t
+#define LOG_fOOffDpt14                          75      // float (4 Byte)
+#define LOG_fOOffDpt16                          75      // char*, 14 Byte
+#define     LOG_fOOffDpt16Length 14
+#define LOG_fOOffDpt17                          75      // 8 Bits, Bit 7-0
+#define LOG_fOOffRGB                            75      // 24 Bits, Bit 31-8
 #define     LOG_fOOffRGBMask 0xFFFFFF00
 #define     LOG_fOOffRGBShift 8
-#define LOG_fOOffPAArea                         71      // 4 Bits, Bit 7-4
+#define LOG_fOOffLedProvider                    79      // 3 Bits, Bit 2-0
+#define     LOG_fOOffLedProviderMask 0x07
+#define     LOG_fOOffLedProviderShift 0
+#define LOG_fOOffLedEffect                      80      // 3 Bits, Bit 2-0
+#define     LOG_fOOffLedEffectMask 0x07
+#define     LOG_fOOffLedEffectShift 0
+#define LOG_fOOffLedDuration                    81      // uint16_t
+#define LOG_fOOffPAArea                         75      // 4 Bits, Bit 7-4
 #define     LOG_fOOffPAAreaMask 0xF0
 #define     LOG_fOOffPAAreaShift 4
-#define LOG_fOOffPALine                         71      // 4 Bits, Bit 3-0
+#define LOG_fOOffPALine                         75      // 4 Bits, Bit 3-0
 #define     LOG_fOOffPALineMask 0x0F
 #define     LOG_fOOffPALineShift 0
-#define LOG_fOOffPADevice                       72      // uint8_t
-#define LOG_fOOffFunction                       71      // 8 Bits, Bit 7-0
-#define LOG_fOOffKOKind                         76      // 2 Bits, Bit 7-6
+#define LOG_fOOffPADevice                       76      // uint8_t
+#define LOG_fOOffFunction                       75      // 8 Bits, Bit 7-0
+#define LOG_fOOffKOKind                         80      // 2 Bits, Bit 7-6
 #define     LOG_fOOffKOKindMask 0xC0
 #define     LOG_fOOffKOKindShift 6
-#define LOG_fOOffKONumber                       71      // uint16_t
-#define LOG_fOOffKONumberRel                    71      // int16_t
-#define LOG_fOOffKODpt                          73      // 8 Bits, Bit 7-0
-#define LOG_fOOffKOSend                         76      // 2 Bits, Bit 5-4
+#define LOG_fOOffKONumber                       75      // uint16_t
+#define LOG_fOOffKONumberRel                    75      // int16_t
+#define LOG_fOOffKODpt                          77      // 8 Bits, Bit 7-0
+#define LOG_fOOffKOSend                         80      // 2 Bits, Bit 5-4
 #define     LOG_fOOffKOSendMask 0x30
 #define     LOG_fOOffKOSendShift 4
-#define LOG_fOOffKOSendNumber                   77      // uint16_t
-#define LOG_fOOffKOSendNumberRel                77      // int16_t
+#define LOG_fOOffKOSendNumber                   81      // uint16_t
+#define LOG_fOOffKOSendNumberRel                81      // int16_t
 
-// Zeit bis der Kanal nach einem Neustart aktiv wird
+// Startverzögerung
 #define ParamLOG_fChannelDelayBase                   ((knx.paramByte(LOG_ParamCalcIndex(LOG_fChannelDelayBase)) & LOG_fChannelDelayBaseMask) >> LOG_fChannelDelayBaseShift)
-// Zeit bis der Kanal nach einem Neustart aktiv wird
+// Startverzögerung
 #define ParamLOG_fChannelDelayTime                   (knx.paramWord(LOG_ParamCalcIndex(LOG_fChannelDelayTime)) & LOG_fChannelDelayTimeMask)
-// Zeit bis der Kanal nach einem Neustart aktiv wird (in Millisekunden)
+// Startverzögerung (in Millisekunden)
 #define ParamLOG_fChannelDelayTimeMS                 (paramDelay(knx.paramWord(LOG_ParamCalcIndex(LOG_fChannelDelayTime))))
 // Logik-Operation
-#define ParamLOG_fLogic                              (knx.paramByte(LOG_ParamCalcIndex(LOG_fLogic)))
+#define ParamLOG_fLogic                              (PT_Logic)(knx.paramByte(LOG_ParamCalcIndex(LOG_fLogic)))
 // Logik auswerten
-#define ParamLOG_fCalculate                          (knx.paramByte(LOG_ParamCalcIndex(LOG_fCalculate)) & LOG_fCalculateMask)
-// Kanal deaktivieren (zu Testzwecken)
+#define ParamLOG_fCalculate                          (PT_Calculate)(knx.paramByte(LOG_ParamCalcIndex(LOG_fCalculate)) & LOG_fCalculateMask)
+// Suspendiert
 #define ParamLOG_fDisable                            ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fDisable)) & LOG_fDisableMask))
-// Alarmausgabe (Buzzer oder LED trotz Sperre schalten)?
-#define ParamLOG_fAlarm                              ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fAlarm)) & LOG_fAlarmMask))
 // Tor geht sofort wieder zu
 #define ParamLOG_fTGate                              ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fTGate)) & LOG_fTGateMask))
 // Wert EIN intern weiterleiten
@@ -4980,23 +2019,23 @@
 // Logik sendet ihren Wert weiter
 #define ParamLOG_fTriggerTime                        (knx.paramByte(LOG_ParamCalcIndex(LOG_fTriggerTime)))
 // Beim schließen vom Tor wird
-#define ParamLOG_fTriggerGateClose                   ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTriggerGateClose)) & LOG_fTriggerGateCloseMask) >> LOG_fTriggerGateCloseShift)
+#define ParamLOG_fTriggerGateClose                   (PT_GateTrigger)((knx.paramByte(LOG_ParamCalcIndex(LOG_fTriggerGateClose)) & LOG_fTriggerGateCloseMask) >> LOG_fTriggerGateCloseShift)
 // Beim öffnen vom Tor wird
-#define ParamLOG_fTriggerGateOpen                    ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTriggerGateOpen)) & LOG_fTriggerGateOpenMask) >> LOG_fTriggerGateOpenShift)
+#define ParamLOG_fTriggerGateOpen                    (PT_GateTrigger)((knx.paramByte(LOG_ParamCalcIndex(LOG_fTriggerGateOpen)) & LOG_fTriggerGateOpenMask) >> LOG_fTriggerGateOpenShift)
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE1ConvertInt                       ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1ConvertInt)) & LOG_fE1ConvertIntMask) >> LOG_fE1ConvertIntShift)
+#define ParamLOG_fE1ConvertInt                       (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1ConvertInt)) & LOG_fE1ConvertIntMask) >> LOG_fE1ConvertIntShift)
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE1Convert                          ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1Convert)) & LOG_fE1ConvertMask) >> LOG_fE1ConvertShift)
+#define ParamLOG_fE1Convert                          (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1Convert)) & LOG_fE1ConvertMask) >> LOG_fE1ConvertShift)
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE1ConvertFloat                     ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1ConvertFloat)) & LOG_fE1ConvertFloatMask) >> LOG_fE1ConvertFloatShift)
+#define ParamLOG_fE1ConvertFloat                     (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1ConvertFloat)) & LOG_fE1ConvertFloatMask) >> LOG_fE1ConvertFloatShift)
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE1ConvertSpecial                   ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1ConvertSpecial)) & LOG_fE1ConvertSpecialMask) >> LOG_fE1ConvertSpecialShift)
+#define ParamLOG_fE1ConvertSpecial                   (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1ConvertSpecial)) & LOG_fE1ConvertSpecialMask) >> LOG_fE1ConvertSpecialShift)
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE1ConvertBool                      ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1ConvertBool)) & LOG_fE1ConvertBoolMask) >> LOG_fE1ConvertBoolShift)
+#define ParamLOG_fE1ConvertBool                      (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1ConvertBool)) & LOG_fE1ConvertBoolMask) >> LOG_fE1ConvertBoolShift)
 // Eingang 1
-#define ParamLOG_fE1                                 (knx.paramByte(LOG_ParamCalcIndex(LOG_fE1)) & LOG_fE1Mask)
+#define ParamLOG_fE1                                 (PT_InputEnable)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE1)) & LOG_fE1Mask)
 // DPT für Eingang
-#define ParamLOG_fE1Dpt                              (knx.paramByte(LOG_ParamCalcIndex(LOG_fE1Dpt)))
+#define ParamLOG_fE1Dpt                              (PT_LogicDpt)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE1Dpt)))
 // Eingang wird gelesen alle
 #define ParamLOG_fE1RepeatBase                       ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1RepeatBase)) & LOG_fE1RepeatBaseMask) >> LOG_fE1RepeatBaseShift)
 // Eingang wird gelesen alle
@@ -5008,15 +2047,15 @@
 //     Nummer des Kommunikationsobjekts
 #define ParamLOG_fE1OtherKORel                       ((int16_t)knx.paramWord(LOG_ParamCalcIndex(LOG_fE1OtherKORel)))
 // Falls Vorbelegung aus dem Speicher nicht möglich oder nicht gewünscht, dann vorbelegen mit
-#define ParamLOG_fE1Default                          (knx.paramByte(LOG_ParamCalcIndex(LOG_fE1Default)) & LOG_fE1DefaultMask)
+#define ParamLOG_fE1Default                          (PT_InputDefault)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE1Default)) & LOG_fE1DefaultMask)
 // Eingang vorbelegen mit
-#define ParamLOG_fE1DefaultExt                       (knx.paramByte(LOG_ParamCalcIndex(LOG_fE1DefaultExt)) & LOG_fE1DefaultExtMask)
+#define ParamLOG_fE1DefaultExt                       (PT_InputDefault)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE1DefaultExt)) & LOG_fE1DefaultExtMask)
 // Eingangswert speichern und beim nächsten Neustart als Vorbelegung nutzen?
 #define ParamLOG_fE1DefaultEEPROM                    ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE1DefaultEEPROM)) & LOG_fE1DefaultEEPROMMask))
 // Nur so lange zyklisch lesen, bis erstes Telegramm eingeht
 #define ParamLOG_fE1DefaultRepeat                    ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE1DefaultRepeat)) & LOG_fE1DefaultRepeatMask))
 // Kommunikationsobjekt für Eingang
-#define ParamLOG_fE1UseOtherKO                       ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1UseOtherKO)) & LOG_fE1UseOtherKOMask) >> LOG_fE1UseOtherKOShift)
+#define ParamLOG_fE1UseOtherKO                       (PT_KORelInput)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE1UseOtherKO)) & LOG_fE1UseOtherKOMask) >> LOG_fE1UseOtherKOShift)
 // Von-Wert
 #define ParamLOG_fE1LowDelta                         ((int32_t)knx.paramInt(LOG_ParamCalcIndex(LOG_fE1LowDelta)))
 // Bis-Wert
@@ -5206,19 +2245,19 @@
 // Eingang ist konstant
 #define ParamLOG_fE1LowDptRGBFix                     ((int32_t)knx.paramInt(LOG_ParamCalcIndex(LOG_fE1LowDptRGBFix)))
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE2ConvertInt                       ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2ConvertInt)) & LOG_fE2ConvertIntMask) >> LOG_fE2ConvertIntShift)
+#define ParamLOG_fE2ConvertInt                       (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2ConvertInt)) & LOG_fE2ConvertIntMask) >> LOG_fE2ConvertIntShift)
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE2Convert                          ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2Convert)) & LOG_fE2ConvertMask) >> LOG_fE2ConvertShift)
+#define ParamLOG_fE2Convert                          (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2Convert)) & LOG_fE2ConvertMask) >> LOG_fE2ConvertShift)
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE2ConvertFloat                     ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2ConvertFloat)) & LOG_fE2ConvertFloatMask) >> LOG_fE2ConvertFloatShift)
+#define ParamLOG_fE2ConvertFloat                     (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2ConvertFloat)) & LOG_fE2ConvertFloatMask) >> LOG_fE2ConvertFloatShift)
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE2ConvertSpecial                   ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2ConvertSpecial)) & LOG_fE2ConvertSpecialMask) >> LOG_fE2ConvertSpecialShift)
+#define ParamLOG_fE2ConvertSpecial                   (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2ConvertSpecial)) & LOG_fE2ConvertSpecialMask) >> LOG_fE2ConvertSpecialShift)
 // Wert für Eingang wird ermittelt durch
-#define ParamLOG_fE2ConvertBool                      ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2ConvertBool)) & LOG_fE2ConvertBoolMask) >> LOG_fE2ConvertBoolShift)
+#define ParamLOG_fE2ConvertBool                      (PT_InputConv)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2ConvertBool)) & LOG_fE2ConvertBoolMask) >> LOG_fE2ConvertBoolShift)
 // Eingang 2
-#define ParamLOG_fE2                                 (knx.paramByte(LOG_ParamCalcIndex(LOG_fE2)) & LOG_fE2Mask)
+#define ParamLOG_fE2                                 (PT_InputEnable)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE2)) & LOG_fE2Mask)
 // DPT für Eingang
-#define ParamLOG_fE2Dpt                              (knx.paramByte(LOG_ParamCalcIndex(LOG_fE2Dpt)))
+#define ParamLOG_fE2Dpt                              (PT_LogicDpt)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE2Dpt)))
 // Eingang wird gelesen alle
 #define ParamLOG_fE2RepeatBase                       ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2RepeatBase)) & LOG_fE2RepeatBaseMask) >> LOG_fE2RepeatBaseShift)
 // Eingang wird gelesen alle
@@ -5230,15 +2269,15 @@
 //     Nummer des Kommunikationsobjekts
 #define ParamLOG_fE2OtherKORel                       ((int16_t)knx.paramWord(LOG_ParamCalcIndex(LOG_fE2OtherKORel)))
 // Falls Vorbelegung aus dem Speicher nicht möglich oder nicht gewünscht, dann vorbelegen mit
-#define ParamLOG_fE2Default                          (knx.paramByte(LOG_ParamCalcIndex(LOG_fE2Default)) & LOG_fE2DefaultMask)
+#define ParamLOG_fE2Default                          (PT_InputDefault)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE2Default)) & LOG_fE2DefaultMask)
 // Eingang vorbelegen mit
-#define ParamLOG_fE2DefaultExt                       (knx.paramByte(LOG_ParamCalcIndex(LOG_fE2DefaultExt)) & LOG_fE2DefaultExtMask)
+#define ParamLOG_fE2DefaultExt                       (PT_InputDefault)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE2DefaultExt)) & LOG_fE2DefaultExtMask)
 // Eingangswert speichern und beim nächsten Neustart als Vorbelegung nutzen?
 #define ParamLOG_fE2DefaultEEPROM                    ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE2DefaultEEPROM)) & LOG_fE2DefaultEEPROMMask))
 // Nur so lange zyklisch lesen, bis erstes Telegramm eingeht
 #define ParamLOG_fE2DefaultRepeat                    ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fE2DefaultRepeat)) & LOG_fE2DefaultRepeatMask))
 // Kommunikationsobjekt für Eingang
-#define ParamLOG_fE2UseOtherKO                       ((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2UseOtherKO)) & LOG_fE2UseOtherKOMask) >> LOG_fE2UseOtherKOShift)
+#define ParamLOG_fE2UseOtherKO                       (PT_KORelInput)((knx.paramByte(LOG_ParamCalcIndex(LOG_fE2UseOtherKO)) & LOG_fE2UseOtherKOMask) >> LOG_fE2UseOtherKOShift)
 // Von-Wert
 #define ParamLOG_fE2LowDelta                         ((int32_t)knx.paramInt(LOG_ParamCalcIndex(LOG_fE2LowDelta)))
 // Bis-Wert
@@ -5428,29 +2467,29 @@
 // Eingang ist konstant
 #define ParamLOG_fE2LowDptRGBFix                     ((int32_t)knx.paramInt(LOG_ParamCalcIndex(LOG_fE2LowDptRGBFix)))
 // Zeitbezug
-#define ParamLOG_fTd1DuskDawn                        ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTd1DuskDawn)) & LOG_fTd1DuskDawnMask) >> LOG_fTd1DuskDawnShift)
+#define ParamLOG_fTd1DuskDawn                        (PT_DuskDawn)((knx.paramByte(LOG_ParamCalcIndex(LOG_fTd1DuskDawn)) & LOG_fTd1DuskDawnMask) >> LOG_fTd1DuskDawnShift)
 // Zeitbezug
-#define ParamLOG_fTd2DuskDawn                        (knx.paramByte(LOG_ParamCalcIndex(LOG_fTd2DuskDawn)) & LOG_fTd2DuskDawnMask)
+#define ParamLOG_fTd2DuskDawn                        (PT_DuskDawn)(knx.paramByte(LOG_ParamCalcIndex(LOG_fTd2DuskDawn)) & LOG_fTd2DuskDawnMask)
 // Zeitbezug
-#define ParamLOG_fTd3DuskDawn                        ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTd3DuskDawn)) & LOG_fTd3DuskDawnMask) >> LOG_fTd3DuskDawnShift)
+#define ParamLOG_fTd3DuskDawn                        (PT_DuskDawn)((knx.paramByte(LOG_ParamCalcIndex(LOG_fTd3DuskDawn)) & LOG_fTd3DuskDawnMask) >> LOG_fTd3DuskDawnShift)
 // Zeitbezug
-#define ParamLOG_fTd4DuskDawn                        (knx.paramByte(LOG_ParamCalcIndex(LOG_fTd4DuskDawn)) & LOG_fTd4DuskDawnMask)
+#define ParamLOG_fTd4DuskDawn                        (PT_DuskDawn)(knx.paramByte(LOG_ParamCalcIndex(LOG_fTd4DuskDawn)) & LOG_fTd4DuskDawnMask)
 // Zeitbezug
-#define ParamLOG_fTd5DuskDawn                        ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTd5DuskDawn)) & LOG_fTd5DuskDawnMask) >> LOG_fTd5DuskDawnShift)
+#define ParamLOG_fTd5DuskDawn                        (PT_DuskDawn)((knx.paramByte(LOG_ParamCalcIndex(LOG_fTd5DuskDawn)) & LOG_fTd5DuskDawnMask) >> LOG_fTd5DuskDawnShift)
 // Zeitbezug
-#define ParamLOG_fTd6DuskDawn                        (knx.paramByte(LOG_ParamCalcIndex(LOG_fTd6DuskDawn)) & LOG_fTd6DuskDawnMask)
+#define ParamLOG_fTd6DuskDawn                        (PT_DuskDawn)(knx.paramByte(LOG_ParamCalcIndex(LOG_fTd6DuskDawn)) & LOG_fTd6DuskDawnMask)
 // Zeitbezug
-#define ParamLOG_fTd7DuskDawn                        ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTd7DuskDawn)) & LOG_fTd7DuskDawnMask) >> LOG_fTd7DuskDawnShift)
+#define ParamLOG_fTd7DuskDawn                        (PT_DuskDawn)((knx.paramByte(LOG_ParamCalcIndex(LOG_fTd7DuskDawn)) & LOG_fTd7DuskDawnMask) >> LOG_fTd7DuskDawnShift)
 // Zeitbezug
-#define ParamLOG_fTd8DuskDawn                        (knx.paramByte(LOG_ParamCalcIndex(LOG_fTd8DuskDawn)) & LOG_fTd8DuskDawnMask)
+#define ParamLOG_fTd8DuskDawn                        (PT_DuskDawn)(knx.paramByte(LOG_ParamCalcIndex(LOG_fTd8DuskDawn)) & LOG_fTd8DuskDawnMask)
 // Typ der Zeitschaltuhr
-#define ParamLOG_fTYearDay                           ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTYearDay)) & LOG_fTYearDayMask) >> LOG_fTYearDayShift)
+#define ParamLOG_fTYearDay                           (PT_YearDay)((knx.paramByte(LOG_ParamCalcIndex(LOG_fTYearDay)) & LOG_fTYearDayMask) >> LOG_fTYearDayShift)
 // Feiertagsbehandlung
-#define ParamLOG_fTHoliday                           ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTHoliday)) & LOG_fTHolidayMask) >> LOG_fTHolidayShift)
+#define ParamLOG_fTHoliday                           (PT_Holiday)((knx.paramByte(LOG_ParamCalcIndex(LOG_fTHoliday)) & LOG_fTHolidayMask) >> LOG_fTHolidayShift)
 // Bei Neustart letzte Schaltzeit nachholen
 #define ParamLOG_fTRestoreState                      ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTRestoreState)) & LOG_fTRestoreStateMask) >> LOG_fTRestoreStateShift)
 // Urlaubsbehandlung
-#define ParamLOG_fTVacation                          (knx.paramByte(LOG_ParamCalcIndex(LOG_fTVacation)) & LOG_fTVacationMask)
+#define ParamLOG_fTVacation                          (PT_Vacation)(knx.paramByte(LOG_ParamCalcIndex(LOG_fTVacation)) & LOG_fTVacationMask)
 // Zahlenwert
 #define ParamLOG_fTd1ValueNum                        (knx.paramByte(LOG_ParamCalcIndex(LOG_fTd1ValueNum)))
 // Zahlenwert
@@ -5676,25 +2715,33 @@
 // Monat
 #define ParamLOG_fTy4Month                           ((knx.paramByte(LOG_ParamCalcIndex(LOG_fTy4Month)) & LOG_fTy4MonthMask) >> LOG_fTy4MonthShift)
 // Interner Eingang 3
-#define ParamLOG_fI1                                 ((knx.paramByte(LOG_ParamCalcIndex(LOG_fI1)) & LOG_fI1Mask) >> LOG_fI1Shift)
+#define ParamLOG_fI1                                 (PT_InputEnable)((knx.paramByte(LOG_ParamCalcIndex(LOG_fI1)) & LOG_fI1Mask) >> LOG_fI1Shift)
 // Art der Verknüpfung
-#define ParamLOG_fI1Kind                             ((knx.paramByte(LOG_ParamCalcIndex(LOG_fI1Kind)) & LOG_fI1KindMask) >> LOG_fI1KindShift)
+#define ParamLOG_fI1Kind                             (PT_KORelInput)((knx.paramByte(LOG_ParamCalcIndex(LOG_fI1Kind)) & LOG_fI1KindMask) >> LOG_fI1KindShift)
 // Internen Eingang als Trigger nutzen(ist immer logisch EIN)
 #define ParamLOG_fI1AsTrigger                        ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fI1AsTrigger)) & LOG_fI1AsTriggerMask))
+// Interner Eingang wird versorgt vom
+#define ParamLOG_fI1InternalInputType                (PT_InternalInputType)((knx.paramByte(LOG_ParamCalcIndex(LOG_fI1InternalInputType)) & LOG_fI1InternalInputTypeMask) >> LOG_fI1InternalInputTypeShift)
 // Internen Eingang verbinden mit Kanal Nr.
 #define ParamLOG_fI1Function                         (knx.paramByte(LOG_ParamCalcIndex(LOG_fI1Function)))
 // Internen Eingang verbinden mit Kanal Nr.
 #define ParamLOG_fI1FunctionRel                      ((int8_t)knx.paramByte(LOG_ParamCalcIndex(LOG_fI1FunctionRel)))
+// Statuskanal
+#define ParamLOG_fI1StatusLed                        (knx.paramWord(LOG_ParamCalcIndex(LOG_fI1StatusLed)))
 // Interner Eingang 4
-#define ParamLOG_fI2                                 ((knx.paramByte(LOG_ParamCalcIndex(LOG_fI2)) & LOG_fI2Mask) >> LOG_fI2Shift)
+#define ParamLOG_fI2                                 (PT_InputEnable)((knx.paramByte(LOG_ParamCalcIndex(LOG_fI2)) & LOG_fI2Mask) >> LOG_fI2Shift)
 // Art der Verknüpfung
-#define ParamLOG_fI2Kind                             ((knx.paramByte(LOG_ParamCalcIndex(LOG_fI2Kind)) & LOG_fI2KindMask) >> LOG_fI2KindShift)
+#define ParamLOG_fI2Kind                             (PT_KORelInput)((knx.paramByte(LOG_ParamCalcIndex(LOG_fI2Kind)) & LOG_fI2KindMask) >> LOG_fI2KindShift)
 // Internen Eingang als Trigger nutzen(ist immer logisch EIN)
 #define ParamLOG_fI2AsTrigger                        ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fI2AsTrigger)) & LOG_fI2AsTriggerMask))
+// Interner Eingang wird versorgt vom
+#define ParamLOG_fI2InternalInputType                (PT_InternalInputType)((knx.paramByte(LOG_ParamCalcIndex(LOG_fI2InternalInputType)) & LOG_fI2InternalInputTypeMask) >> LOG_fI2InternalInputTypeShift)
 // Internen Eingang verbinden mit Kanal Nr.
 #define ParamLOG_fI2Function                         (knx.paramByte(LOG_ParamCalcIndex(LOG_fI2Function)))
 // Internen Eingang verbinden mit Kanal Nr.
 #define ParamLOG_fI2FunctionRel                      ((int8_t)knx.paramByte(LOG_ParamCalcIndex(LOG_fI2FunctionRel)))
+// Statuskanal
+#define ParamLOG_fI2StatusLed                        (knx.paramWord(LOG_ParamCalcIndex(LOG_fI2StatusLed)))
 // Zeit für Treppenlicht
 #define ParamLOG_fOStairtimeBase                     ((knx.paramByte(LOG_ParamCalcIndex(LOG_fOStairtimeBase)) & LOG_fOStairtimeBaseMask) >> LOG_fOStairtimeBaseShift)
 // Zeit für Treppenlicht
@@ -5734,13 +2781,13 @@
 // Ausgang schaltet zeitverzögert
 #define ParamLOG_fODelay                             ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fODelay)) & LOG_fODelayMask))
 // Erneutes EIN führt zu
-#define ParamLOG_fODelayOnRepeat                     ((knx.paramByte(LOG_ParamCalcIndex(LOG_fODelayOnRepeat)) & LOG_fODelayOnRepeatMask) >> LOG_fODelayOnRepeatShift)
+#define ParamLOG_fODelayOnRepeat                     (PT_OnOffRepeat)((knx.paramByte(LOG_ParamCalcIndex(LOG_fODelayOnRepeat)) & LOG_fODelayOnRepeatMask) >> LOG_fODelayOnRepeatShift)
 // Darauffolgendes AUS führt zu
-#define ParamLOG_fODelayOnReset                      ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fODelayOnReset)) & LOG_fODelayOnResetMask))
+#define ParamLOG_fODelayOnReset                      (PT_OnOffReset)((knx.paramByte(LOG_ParamCalcIndex(LOG_fODelayOnReset)) & LOG_fODelayOnResetMask) >> LOG_fODelayOnResetShift)
 // Erneutes AUS führt zu
-#define ParamLOG_fODelayOffRepeat                    ((knx.paramByte(LOG_ParamCalcIndex(LOG_fODelayOffRepeat)) & LOG_fODelayOffRepeatMask) >> LOG_fODelayOffRepeatShift)
+#define ParamLOG_fODelayOffRepeat                    (PT_OnOffRepeat)((knx.paramByte(LOG_ParamCalcIndex(LOG_fODelayOffRepeat)) & LOG_fODelayOffRepeatMask) >> LOG_fODelayOffRepeatShift)
 // Darauffolgendes EIN führt zu
-#define ParamLOG_fODelayOffReset                     ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fODelayOffReset)) & LOG_fODelayOffResetMask))
+#define ParamLOG_fODelayOffReset                     (PT_OnOffReset)((knx.paramByte(LOG_ParamCalcIndex(LOG_fODelayOffReset)) & LOG_fODelayOffResetMask) >> LOG_fODelayOffResetShift)
 // Ausgang hat eine Treppenlichtfunktion
 #define ParamLOG_fOStair                             ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOStair)) & LOG_fOStairMask))
 // Treppenlicht kann verlängert werden
@@ -5750,21 +2797,27 @@
 // Ausgang wiederholt zyklisch
 #define ParamLOG_fORepeat                            ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fORepeat)) & LOG_fORepeatMask))
 // Wiederholungsfilter
-#define ParamLOG_fOOutputFilter                      ((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOutputFilter)) & LOG_fOOutputFilterMask) >> LOG_fOOutputFilterShift)
+#define ParamLOG_fOOutputFilter                      (PT_OutputFilter)((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOutputFilter)) & LOG_fOOutputFilterMask) >> LOG_fOOutputFilterShift)
 // Sendeverhalten für Ausgang
-#define ParamLOG_fOSendOnChange                      ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOSendOnChange)) & LOG_fOSendOnChangeMask))
+#define ParamLOG_fOSendOnChange                      (PT_SendOnChange)((knx.paramByte(LOG_ParamCalcIndex(LOG_fOSendOnChange)) & LOG_fOSendOnChangeMask) >> LOG_fOSendOnChangeShift)
+// Sperre aktivieren
+#define ParamLOG_fOLockEnabled                       ((bool)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOLockEnabled)) & LOG_fOLockEnabledMask))
 // DPT für Ausgang
-#define ParamLOG_fODpt                               (knx.paramByte(LOG_ParamCalcIndex(LOG_fODpt)))
+#define ParamLOG_fODpt                               (PT_LogicDpt)(knx.paramByte(LOG_ParamCalcIndex(LOG_fODpt)))
+// Beim Sperren
+#define ParamLOG_fOLockTriggerLock                   (PT_LockTrigger)((knx.paramByte(LOG_ParamCalcIndex(LOG_fOLockTriggerLock)) & LOG_fOLockTriggerLockMask) >> LOG_fOLockTriggerLockShift)
+// Beim Entsperren
+#define ParamLOG_fOLockTriggerUnlock                 (PT_LockTrigger)((knx.paramByte(LOG_ParamCalcIndex(LOG_fOLockTriggerUnlock)) & LOG_fOLockTriggerUnlockMask) >> LOG_fOLockTriggerUnlockShift)
+// Anschließend die Signalverarbeitung
+#define ParamLOG_fOLockResetQueue                    (PT_LockResetQueue)((knx.paramByte(LOG_ParamCalcIndex(LOG_fOLockResetQueue)) & LOG_fOLockResetQueueMask) >> LOG_fOLockResetQueueShift)
+// Art der Verknüpfung
+#define ParamLOG_fOLockKind                          (PT_KORelInput)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOLockKind)) & LOG_fOLockKindMask)
+// Sperre verbinden mit Kanal Nr.
+#define ParamLOG_fOLockFunction                      (knx.paramByte(LOG_ParamCalcIndex(LOG_fOLockFunction)))
+// Sperre verbinden mit Kanal Nr.
+#define ParamLOG_fOLockFunctionRel                   ((int8_t)knx.paramByte(LOG_ParamCalcIndex(LOG_fOLockFunctionRel)))
 // Wert für EIN senden?
-#define ParamLOG_fOOn                                (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOn)))
-// Wert für EIN senden?
-#define ParamLOG_fOOnBuzzer                          (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnBuzzer)))
-// Wert für EIN senden?
-#define ParamLOG_fOOnLed                             (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnLed)))
-// Wert für EIN senden?
-#define ParamLOG_fOOnAll                             (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnAll)))
-//     Wert für EIN senden als
-#define ParamLOG_fOOnTone                            (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnTone)))
+#define ParamLOG_fOOnAll                             (PT_OutputSend)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnAll)))
 //     Wert für EIN senden als
 #define ParamLOG_fOOnDpt1                            (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnDpt1)))
 //     Wert für EIN senden als
@@ -5793,10 +2846,17 @@
 #define ParamLOG_fOOnDpt14                           (knx.paramFloat(LOG_ParamCalcIndex(LOG_fOOnDpt14), Float_Enc_IEEE754Single))
 //     Wert für EIN senden als 
 #define ParamLOG_fOOnDpt16                           (knx.paramData(LOG_ParamCalcIndex(LOG_fOOnDpt16)))
+#define ParamLOG_fOOnDpt16Str                        (knx.paramString(LOG_ParamCalcIndex(LOG_fOOnDpt16), LOG_fOOnDpt16Length))
 //     Wert für EIN senden als 
 #define ParamLOG_fOOnDpt17                           (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnDpt17)))
 //     Wert für EIN senden als (3-Byte-RGB)
 #define ParamLOG_fOOnRGB                             ((knx.paramInt(LOG_ParamCalcIndex(LOG_fOOnRGB)) & LOG_fOOnRGBMask) >> LOG_fOOnRGBShift)
+//     Status-LED Kanal
+#define ParamLOG_fOOnLedProvider                     (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnLedProvider)) & LOG_fOOnLedProviderMask)
+//     Status-LED Effekt
+#define ParamLOG_fOOnLedEffect                       (PT_StatusLedEffect)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnLedEffect)) & LOG_fOOnLedEffectMask)
+//     Status-LED Effektdauer
+#define ParamLOG_fOOnLedDuration                     (knx.paramWord(LOG_ParamCalcIndex(LOG_fOOnLedDuration)))
 // 
 #define ParamLOG_fOOnPAArea                          ((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnPAArea)) & LOG_fOOnPAAreaMask) >> LOG_fOOnPAAreaShift)
 // 
@@ -5806,29 +2866,21 @@
 //     Wert für EIN ermitteln als
 #define ParamLOG_fOOnFunction                        (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnFunction)))
 //     Nummer des Kommunikationsobjekts
-#define ParamLOG_fOOnKOKind                          ((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnKOKind)) & LOG_fOOnKOKindMask) >> LOG_fOOnKOKindShift)
+#define ParamLOG_fOOnKOKind                          (PT_KORelInput)((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnKOKind)) & LOG_fOOnKOKindMask) >> LOG_fOOnKOKindShift)
 //     Nummer des Kommunikationsobjekts
 #define ParamLOG_fOOnKONumber                        (knx.paramWord(LOG_ParamCalcIndex(LOG_fOOnKONumber)))
 //     Nummer des Kommunikationsobjekts
 #define ParamLOG_fOOnKONumberRel                     ((int16_t)knx.paramWord(LOG_ParamCalcIndex(LOG_fOOnKONumberRel)))
 //     DPT des Kommunikationsobjekts
-#define ParamLOG_fOOnKODpt                           (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnKODpt)))
+#define ParamLOG_fOOnKODpt                           (PT_LogicDpt)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnKODpt)))
 //     Wert für EIN an ein zusätzliches    KO senden?
-#define ParamLOG_fOOnKOSend                          ((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnKOSend)) & LOG_fOOnKOSendMask) >> LOG_fOOnKOSendShift)
+#define ParamLOG_fOOnKOSend                          (PT_KORelInput)((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOnKOSend)) & LOG_fOOnKOSendMask) >> LOG_fOOnKOSendShift)
 //         Nummer des zusätzlichen KO
 #define ParamLOG_fOOnKOSendNumber                    (knx.paramWord(LOG_ParamCalcIndex(LOG_fOOnKOSendNumber)))
 //         Nummer des zusätzlichen KO
 #define ParamLOG_fOOnKOSendNumberRel                 ((int16_t)knx.paramWord(LOG_ParamCalcIndex(LOG_fOOnKOSendNumberRel)))
 // Wert für AUS senden?
-#define ParamLOG_fOOff                               (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOff)))
-// Wert für AUS senden?
-#define ParamLOG_fOOffBuzzer                         (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffBuzzer)))
-// Wert für AUS senden?
-#define ParamLOG_fOOffLed                            (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffLed)))
-// Wert für AUS senden?
-#define ParamLOG_fOOffAll                            (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffAll)))
-//     Wert für AUS senden als
-#define ParamLOG_fOOffTone                           (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffTone)))
+#define ParamLOG_fOOffAll                            (PT_OutputSend)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffAll)))
 //     Wert für AUS senden als
 #define ParamLOG_fOOffDpt1                           (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffDpt1)))
 //     Wert für AUS senden als
@@ -5857,10 +2909,17 @@
 #define ParamLOG_fOOffDpt14                          (knx.paramFloat(LOG_ParamCalcIndex(LOG_fOOffDpt14), Float_Enc_IEEE754Single))
 //     Wert für AUS senden als
 #define ParamLOG_fOOffDpt16                          (knx.paramData(LOG_ParamCalcIndex(LOG_fOOffDpt16)))
+#define ParamLOG_fOOffDpt16Str                       (knx.paramString(LOG_ParamCalcIndex(LOG_fOOffDpt16), LOG_fOOffDpt16Length))
 //     Wert für AUS senden als 
 #define ParamLOG_fOOffDpt17                          (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffDpt17)))
 //     Wert für AUS senden als (3-Byte-RGB)
 #define ParamLOG_fOOffRGB                            ((knx.paramInt(LOG_ParamCalcIndex(LOG_fOOffRGB)) & LOG_fOOffRGBMask) >> LOG_fOOffRGBShift)
+//     Status-LED-Kanal
+#define ParamLOG_fOOffLedProvider                    (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffLedProvider)) & LOG_fOOffLedProviderMask)
+//     Status-LED Effekt
+#define ParamLOG_fOOffLedEffect                      (PT_StatusLedEffect)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffLedEffect)) & LOG_fOOffLedEffectMask)
+//     Status-LED Effektdauer
+#define ParamLOG_fOOffLedDuration                    (knx.paramWord(LOG_ParamCalcIndex(LOG_fOOffLedDuration)))
 // 
 #define ParamLOG_fOOffPAArea                         ((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffPAArea)) & LOG_fOOffPAAreaMask) >> LOG_fOOffPAAreaShift)
 // 
@@ -5870,15 +2929,15 @@
 //     Wert für AUS ermitteln als
 #define ParamLOG_fOOffFunction                       (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffFunction)))
 //     Nummer des Kommunikationsobjekts
-#define ParamLOG_fOOffKOKind                         ((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffKOKind)) & LOG_fOOffKOKindMask) >> LOG_fOOffKOKindShift)
+#define ParamLOG_fOOffKOKind                         (PT_KORelInput)((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffKOKind)) & LOG_fOOffKOKindMask) >> LOG_fOOffKOKindShift)
 //     Nummer des Kommunikationsobjekts
 #define ParamLOG_fOOffKONumber                       (knx.paramWord(LOG_ParamCalcIndex(LOG_fOOffKONumber)))
 //     Nummer des Kommunikationsobjekts
 #define ParamLOG_fOOffKONumberRel                    ((int16_t)knx.paramWord(LOG_ParamCalcIndex(LOG_fOOffKONumberRel)))
 //     DPT des Kommunikationsobjekts
-#define ParamLOG_fOOffKODpt                          (knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffKODpt)))
+#define ParamLOG_fOOffKODpt                          (PT_LogicDpt)(knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffKODpt)))
 //     Wert für AUS an ein zusätzliches    KO senden?
-#define ParamLOG_fOOffKOSend                         ((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffKOSend)) & LOG_fOOffKOSendMask) >> LOG_fOOffKOSendShift)
+#define ParamLOG_fOOffKOSend                         (PT_KORelInput)((knx.paramByte(LOG_ParamCalcIndex(LOG_fOOffKOSend)) & LOG_fOOffKOSendMask) >> LOG_fOOffKOSendShift)
 //         Nummer des zusätzlichen KO
 #define ParamLOG_fOOffKOSendNumber                   (knx.paramWord(LOG_ParamCalcIndex(LOG_fOOffKOSendNumber)))
 //         Nummer des zusätzlichen KO
@@ -5906,7 +2965,7 @@
 // Ausgang
 #define KoLOG_KOfO                                (knx.getGroupObject(LOG_KoCalcNumber(LOG_KoKOfO)))
 
-#define FCB_VisibleChannels                     6324      // uint8_t
+#define FCB_VisibleChannels                     3876      // uint8_t
 
 // Verfügbare Kanäle
 #define ParamFCB_VisibleChannels                     (knx.paramByte(FCB_VisibleChannels))
@@ -5914,8 +2973,8 @@
 #define FCB_ChannelCount 1
 
 // Parameter per channel
-#define FCB_ParamBlockOffset 6325
-#define FCB_ParamBlockSize 71
+#define FCB_ParamBlockOffset 3877
+#define FCB_ParamBlockSize 81
 #define FCB_ParamCalcIndex(index) (index + FCB_ParamBlockOffset + _channelIndex * FCB_ParamBlockSize)
 
 #define FCB_CHChannelType                        0      // 8 Bits, Bit 7-0
@@ -5952,6 +3011,9 @@
 #define FCB_CHLogicOutInv                        4      // 1 Bit, Bit 4
 #define     FCB_CHLogicOutInvMask 0x10
 #define     FCB_CHLogicOutInvShift 4
+#define FCB_CHLogicBehavOut                      4      // 1 Bit, Bit 3
+#define     FCB_CHLogicBehavOutMask 0x08
+#define     FCB_CHLogicBehavOutShift 3
 #define FCB_CHLogicBehavKo0                      5      // 4 Bits, Bit 7-4
 #define     FCB_CHLogicBehavKo0Mask 0xF0
 #define     FCB_CHLogicBehavKo0Shift 4
@@ -5979,9 +3041,29 @@
 #define FCB_CHLogicBehavKo8                      9      // 4 Bits, Bit 7-4
 #define     FCB_CHLogicBehavKo8Mask 0xF0
 #define     FCB_CHLogicBehavKo8Shift 4
-#define FCB_CHLogicBehavOut                      9      // 1 Bit, Bit 3
-#define     FCB_CHLogicBehavOutMask 0x08
-#define     FCB_CHLogicBehavOutShift 3
+#define FCB_CHBayesianPrior                     10      // uint8_t
+#define FCB_CHBayesianThreshold                 11      // uint8_t
+#define FCB_CHBayesianEnableProbOutput          12      // 1 Bit, Bit 7
+#define     FCB_CHBayesianEnableProbOutputMask 0x80
+#define     FCB_CHBayesianEnableProbOutputShift 7
+#define FCB_CHLogicKo0BayesProbTrue             15      // uint8_t
+#define FCB_CHLogicKo0BayesProbFalse            16      // uint8_t
+#define FCB_CHLogicKo1BayesProbTrue             17      // uint8_t
+#define FCB_CHLogicKo1BayesProbFalse            18      // uint8_t
+#define FCB_CHLogicKo2BayesProbTrue             19      // uint8_t
+#define FCB_CHLogicKo2BayesProbFalse            20      // uint8_t
+#define FCB_CHLogicKo3BayesProbTrue             21      // uint8_t
+#define FCB_CHLogicKo3BayesProbFalse            22      // uint8_t
+#define FCB_CHLogicKo4BayesProbTrue             23      // uint8_t
+#define FCB_CHLogicKo4BayesProbFalse            24      // uint8_t
+#define FCB_CHLogicKo5BayesProbTrue             25      // uint8_t
+#define FCB_CHLogicKo5BayesProbFalse            26      // uint8_t
+#define FCB_CHLogicKo6BayesProbTrue             27      // uint8_t
+#define FCB_CHLogicKo6BayesProbFalse            28      // uint8_t
+#define FCB_CHLogicKo7BayesProbTrue             29      // uint8_t
+#define FCB_CHLogicKo7BayesProbFalse            30      // uint8_t
+#define FCB_CHLogicKo8BayesProbTrue             31      // uint8_t
+#define FCB_CHLogicKo8BayesProbFalse            32      // uint8_t
 #define FCB_CHPrioKo0D                           2      // 2 Bits, Bit 7-6
 #define     FCB_CHPrioKo0DMask 0xC0
 #define     FCB_CHPrioKo0DShift 6
@@ -6141,17 +3223,31 @@
 #define     FCB_CHCountDownTriggerMask 0x0F
 #define     FCB_CHCountDownTriggerShift 0
 #define FCB_CHCountDownTemplate                  6      // char*, 14 Byte
-#define FCB_CHCountDownTemplate1h               21      // char*, 14 Byte
-#define FCB_CHCountDownTemplate1m               36      // char*, 14 Byte
-#define FCB_CHCountDownTemplateEnd              51      // char*, 14 Byte
-#define FCB_CHCountDownTextPause                66      // char*, 1 Byte
-#define FCB_CHCountDownTextRun                  68      // char*, 1 Byte
-#define FCB_CHCountDownCounterKo                70      // 4 Bits, Bit 7-4
+#define     FCB_CHCountDownTemplateLength 14
+#define FCB_CHCountDownTemplate1h               20      // char*, 14 Byte
+#define     FCB_CHCountDownTemplate1hLength 14
+#define FCB_CHCountDownTemplate1m               34      // char*, 14 Byte
+#define     FCB_CHCountDownTemplate1mLength 14
+#define FCB_CHCountDownTemplateEnd              48      // char*, 14 Byte
+#define     FCB_CHCountDownTemplateEndLength 14
+#define FCB_CHCountDownTextPause                62      // char*, 1 Byte
+#define     FCB_CHCountDownTextPauseLength 1
+#define FCB_CHCountDownTextRun                  63      // char*, 1 Byte
+#define     FCB_CHCountDownTextRunLength 1
+#define FCB_CHCountDownCounterKo                64      // 4 Bits, Bit 7-4
 #define     FCB_CHCountDownCounterKoMask 0xF0
 #define     FCB_CHCountDownCounterKoShift 4
-#define FCB_CHCountDownTextKo                   70      // 2 Bits, Bit 3-2
+#define FCB_CHCountDownTextKo                   64      // 2 Bits, Bit 3-2
 #define     FCB_CHCountDownTextKoMask 0x0C
 #define     FCB_CHCountDownTextKoShift 2
+#define FCB_CHCountDownTemplateStopp            65      // char*, 14 Byte
+#define     FCB_CHCountDownTemplateStoppLength 14
+#define FCB_CHCountDownMaxDelayBase             79      // 2 Bits, Bit 7-6
+#define     FCB_CHCountDownMaxDelayBaseMask 0xC0
+#define     FCB_CHCountDownMaxDelayBaseShift 6
+#define FCB_CHCountDownMaxDelayTime             79      // 14 Bits, Bit 13-0
+#define     FCB_CHCountDownMaxDelayTimeMask 0x3FFF
+#define     FCB_CHCountDownMaxDelayTimeShift 0
 #define FCB_CHMonitoringValueType                2      // 8 Bits, Bit 7-0
 #define FCB_CHMonitoringWDEnabled                3      // 1 Bit, Bit 7
 #define     FCB_CHMonitoringWDEnabledMask 0x80
@@ -6165,17 +3261,21 @@
 #define FCB_CHMonitoringWDBehavior               6      // 4 Bits, Bit 7-4
 #define     FCB_CHMonitoringWDBehaviorMask 0xF0
 #define     FCB_CHMonitoringWDBehaviorShift 4
+#define FCB_CHMonitoringStart                    6      // 2 Bits, Bit 3-2
+#define     FCB_CHMonitoringStartMask 0x0C
+#define     FCB_CHMonitoringStartShift 2
 #define FCB_CHMonitoringWDDpt1                   7      // 8 Bits, Bit 7-0
 #define FCB_CHMonitoringWDDpt5                   7      // uint8_t
 #define FCB_CHMonitoringWDDpt5001                7      // uint8_t
 #define FCB_CHMonitoringWDDpt6                   7      // int8_t
 #define FCB_CHMonitoringWDDpt7                   7      // uint16_t
 #define FCB_CHMonitoringWDDpt8                   7      // int16_t
-#define FCB_CHMonitoringWDDpt9                   7      // float
+#define FCB_CHMonitoringWDDpt9                   7      // float (4 Byte)
 #define FCB_CHMonitoringWDDpt12                  7      // uint32_t
 #define FCB_CHMonitoringWDDpt13                  7      // int32_t
-#define FCB_CHMonitoringWDDpt14                  7      // float
+#define FCB_CHMonitoringWDDpt14                  7      // float (4 Byte)
 #define FCB_CHMonitoringWDDpt16                  7      // char*, 14 Byte
+#define     FCB_CHMonitoringWDDpt16Length 14
 #define FCB_CHMonitoringMin                     22      // 4 Bits, Bit 7-4
 #define     FCB_CHMonitoringMinMask 0xF0
 #define     FCB_CHMonitoringMinShift 4
@@ -6187,10 +3287,10 @@
 #define FCB_CHMonitoringMinDpt6                 23      // int8_t
 #define FCB_CHMonitoringMinDpt7                 23      // uint16_t
 #define FCB_CHMonitoringMinDpt8                 23      // int16_t
-#define FCB_CHMonitoringMinDpt9                 23      // float
+#define FCB_CHMonitoringMinDpt9                 23      // float (4 Byte)
 #define FCB_CHMonitoringMinDpt12                23      // uint32_t
 #define FCB_CHMonitoringMinDpt13                23      // int32_t
-#define FCB_CHMonitoringMinDpt14                23      // float
+#define FCB_CHMonitoringMinDpt14                23      // float (4 Byte)
 #define FCB_CHMonitoringMax                     27      // 4 Bits, Bit 7-4
 #define     FCB_CHMonitoringMaxMask 0xF0
 #define     FCB_CHMonitoringMaxShift 4
@@ -6202,10 +3302,10 @@
 #define FCB_CHMonitoringMaxDpt6                 28      // int8_t
 #define FCB_CHMonitoringMaxDpt7                 28      // uint16_t
 #define FCB_CHMonitoringMaxDpt8                 28      // int16_t
-#define FCB_CHMonitoringMaxDpt9                 28      // float
+#define FCB_CHMonitoringMaxDpt9                 28      // float (4 Byte)
 #define FCB_CHMonitoringMaxDpt12                28      // uint32_t
 #define FCB_CHMonitoringMaxDpt13                28      // int32_t
-#define FCB_CHMonitoringMaxDpt14                28      // float
+#define FCB_CHMonitoringMaxDpt14                28      // float (4 Byte)
 #define FCB_CHMonitoringOutput                  32      // 4 Bits, Bit 7-4
 #define     FCB_CHMonitoringOutputMask 0xF0
 #define     FCB_CHMonitoringOutputShift 4
@@ -6241,13 +3341,149 @@
 #define FCB_CHBlinkerBreakWithoutBreak           9      // 4 Bits, Bit 7-4
 #define     FCB_CHBlinkerBreakWithoutBreakMask 0xF0
 #define     FCB_CHBlinkerBreakWithoutBreakShift 4
-#define FCB_CHBlinkerOutputDpt                   9      // 8 Bits, Bit 3--4
-#define FCB_CHBlinkerOnPercentage               10      // uint8_t
-#define FCB_CHBlinkerOffPercentage              11      // uint8_t
-#define FCB_CHBlinkerCount                      12      // 8 Bits, Bit 7-0
-#define FCB_CHBlinkerStartAnzahl                13      // 1 Bit, Bit 7
+#define FCB_CHBlinkerOutputDpt                  10      // 8 Bits, Bit 7-0
+#define FCB_CHBlinkerOnPercentage               11      // uint8_t
+#define FCB_CHBlinkerOffPercentage              12      // uint8_t
+#define FCB_CHBlinkerCount                      13      // 8 Bits, Bit 7-0
+#define FCB_CHBlinkerStartAnzahl                14      // 1 Bit, Bit 7
 #define     FCB_CHBlinkerStartAnzahlMask 0x80
 #define     FCB_CHBlinkerStartAnzahlShift 7
+#define FCB_CHFormatString                       2      // char*, 28 Byte
+#define     FCB_CHFormatStringLength 28
+#define FCB_CHFormatOff                         30      // char*, 14 Byte
+#define     FCB_CHFormatOffLength 14
+#define FCB_CHFormatOn                          44      // char*, 14 Byte
+#define     FCB_CHFormatOnLength 14
+#define FCB_CHFormatThousand                    58      // char*, 1 Byte
+#define     FCB_CHFormatThousandLength 1
+#define FCB_CHFormatIn1                         59      // 8 Bits, Bit 7-0
+#define FCB_CHFormatRoundFloat1                 60      // 2 Bits, Bit 7-6
+#define     FCB_CHFormatRoundFloat1Mask 0xC0
+#define     FCB_CHFormatRoundFloat1Shift 6
+#define FCB_CHFormatRound1                      60      // 2 Bits, Bit 7-6
+#define     FCB_CHFormatRound1Mask 0xC0
+#define     FCB_CHFormatRound1Shift 6
+#define FCB_CHFCBFormatRound5_1                 60      // 1 Bit, Bit 5
+#define     FCB_CHFCBFormatRound5_1Mask 0x20
+#define     FCB_CHFCBFormatRound5_1Shift 5
+#define FCB_CHFormatDecimalPlaces1              60      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatDecimalPlaces1Mask 0x0F
+#define     FCB_CHFormatDecimalPlaces1Shift 0
+#define FCB_CHFormatSignificant1                60      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatSignificant1Mask 0x0F
+#define     FCB_CHFormatSignificant1Shift 0
+#define FCB_CHFormatFillupPrecomma1             61      // 4 Bits, Bit 7-4
+#define     FCB_CHFormatFillupPrecomma1Mask 0xF0
+#define     FCB_CHFormatFillupPrecomma1Shift 4
+#define FCB_CHFormatFillupMode1                 61      // 4 Bits, Bit 7-4
+#define     FCB_CHFormatFillupMode1Mask 0xF0
+#define     FCB_CHFormatFillupMode1Shift 4
+#define FCB_CHFormatFillupAfterComma1           61      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatFillupAfterComma1Mask 0x0F
+#define     FCB_CHFormatFillupAfterComma1Shift 0
+#define FCB_CHFCBFormatRoundType1               62      // 4 Bits, Bit 7-4
+#define     FCB_CHFCBFormatRoundType1Mask 0xF0
+#define     FCB_CHFCBFormatRoundType1Shift 4
+#define FCB_CHFormatFillupLength1               62      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatFillupLength1Mask 0x0F
+#define     FCB_CHFormatFillupLength1Shift 0
+#define FCB_CHFormatBit1                        60      // 8 Bits, Bit 7-0
+#define FCB_CHFormatIn2                         63      // 8 Bits, Bit 7-0
+#define FCB_CHFormatRoundFloat2                 64      // 2 Bits, Bit 7-6
+#define     FCB_CHFormatRoundFloat2Mask 0xC0
+#define     FCB_CHFormatRoundFloat2Shift 6
+#define FCB_CHFormatRound2                      64      // 2 Bits, Bit 7-6
+#define     FCB_CHFormatRound2Mask 0xC0
+#define     FCB_CHFormatRound2Shift 6
+#define FCB_CHFCBFormatRound5_2                 64      // 1 Bit, Bit 5
+#define     FCB_CHFCBFormatRound5_2Mask 0x20
+#define     FCB_CHFCBFormatRound5_2Shift 5
+#define FCB_CHFormatDecimalPlaces2              64      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatDecimalPlaces2Mask 0x0F
+#define     FCB_CHFormatDecimalPlaces2Shift 0
+#define FCB_CHFormatSignificant2                64      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatSignificant2Mask 0x0F
+#define     FCB_CHFormatSignificant2Shift 0
+#define FCB_CHFormatFillupPrecomma2             65      // 4 Bits, Bit 7-4
+#define     FCB_CHFormatFillupPrecomma2Mask 0xF0
+#define     FCB_CHFormatFillupPrecomma2Shift 4
+#define FCB_CHFormatFillupMode2                 65      // 4 Bits, Bit 7-4
+#define     FCB_CHFormatFillupMode2Mask 0xF0
+#define     FCB_CHFormatFillupMode2Shift 4
+#define FCB_CHFormatFillupAfterComma2           65      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatFillupAfterComma2Mask 0x0F
+#define     FCB_CHFormatFillupAfterComma2Shift 0
+#define FCB_CHFCBFormatRoundType2               66      // 4 Bits, Bit 7-4
+#define     FCB_CHFCBFormatRoundType2Mask 0xF0
+#define     FCB_CHFCBFormatRoundType2Shift 4
+#define FCB_CHFormatFillupLength2               66      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatFillupLength2Mask 0x0F
+#define     FCB_CHFormatFillupLength2Shift 0
+#define FCB_CHFormatBit2                        64      // 8 Bits, Bit 7-0
+#define FCB_CHFormatIn3                         67      // 8 Bits, Bit 7-0
+#define FCB_CHFormatRoundFloat3                 68      // 2 Bits, Bit 7-6
+#define     FCB_CHFormatRoundFloat3Mask 0xC0
+#define     FCB_CHFormatRoundFloat3Shift 6
+#define FCB_CHFormatRound3                      68      // 2 Bits, Bit 7-6
+#define     FCB_CHFormatRound3Mask 0xC0
+#define     FCB_CHFormatRound3Shift 6
+#define FCB_CHFCBFormatRound5_3                 68      // 1 Bit, Bit 5
+#define     FCB_CHFCBFormatRound5_3Mask 0x20
+#define     FCB_CHFCBFormatRound5_3Shift 5
+#define FCB_CHFormatDecimalPlaces3              68      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatDecimalPlaces3Mask 0x0F
+#define     FCB_CHFormatDecimalPlaces3Shift 0
+#define FCB_CHFormatSignificant3                68      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatSignificant3Mask 0x0F
+#define     FCB_CHFormatSignificant3Shift 0
+#define FCB_CHFormatFillupPrecomma3             69      // 4 Bits, Bit 7-4
+#define     FCB_CHFormatFillupPrecomma3Mask 0xF0
+#define     FCB_CHFormatFillupPrecomma3Shift 4
+#define FCB_CHFormatFillupMode3                 69      // 4 Bits, Bit 7-4
+#define     FCB_CHFormatFillupMode3Mask 0xF0
+#define     FCB_CHFormatFillupMode3Shift 4
+#define FCB_CHFormatFillupAfterComma3           69      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatFillupAfterComma3Mask 0x0F
+#define     FCB_CHFormatFillupAfterComma3Shift 0
+#define FCB_CHFCBFormatRoundType3               70      // 4 Bits, Bit 7-4
+#define     FCB_CHFCBFormatRoundType3Mask 0xF0
+#define     FCB_CHFCBFormatRoundType3Shift 4
+#define FCB_CHFormatFillupLength3               70      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatFillupLength3Mask 0x0F
+#define     FCB_CHFormatFillupLength3Shift 0
+#define FCB_CHFormatBit3                        68      // 8 Bits, Bit 7-0
+#define FCB_CHFormatIn4                         71      // 8 Bits, Bit 7-0
+#define FCB_CHFormatRoundFloat4                 72      // 2 Bits, Bit 7-6
+#define     FCB_CHFormatRoundFloat4Mask 0xC0
+#define     FCB_CHFormatRoundFloat4Shift 6
+#define FCB_CHFormatRound4                      72      // 2 Bits, Bit 7-6
+#define     FCB_CHFormatRound4Mask 0xC0
+#define     FCB_CHFormatRound4Shift 6
+#define FCB_CHFCBFormatRound5_4                 72      // 1 Bit, Bit 5
+#define     FCB_CHFCBFormatRound5_4Mask 0x20
+#define     FCB_CHFCBFormatRound5_4Shift 5
+#define FCB_CHFormatDecimalPlaces4              72      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatDecimalPlaces4Mask 0x0F
+#define     FCB_CHFormatDecimalPlaces4Shift 0
+#define FCB_CHFormatSignificant4                72      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatSignificant4Mask 0x0F
+#define     FCB_CHFormatSignificant4Shift 0
+#define FCB_CHFormatFillupPrecomma4             73      // 4 Bits, Bit 7-4
+#define     FCB_CHFormatFillupPrecomma4Mask 0xF0
+#define     FCB_CHFormatFillupPrecomma4Shift 4
+#define FCB_CHFormatFillupMode4                 73      // 4 Bits, Bit 7-4
+#define     FCB_CHFormatFillupMode4Mask 0xF0
+#define     FCB_CHFormatFillupMode4Shift 4
+#define FCB_CHFormatFillupAfterComma4           73      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatFillupAfterComma4Mask 0x0F
+#define     FCB_CHFormatFillupAfterComma4Shift 0
+#define FCB_CHFCBFormatRoundType4               74      // 4 Bits, Bit 7-4
+#define     FCB_CHFCBFormatRoundType4Mask 0xF0
+#define     FCB_CHFCBFormatRoundType4Shift 4
+#define FCB_CHFormatFillupLength4               74      // 4 Bits, Bit 3-0
+#define     FCB_CHFormatFillupLength4Mask 0x0F
+#define     FCB_CHFormatFillupLength4Shift 0
+#define FCB_CHFormatBit4                        72      // 8 Bits, Bit 7-0
 
 // Type
 #define ParamFCB_CHChannelType                       (knx.paramByte(FCB_ParamCalcIndex(FCB_CHChannelType)))
@@ -6273,6 +3509,8 @@
 #define ParamFCB_CHLogicKo8D                         ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo8D)) & FCB_CHLogicKo8DMask) >> FCB_CHLogicKo8DShift)
 // Invertiert
 #define ParamFCB_CHLogicOutInv                       ((bool)(knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicOutInv)) & FCB_CHLogicOutInvMask))
+// Sendeverhalten
+#define ParamFCB_CHLogicBehavOut                     ((bool)(knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicBehavOut)) & FCB_CHLogicBehavOutMask))
 // Initialisierung
 #define ParamFCB_CHLogicBehavKo0                     ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicBehavKo0)) & FCB_CHLogicBehavKo0Mask) >> FCB_CHLogicBehavKo0Shift)
 // Initialisierung
@@ -6291,8 +3529,48 @@
 #define ParamFCB_CHLogicBehavKo7                     (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicBehavKo7)) & FCB_CHLogicBehavKo7Mask)
 // Initialisierung
 #define ParamFCB_CHLogicBehavKo8                     ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicBehavKo8)) & FCB_CHLogicBehavKo8Mask) >> FCB_CHLogicBehavKo8Shift)
-// Sendeverhalten
-#define ParamFCB_CHLogicBehavOut                     ((bool)(knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicBehavOut)) & FCB_CHLogicBehavOutMask))
+// Prior-Wahrscheinlichkeit
+#define ParamFCB_CHBayesianPrior                     (knx.paramByte(FCB_ParamCalcIndex(FCB_CHBayesianPrior)))
+// Schwellwert für binären Ausgang
+#define ParamFCB_CHBayesianThreshold                 (knx.paramByte(FCB_ParamCalcIndex(FCB_CHBayesianThreshold)))
+// Wahrscheinlichkeits-Ausgang aktivieren
+#define ParamFCB_CHBayesianEnableProbOutput          ((bool)(knx.paramByte(FCB_ParamCalcIndex(FCB_CHBayesianEnableProbOutput)) & FCB_CHBayesianEnableProbOutputMask))
+// P(A|E_1)
+#define ParamFCB_CHLogicKo0BayesProbTrue             (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo0BayesProbTrue)))
+// P(A|!E_1)
+#define ParamFCB_CHLogicKo0BayesProbFalse            (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo0BayesProbFalse)))
+// P(A|E_2)
+#define ParamFCB_CHLogicKo1BayesProbTrue             (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo1BayesProbTrue)))
+// P(A|!E_2)
+#define ParamFCB_CHLogicKo1BayesProbFalse            (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo1BayesProbFalse)))
+// P(A|E_3)
+#define ParamFCB_CHLogicKo2BayesProbTrue             (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo2BayesProbTrue)))
+// P(A|!E_3)
+#define ParamFCB_CHLogicKo2BayesProbFalse            (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo2BayesProbFalse)))
+// P(A|E_4)
+#define ParamFCB_CHLogicKo3BayesProbTrue             (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo3BayesProbTrue)))
+// P(A|!E_4)
+#define ParamFCB_CHLogicKo3BayesProbFalse            (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo3BayesProbFalse)))
+// P(A|E_5)
+#define ParamFCB_CHLogicKo4BayesProbTrue             (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo4BayesProbTrue)))
+// P(A|!E_5)
+#define ParamFCB_CHLogicKo4BayesProbFalse            (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo4BayesProbFalse)))
+// P(A|E_6)
+#define ParamFCB_CHLogicKo5BayesProbTrue             (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo5BayesProbTrue)))
+// P(A|!E_6)
+#define ParamFCB_CHLogicKo5BayesProbFalse            (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo5BayesProbFalse)))
+// P(A|E_7)
+#define ParamFCB_CHLogicKo6BayesProbTrue             (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo6BayesProbTrue)))
+// P(A|!E_7)
+#define ParamFCB_CHLogicKo6BayesProbFalse            (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo6BayesProbFalse)))
+// P(A|E_8)
+#define ParamFCB_CHLogicKo7BayesProbTrue             (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo7BayesProbTrue)))
+// P(A|!E_8)
+#define ParamFCB_CHLogicKo7BayesProbFalse            (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo7BayesProbFalse)))
+// P(A|E_9)
+#define ParamFCB_CHLogicKo8BayesProbTrue             (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo8BayesProbTrue)))
+// P(A|!E_9)
+#define ParamFCB_CHLogicKo8BayesProbFalse            (knx.paramByte(FCB_ParamCalcIndex(FCB_CHLogicKo8BayesProbFalse)))
 // Eingang 1
 #define ParamFCB_CHPrioKo0D                          ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHPrioKo0D)) & FCB_CHPrioKo0DMask) >> FCB_CHPrioKo0DShift)
 // Eingang 2
@@ -6457,20 +3735,35 @@
 #define ParamFCB_CHCountDownTrigger                  (knx.paramByte(FCB_ParamCalcIndex(FCB_CHCountDownTrigger)) & FCB_CHCountDownTriggerMask)
 // Standard
 #define ParamFCB_CHCountDownTemplate                 (knx.paramData(FCB_ParamCalcIndex(FCB_CHCountDownTemplate)))
+#define ParamFCB_CHCountDownTemplateStr              (knx.paramString(FCB_ParamCalcIndex(FCB_CHCountDownTemplate), FCB_CHCountDownTemplateLength))
 // kleiner eine Stunde
 #define ParamFCB_CHCountDownTemplate1h               (knx.paramData(FCB_ParamCalcIndex(FCB_CHCountDownTemplate1h)))
+#define ParamFCB_CHCountDownTemplate1hStr            (knx.paramString(FCB_ParamCalcIndex(FCB_CHCountDownTemplate1h), FCB_CHCountDownTemplate1hLength))
 // kleiner eine Minute
 #define ParamFCB_CHCountDownTemplate1m               (knx.paramData(FCB_ParamCalcIndex(FCB_CHCountDownTemplate1m)))
+#define ParamFCB_CHCountDownTemplate1mStr            (knx.paramString(FCB_ParamCalcIndex(FCB_CHCountDownTemplate1m), FCB_CHCountDownTemplate1mLength))
 // Ende
 #define ParamFCB_CHCountDownTemplateEnd              (knx.paramData(FCB_ParamCalcIndex(FCB_CHCountDownTemplateEnd)))
+#define ParamFCB_CHCountDownTemplateEndStr           (knx.paramString(FCB_ParamCalcIndex(FCB_CHCountDownTemplateEnd), FCB_CHCountDownTemplateEndLength))
 // Pause
 #define ParamFCB_CHCountDownTextPause                (knx.paramData(FCB_ParamCalcIndex(FCB_CHCountDownTextPause)))
+#define ParamFCB_CHCountDownTextPauseStr             (knx.paramString(FCB_ParamCalcIndex(FCB_CHCountDownTextPause), FCB_CHCountDownTextPauseLength))
 // Läuft
 #define ParamFCB_CHCountDownTextRun                  (knx.paramData(FCB_ParamCalcIndex(FCB_CHCountDownTextRun)))
+#define ParamFCB_CHCountDownTextRunStr               (knx.paramString(FCB_ParamCalcIndex(FCB_CHCountDownTextRun), FCB_CHCountDownTextRunLength))
 // Zähler
 #define ParamFCB_CHCountDownCounterKo                ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHCountDownCounterKo)) & FCB_CHCountDownCounterKoMask) >> FCB_CHCountDownCounterKoShift)
 // Text
 #define ParamFCB_CHCountDownTextKo                   ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHCountDownTextKo)) & FCB_CHCountDownTextKoMask) >> FCB_CHCountDownTextKoShift)
+// Stopp
+#define ParamFCB_CHCountDownTemplateStopp            (knx.paramData(FCB_ParamCalcIndex(FCB_CHCountDownTemplateStopp)))
+#define ParamFCB_CHCountDownTemplateStoppStr         (knx.paramString(FCB_ParamCalcIndex(FCB_CHCountDownTemplateStopp), FCB_CHCountDownTemplateStoppLength))
+// Maximalzeit Einheit
+#define ParamFCB_CHCountDownMaxDelayBase             ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHCountDownMaxDelayBase)) & FCB_CHCountDownMaxDelayBaseMask) >> FCB_CHCountDownMaxDelayBaseShift)
+// Maximalzeit
+#define ParamFCB_CHCountDownMaxDelayTime             (knx.paramWord(FCB_ParamCalcIndex(FCB_CHCountDownMaxDelayTime)) & FCB_CHCountDownMaxDelayTimeMask)
+// Maximalzeit (in Millisekunden)
+#define ParamFCB_CHCountDownMaxDelayTimeMS           (paramDelay(knx.paramWord(FCB_ParamCalcIndex(FCB_CHCountDownMaxDelayTime))))
 // Werttype
 #define ParamFCB_CHMonitoringValueType               (knx.paramByte(FCB_ParamCalcIndex(FCB_CHMonitoringValueType)))
 // Zeitüberwachung aktiv
@@ -6483,6 +3776,8 @@
 #define ParamFCB_CHMonitoringWDTTimeoutDelayTimeMS   (paramDelay(knx.paramWord(FCB_ParamCalcIndex(FCB_CHMonitoringWDTTimeoutDelayTime))))
 // Verhalten bei Zeitüberschreitung
 #define ParamFCB_CHMonitoringWDBehavior              ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHMonitoringWDBehavior)) & FCB_CHMonitoringWDBehaviorMask) >> FCB_CHMonitoringWDBehaviorShift)
+// Verhalten beim Start
+#define ParamFCB_CHMonitoringStart                   ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHMonitoringStart)) & FCB_CHMonitoringStartMask) >> FCB_CHMonitoringStartShift)
 // Ersatzwert
 #define ParamFCB_CHMonitoringWDDpt1                  (knx.paramByte(FCB_ParamCalcIndex(FCB_CHMonitoringWDDpt1)))
 // Ersatzwert
@@ -6505,6 +3800,7 @@
 #define ParamFCB_CHMonitoringWDDpt14                 (knx.paramFloat(FCB_ParamCalcIndex(FCB_CHMonitoringWDDpt14), Float_Enc_IEEE754Single))
 // Ersatzwert
 #define ParamFCB_CHMonitoringWDDpt16                 (knx.paramData(FCB_ParamCalcIndex(FCB_CHMonitoringWDDpt16)))
+#define ParamFCB_CHMonitoringWDDpt16Str              (knx.paramString(FCB_ParamCalcIndex(FCB_CHMonitoringWDDpt16), FCB_CHMonitoringWDDpt16Length))
 // Verhalten bei Wertunterschreitung
 #define ParamFCB_CHMonitoringMin                     ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHMonitoringMin)) & FCB_CHMonitoringMinMask) >> FCB_CHMonitoringMinShift)
 // Minimaler zulässiger Wert
@@ -6589,6 +3885,114 @@
 #define ParamFCB_CHBlinkerCount                      (knx.paramByte(FCB_ParamCalcIndex(FCB_CHBlinkerCount)))
 // Objekt zum Starten mit Anzahl
 #define ParamFCB_CHBlinkerStartAnzahl                ((bool)(knx.paramByte(FCB_ParamCalcIndex(FCB_CHBlinkerStartAnzahl)) & FCB_CHBlinkerStartAnzahlMask))
+// Format
+#define ParamFCB_CHFormatString                      (knx.paramData(FCB_ParamCalcIndex(FCB_CHFormatString)))
+#define ParamFCB_CHFormatStringStr                   (knx.paramString(FCB_ParamCalcIndex(FCB_CHFormatString), FCB_CHFormatStringLength))
+// Textbaustein Aus
+#define ParamFCB_CHFormatOff                         (knx.paramData(FCB_ParamCalcIndex(FCB_CHFormatOff)))
+#define ParamFCB_CHFormatOffStr                      (knx.paramString(FCB_ParamCalcIndex(FCB_CHFormatOff), FCB_CHFormatOffLength))
+// Textbaustein Ein
+#define ParamFCB_CHFormatOn                          (knx.paramData(FCB_ParamCalcIndex(FCB_CHFormatOn)))
+#define ParamFCB_CHFormatOnStr                       (knx.paramString(FCB_ParamCalcIndex(FCB_CHFormatOn), FCB_CHFormatOnLength))
+// Tausendertrennzeichen
+#define ParamFCB_CHFormatThousand                    (knx.paramData(FCB_ParamCalcIndex(FCB_CHFormatThousand)))
+#define ParamFCB_CHFormatThousandStr                 (knx.paramString(FCB_ParamCalcIndex(FCB_CHFormatThousand), FCB_CHFormatThousandLength))
+// Datentype
+#define ParamFCB_CHFormatIn1                         (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatIn1)))
+// Runden
+#define ParamFCB_CHFormatRoundFloat1                 ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatRoundFloat1)) & FCB_CHFormatRoundFloat1Mask) >> FCB_CHFormatRoundFloat1Shift)
+// Runden
+#define ParamFCB_CHFormatRound1                      ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatRound1)) & FCB_CHFormatRound1Mask) >> FCB_CHFormatRound1Shift)
+// Auf 5 Runden
+#define ParamFCB_CHFCBFormatRound5_1                 ((bool)(knx.paramByte(FCB_ParamCalcIndex(FCB_CHFCBFormatRound5_1)) & FCB_CHFCBFormatRound5_1Mask))
+// Stellen
+#define ParamFCB_CHFormatDecimalPlaces1              (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatDecimalPlaces1)) & FCB_CHFormatDecimalPlaces1Mask)
+// Stellenanzahl
+#define ParamFCB_CHFormatSignificant1                (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatSignificant1)) & FCB_CHFormatSignificant1Mask)
+// Auffüllen
+#define ParamFCB_CHFormatFillupPrecomma1             ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupPrecomma1)) & FCB_CHFormatFillupPrecomma1Mask) >> FCB_CHFormatFillupPrecomma1Shift)
+// Auffüllen
+#define ParamFCB_CHFormatFillupMode1                 ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupMode1)) & FCB_CHFormatFillupMode1Mask) >> FCB_CHFormatFillupMode1Shift)
+// Auffüllen nach Komma
+#define ParamFCB_CHFormatFillupAfterComma1           (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupAfterComma1)) & FCB_CHFormatFillupAfterComma1Mask)
+// Rundungsart
+#define ParamFCB_CHFCBFormatRoundType1               ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFCBFormatRoundType1)) & FCB_CHFCBFormatRoundType1Mask) >> FCB_CHFCBFormatRoundType1Shift)
+// Stellen
+#define ParamFCB_CHFormatFillupLength1               (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupLength1)) & FCB_CHFormatFillupLength1Mask)
+// Anzeige als
+#define ParamFCB_CHFormatBit1                        (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatBit1)))
+// Datentype
+#define ParamFCB_CHFormatIn2                         (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatIn2)))
+// Runden
+#define ParamFCB_CHFormatRoundFloat2                 ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatRoundFloat2)) & FCB_CHFormatRoundFloat2Mask) >> FCB_CHFormatRoundFloat2Shift)
+// Runden
+#define ParamFCB_CHFormatRound2                      ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatRound2)) & FCB_CHFormatRound2Mask) >> FCB_CHFormatRound2Shift)
+// Auf 5 Runden
+#define ParamFCB_CHFCBFormatRound5_2                 ((bool)(knx.paramByte(FCB_ParamCalcIndex(FCB_CHFCBFormatRound5_2)) & FCB_CHFCBFormatRound5_2Mask))
+// Stellen
+#define ParamFCB_CHFormatDecimalPlaces2              (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatDecimalPlaces2)) & FCB_CHFormatDecimalPlaces2Mask)
+// Stellenanzahl
+#define ParamFCB_CHFormatSignificant2                (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatSignificant2)) & FCB_CHFormatSignificant2Mask)
+// Auffüllen
+#define ParamFCB_CHFormatFillupPrecomma2             ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupPrecomma2)) & FCB_CHFormatFillupPrecomma2Mask) >> FCB_CHFormatFillupPrecomma2Shift)
+// Auffüllen
+#define ParamFCB_CHFormatFillupMode2                 ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupMode2)) & FCB_CHFormatFillupMode2Mask) >> FCB_CHFormatFillupMode2Shift)
+// Auffüllen nach Komma
+#define ParamFCB_CHFormatFillupAfterComma2           (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupAfterComma2)) & FCB_CHFormatFillupAfterComma2Mask)
+// Rundungsart
+#define ParamFCB_CHFCBFormatRoundType2               ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFCBFormatRoundType2)) & FCB_CHFCBFormatRoundType2Mask) >> FCB_CHFCBFormatRoundType2Shift)
+// Stellen
+#define ParamFCB_CHFormatFillupLength2               (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupLength2)) & FCB_CHFormatFillupLength2Mask)
+// Anzeige als
+#define ParamFCB_CHFormatBit2                        (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatBit2)))
+// Datentype
+#define ParamFCB_CHFormatIn3                         (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatIn3)))
+// Runden
+#define ParamFCB_CHFormatRoundFloat3                 ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatRoundFloat3)) & FCB_CHFormatRoundFloat3Mask) >> FCB_CHFormatRoundFloat3Shift)
+// Runden
+#define ParamFCB_CHFormatRound3                      ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatRound3)) & FCB_CHFormatRound3Mask) >> FCB_CHFormatRound3Shift)
+// Auf 5 Runden
+#define ParamFCB_CHFCBFormatRound5_3                 ((bool)(knx.paramByte(FCB_ParamCalcIndex(FCB_CHFCBFormatRound5_3)) & FCB_CHFCBFormatRound5_3Mask))
+// Stellen
+#define ParamFCB_CHFormatDecimalPlaces3              (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatDecimalPlaces3)) & FCB_CHFormatDecimalPlaces3Mask)
+// Stellenanzahl
+#define ParamFCB_CHFormatSignificant3                (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatSignificant3)) & FCB_CHFormatSignificant3Mask)
+// Auffüllen
+#define ParamFCB_CHFormatFillupPrecomma3             ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupPrecomma3)) & FCB_CHFormatFillupPrecomma3Mask) >> FCB_CHFormatFillupPrecomma3Shift)
+// Auffüllen
+#define ParamFCB_CHFormatFillupMode3                 ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupMode3)) & FCB_CHFormatFillupMode3Mask) >> FCB_CHFormatFillupMode3Shift)
+// Auffüllen nach Komma
+#define ParamFCB_CHFormatFillupAfterComma3           (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupAfterComma3)) & FCB_CHFormatFillupAfterComma3Mask)
+// Rundungsart
+#define ParamFCB_CHFCBFormatRoundType3               ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFCBFormatRoundType3)) & FCB_CHFCBFormatRoundType3Mask) >> FCB_CHFCBFormatRoundType3Shift)
+// Stellen
+#define ParamFCB_CHFormatFillupLength3               (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupLength3)) & FCB_CHFormatFillupLength3Mask)
+// Anzeige als
+#define ParamFCB_CHFormatBit3                        (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatBit3)))
+// Datentype
+#define ParamFCB_CHFormatIn4                         (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatIn4)))
+// Runden
+#define ParamFCB_CHFormatRoundFloat4                 ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatRoundFloat4)) & FCB_CHFormatRoundFloat4Mask) >> FCB_CHFormatRoundFloat4Shift)
+// Runden
+#define ParamFCB_CHFormatRound4                      ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatRound4)) & FCB_CHFormatRound4Mask) >> FCB_CHFormatRound4Shift)
+// Auf 5 Runden
+#define ParamFCB_CHFCBFormatRound5_4                 ((bool)(knx.paramByte(FCB_ParamCalcIndex(FCB_CHFCBFormatRound5_4)) & FCB_CHFCBFormatRound5_4Mask))
+// Stellen
+#define ParamFCB_CHFormatDecimalPlaces4              (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatDecimalPlaces4)) & FCB_CHFormatDecimalPlaces4Mask)
+// Stellenanzahl
+#define ParamFCB_CHFormatSignificant4                (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatSignificant4)) & FCB_CHFormatSignificant4Mask)
+// Auffüllen
+#define ParamFCB_CHFormatFillupPrecomma4             ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupPrecomma4)) & FCB_CHFormatFillupPrecomma4Mask) >> FCB_CHFormatFillupPrecomma4Shift)
+// Auffüllen
+#define ParamFCB_CHFormatFillupMode4                 ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupMode4)) & FCB_CHFormatFillupMode4Mask) >> FCB_CHFormatFillupMode4Shift)
+// Auffüllen nach Komma
+#define ParamFCB_CHFormatFillupAfterComma4           (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupAfterComma4)) & FCB_CHFormatFillupAfterComma4Mask)
+// Rundungsart
+#define ParamFCB_CHFCBFormatRoundType4               ((knx.paramByte(FCB_ParamCalcIndex(FCB_CHFCBFormatRoundType4)) & FCB_CHFCBFormatRoundType4Mask) >> FCB_CHFCBFormatRoundType4Shift)
+// Stellen
+#define ParamFCB_CHFormatFillupLength4               (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatFillupLength4)) & FCB_CHFormatFillupLength4Mask)
+// Anzeige als
+#define ParamFCB_CHFormatBit4                        (knx.paramByte(FCB_ParamCalcIndex(FCB_CHFormatBit4)))
 
 // deprecated
 #define FCB_KoOffset 850
@@ -6634,15 +4038,197 @@
 #define KoFCB_CHKO9                               (knx.getGroupObject(FCB_KoCalcNumber(FCB_KoCHKO9)))
 
 
+// enumeration types
+enum class PT_Logic
+{
+    AUS = 0,
+    UND = 1,
+    ODER = 2,
+    EXOR = 3,
+    TOR = 4,
+    SCHALTER = 6,
+    ZEITSCHALTUHR = 5
+};
 
-// Header generation for Module 'BASE_KommentarModule'
+enum class PT_Calculate
+{
+    Invalid = 0,
+    Valid = 1
+};
 
-#define BASE_KommentarModuleCount 0
-#define BASE_KommentarModuleModuleParamSize 0
-#define BASE_KommentarModuleSubmodulesParamSize 0
-#define BASE_KommentarModuleParamSize 0
-#define BASE_KommentarModuleParamOffset 6396
-#define BASE_KommentarModuleCalcIndex(index, m1) (index + BASE_KommentarModuleParamOffset + _channelIndex * BASE_KommentarModuleCount * BASE_KommentarModuleParamSize + m1 * BASE_KommentarModuleParamSize)
+enum class PT_GateTrigger
+{
+    None = 0,
+    Off = 1,
+    On = 2,
+    Input = 3
+};
+
+enum class PT_LockTrigger
+{
+    None = 0,
+    Off = 1,
+    On = 2,
+    Value = 3
+};
+
+enum class PT_LockResetQueue
+{
+    None = 0,
+    ResetAfterLock = 1,
+    ResetAfterUnlock = 2
+};
+
+enum class PT_InputEnable
+{
+    Inactive = 0,
+    ActiveNormal = 1,
+    ActiveInverted = 2
+};
+
+enum class PT_InputConv
+{
+    Wertintervall = 0,
+    Differenzintervall = 1,
+    Hysterese = 2,
+    Differenzhysterese = 3,
+    Einzelwerte = 4,
+    Konstante = 5,
+    Eingangswert = 6,
+    Trigger = 7
+};
+
+enum class PT_LogicDpt
+{
+    DPT_1 = 0,
+    DPT_2 = 1,
+    DPT_3 = 17,
+    DPT_5 = 2,
+    DPT_5001 = 3,
+    DPT_6 = 4,
+    DPT_7 = 5,
+    DPT_8 = 6,
+    DPT_9 = 7,
+    DPT_12 = 13,
+    DPT_13 = 14,
+    DPT_14 = 15,
+    DPT_16 = 8,
+    DPT_17 = 9,
+    DPT_232 = 10
+};
+
+enum class PT_InputDefault
+{
+    None = 0,
+    Bus = 1,
+    Off = 2,
+    On = 3
+};
+
+enum class PT_OnOffRepeat
+{
+    Verzoegerung_bleibt_bestehen = 0,
+    Verzoegerung_wird_verlaengert = 1,
+    Sofort_schalten_ohne_Verzoegerung = 2
+};
+
+enum class PT_OnOffReset
+{
+    Verzoegerung_bleibt_bestehen = 0,
+    Verzoegerung_beenden_ohne_zu_schalten = 1
+};
+
+enum class PT_OutputFilter
+{
+    Alle_Wiederholungen_durchlassen = 0,
+    Nur_EIN_Wiederholungen_durchlassen = 1,
+    Nur_AUS_Wiederholungen_durchlassen = 2,
+    Keine_Wiederholungen_durchlassen = 3
+};
+
+enum class PT_SendOnChange
+{
+    Alle_Werte_senden = 0,
+    Nur_geaenderte_Werte_senden = 1
+};
+
+enum class PT_OutputSend
+{
+    None = 0,
+    Constant = 1,
+    ValueInput1 = 2,
+    ValueInput2 = 3,
+    OtherKo = 9,
+    Function = 8,
+    ReadRequest = 4,
+    RestartDevice = 5,
+    StatusLed = 7
+};
+
+enum class PT_YearDay
+{
+    Tagesschaltuhr = 0,
+    Jahresschaltuhr = 1,
+    Tagesschaltuhr_verbunden = 2,
+    Jahresschaltuhr_verbunden = 3
+};
+
+enum class PT_Holiday
+{
+    Feiertage_nicht_beachten = 0,
+    An_Feiertagen_nicht_schalten = 1,
+    Nur_an_Feiertagen_schalten = 2,
+    Feiertage_wie_Sonntage_behandeln = 3
+};
+
+enum class PT_Vacation
+{
+    Urlaub_nicht_beachten = 0,
+    Bei_Urlaub_nicht_schalten = 1,
+    Nur_bei_Urlaub_schalten = 2,
+    Urlaub_wie_Sonntag_behandeln = 3
+};
+
+enum class PT_DuskDawn
+{
+    Inactive = 0,
+    PointInTime = 1,
+    Sunrise_Plus = 4,
+    Sunrise_Minus = 5,
+    Sunrise_Earliest = 6,
+    Sunrise_Latest = 7,
+    Sunrise_DegreeUp = 12,
+    Sunrise_DegreeDown = 14,
+    Sunset_Plus = 8,
+    Sunset_Minus = 9,
+    Sunset_Earliest = 10,
+    Sunset_Latest = 11,
+    Sunset_DegreeUp = 13,
+    Sunset_DegreeDown = 15
+};
+
+enum class PT_KORelInput
+{
+    None = 0,
+    Absolute = 1,
+    Relative = 2,
+    Bitmask = 3
+};
+
+enum class PT_StatusLedEffect
+{
+    Aus = 0,
+    Ein = 1,
+    Blinken = 2,
+    Pulsieren = 3,
+    Aufblitzen = 4
+};
+
+enum class PT_InternalInputType
+{
+    Anderen_Logikkanal = 0,
+    Statuskanal = 1
+};
 
 
 

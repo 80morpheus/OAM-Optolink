@@ -29,19 +29,6 @@
             "dependsOn": ["Gen. Dependencies.txt"]
         },
         {
-            "label": "Build JLINK",
-            "type": "shell",
-            "command": "lib/OGM-Common/scripts/build/OpenKNX-Build.ps1",
-            "args": [
-                "develop_UP1_JLINK",
-                "upload"
-            ],
-            "group": "build",
-            "problemMatcher": [],
-            "dependsOrder": "sequence",
-            "dependsOn": ["Gen. Dependencies.txt"]
-        },
-        {
             "label": "OpenKNXproducer Dev",
             "type": "shell",
             "command": "${env:USERPROFILE}/bin/OpenKNXproducer.exe",
@@ -50,7 +37,7 @@
                 "--Debug",
                 "-h",
                 "include/knxprod.h",
-                "src/LedDimmerAB.xml"
+                "src/Optolink.xml"
             ],
             "problemMatcher": [],
             "group": "test",
@@ -66,7 +53,7 @@
                 "--Debug",
                 "-h",
                 "include/knxprod.h",
-                "src/LedDimmerAB-Release.xml"
+                "src/Optolink-Release.xml"
             ],
             "problemMatcher": [],
             "group": "test",
