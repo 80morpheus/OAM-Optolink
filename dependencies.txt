@@ -4,5 +4,5 @@ eca6977 v1 lib/OFM-ConfigTransfer https://github.com/OpenKNX/OFM-ConfigTransfer.
 178f186 v1 lib/OFM-FileTransferModule https://github.com/OpenKNX/OFM-FileTransferModule.git
 99e76b7 v1dev lib/OFM-FunctionBlocks https://github.com/OpenKNX/OFM-FunctionBlocks
 cd1b5cc v1 lib/OFM-LogicModule https://github.com/OpenKNX/OFM-LogicModule.git
-36a8e78 main lib/OFM-Optolink https://github.com/80morpheus/OFM-Optolink.git
+906a92b main lib/OFM-Optolink https://github.com/80morpheus/OFM-Optolink.git
 f099eb9 v1dev lib/OGM-Common https://github.com/OpenKNX/OGM-Common

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-model href="../../Organization/knxprod-support/knx_project_20/knx-editor.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<KNX xmlns="http://knx.org/xml/project/20" xmlns:op="http://github.com/OpenKNX/OpenKNXproducer">
+
+  <op:config href="Optolink.conf.xml" />
+  
+  
+  <op:ETS
+    OpenKnxId="0xA6"
+    ApplicationNumber="0x07"
+    ApplicationVersion="%LED_ApplicationVersion%"
+    ReplacesVersions="%LED_ReplacesVersions%"
+    ApplicationRevision="0"
+    ProductName="Optolink"
+    BusCurrent="10"
+    OrderNumber="OpenKnxOptolink"
+  />
+
+  <op:define prefix="OPTO" ModuleType="99"
+    noConfigTransfer="true"
+    share="Optolink.share.xml" />
+
+  <op:define prefix="BASE" ModuleType="10"
+    share="../lib/OGM-Common/src/Common.share.xml">
+    <op:verify File="../lib/OGM-Common/library.json" ModuleVersion="%BASE_VerifyVersion%" />
+  </op:define>
+
+  <op:define prefix="UCT"
+    share="../../OFM-ConfigTransfer/src/ConfigTransfer.share.xml"
+    noConfigTransfer="true"
+    ModuleType="99">
+    <op:verify File="../../OFM-ConfigTransfer/library.json" ModuleVersion="%UCT_VerifyVersion%" />
+  </op:define>
+
+  <op:define prefix="OPTO" 
+    share="../lib/OFM-Optolink/src/OptolinkModule.share.xml"
+    template="../lib/OFM-Optolink/src/OptolinkModule.templ.xml"
+    ModuleType="20"
+    KoSingleOffset="20"
+    NumChannels="16">
+    <op:verify File="../lib/OFM-Optolink/library.json" ModuleVersion="%OPTO_VerifyVersion%" />
+  </op:define>
+
+
+
+
+
+  <op:define prefix="LOG"
+    ModuleType="10"
+    share="../lib/OFM-LogicModule/src/Logikmodul.share.xml"
+    template="../lib/OFM-LogicModule/src/Logikmodul.templ.xml"
+    NumChannels="99"
+    KoOffset="550">
+    <op:verify File="../lib/OFM-LogicModule/library.json" ModuleVersion="%LOG_VerifyVersion%" /> 
+  </op:define> <!-- 3 KOs/Ch = 297 -->
+
+  <op:define prefix="FCB"
+    ModuleType="70"
+    share="../lib/OFM-FunctionBlocks/src/FunctionBlocks.share.xml"
+    template="../lib/OFM-FunctionBlocks/src/FunctionBlocks.templ.xml"
+    NumChannels="10"
+    KoOffset="850">
+    <op:verify File="../lib/OFM-FunctionBlocks/library.json" ModuleVersion="%FCB_VerifyVersion%" /> 
+  </op:define> <!-- 10 KOs/Ch = 100 -->
+
+<generate>
+  <Dynamic>
+  <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="BASE" />
+  <op:include href="../lib/OFM-ConfigTransfer/src/ConfigTransfer.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="UCT" />
+  <op:include href="../lib/OFM-Optolink/src/Optolink.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="OPTO" />
+  <op:include href="../lib/OFM-LogicModule/src/Logikmodul.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="LOG" />
+  <op:include href="../lib/OFM-FunctionBlocks/src/FunctionBlocks.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="FCB" />
+  </Dynamic>
+</generate>
+</KNX>

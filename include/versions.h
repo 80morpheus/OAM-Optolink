@@ -1,6 +1,6 @@
 #pragma once
 
-#define MAIN_Version "585cd84"
+#define MAIN_Version "1796a9d"
 #define KNX_Version "2.4.0+8e4c5bc"
 #define MODULE_Common_Version "1.9.1+f099eb9"
 #define MODULE_Common_Version_Major 1
