@@ -19,7 +19,7 @@
 #define MAIN_ApplicationNumber 7
 #define MAIN_ApplicationVersion 1
 #define MAIN_ApplicationEncoding iso-8859-15
-#define MAIN_ParameterSize 3958
+#define MAIN_ParameterSize 3679
 #define MAIN_MaxKoNumber 859
 #define MAIN_OrderNumber "OpenKnxOptolink"
 #define BASE_ModuleVersion 25
@@ -204,204 +204,222 @@
 
 
 
-#define OPTO_OPTO_200_Par_CH1_active_WWOben      116      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_WWObenMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_WWObenShift 7
-#define OPTO_OPTO_200_Par_CH1_active_WWUnten     117      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_WWUntenMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_WWUntenShift 7
-#define OPTO_OPTO_200_Par_CH1_active_WWSoll      118      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_WWSollMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_WWSollShift 7
-#define OPTO_OPTO_200_Par_CH1_active_AussenTemp  119      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_AussenTempMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_AussenTempShift 7
-#define OPTO_OPTO_200_Par_CH1_active_FaktorEnergie 120      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_FaktorEnergieMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_FaktorEnergieShift 7
-#define OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizung 121      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizungMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizungShift 7
-#define OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasser 122      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasserMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasserShift 7
-#define OPTO_OPTO_200_Par_CH1_active_EnergieHeizung 123      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_EnergieHeizungMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_EnergieHeizungShift 7
-#define OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasser 124      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasserMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasserShift 7
-#define OPTO_OPTO_200_Par_CH1_active_JAZges      125      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_JAZgesMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_JAZgesShift 7
-#define OPTO_OPTO_200_Par_CH1_active_JAZhe       126      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_JAZheMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_JAZheShift 7
-#define OPTO_OPTO_200_Par_CH1_active_JAZww       127      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_JAZwwMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_JAZwwShift 7
-#define OPTO_OPTO_200_Par_CH1_active_VerdichterStatus 128      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_VerdichterStatusMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_VerdichterStatusShift 7
-#define OPTO_OPTO_200_Par_CH1_active_VerdichterProz 129      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_VerdichterProzMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_VerdichterProzShift 7
-#define OPTO_OPTO_200_Par_CH1_active_KaelteUmkehr 130      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_KaelteUmkehrMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_KaelteUmkehrShift 7
-#define OPTO_OPTO_200_Par_CH1_active_ECV         131      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_ECVMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_ECVShift 7
-#define OPTO_OPTO_200_Par_CH1_active_PrimVL      132      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_PrimVLMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_PrimVLShift 7
-#define OPTO_OPTO_200_Par_CH1_active_PrimRL      133      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_PrimRLMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_PrimRLShift 7
-#define OPTO_OPTO_200_Par_CH1_active_LüfterSt    134      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_LüfterStMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_LüfterStShift 7
-#define OPTO_OPTO_200_Par_CH1_active_LüfterProzatus 135      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_LüfterProzatusMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_LüfterProzatusShift 7
-#define OPTO_OPTO_200_Par_CH1_active_Sauggas     136      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_SauggasMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_SauggasShift 7
-#define OPTO_OPTO_200_Par_CH1_active_Heissgas    137      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HeissgasMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HeissgasShift 7
-#define OPTO_OPTO_200_Par_CH1_active_SekPumpeStatus 138      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_SekPumpeStatusMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_SekPumpeStatusShift 7
-#define OPTO_OPTO_200_Par_CH1_active_SekPumpeProz 139      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_SekPumpeProzMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_SekPumpeProzShift 7
-#define OPTO_OPTO_200_Par_CH1_active_SekVorlauf  140      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_SekVorlaufMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_SekVorlaufShift 7
-#define OPTO_OPTO_200_Par_CH1_active_SekRuecklauf 141      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_SekRuecklaufMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_SekRuecklaufShift 7
-#define OPTO_OPTO_200_Par_CH1_active_HeizSpeicher 142      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HeizSpeicherMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HeizSpeicherShift 7
-#define OPTO_OPTO_200_Par_CH1_active_HK2VL       143      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HK2VLMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HK2VLShift 7
-#define OPTO_OPTO_200_Par_CH1_active_HK2niveau   144      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HK2niveauMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HK2niveauShift 7
-#define OPTO_OPTO_200_Par_CH1_active_HK2level    145      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HK2levelMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HK2levelShift 7
-#define OPTO_OPTO_200_Par_CH1_active_HK3VL       146      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HK3VLMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HK3VLShift 7
-#define OPTO_OPTO_200_Par_CH1_active_HK3niveau   147      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HK3niveauMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HK3niveauShift 7
-#define OPTO_OPTO_200_Par_CH1_active_HK3level    148      // 1 Bit, Bit 7
-#define     OPTO_OPTO_200_Par_CH1_active_HK3levelMask 0x80
-#define     OPTO_OPTO_200_Par_CH1_active_HK3levelShift 7
-#define OPTO_OPTO_200_Par_CH1_time_WWOben        216      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_WWObenMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_WWObenShift 4
-#define OPTO_OPTO_200_Par_CH1_time_WWUnten       228      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_WWUntenMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_WWUntenShift 4
-#define OPTO_OPTO_200_Par_CH1_time_WWSoll        240      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_WWSollMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_WWSollShift 4
-#define OPTO_OPTO_200_Par_CH1_time_AussenTemp    252      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_AussenTempMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_AussenTempShift 4
-#define OPTO_OPTO_200_Par_CH1_time_FaktorEnergie 264      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_FaktorEnergieMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_FaktorEnergieShift 4
-#define OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizung 276      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizungMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizungShift 4
-#define OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasser 288      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasserMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasserShift 4
-#define OPTO_OPTO_200_Par_CH1_time_EnergieHeizung 300      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_EnergieHeizungMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_EnergieHeizungShift 4
-#define OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasser 312      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasserMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasserShift 4
-#define OPTO_OPTO_200_Par_CH1_time_JAZges        324      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_JAZgesMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_JAZgesShift 4
-#define OPTO_OPTO_200_Par_CH1_time_JAZhe         336      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_JAZheMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_JAZheShift 4
-#define OPTO_OPTO_200_Par_CH1_time_JAZww         348      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_JAZwwMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_JAZwwShift 4
-#define OPTO_OPTO_200_Par_CH1_time_VerdichterStatus 360      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_VerdichterStatusMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_VerdichterStatusShift 4
-#define OPTO_OPTO_200_Par_CH1_time_VerdichterProz 372      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_VerdichterProzMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_VerdichterProzShift 4
-#define OPTO_OPTO_200_Par_CH1_time_KaelteUmkehr  384      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_KaelteUmkehrMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_KaelteUmkehrShift 4
-#define OPTO_OPTO_200_Par_CH1_time_ECV           396      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_ECVMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_ECVShift 4
-#define OPTO_OPTO_200_Par_CH1_time_PrimVL        408      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_PrimVLMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_PrimVLShift 4
-#define OPTO_OPTO_200_Par_CH1_time_PrimRL        420      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_PrimRLMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_PrimRLShift 4
-#define OPTO_OPTO_200_Par_CH1_time_LüfterSt      432      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_LüfterStMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_LüfterStShift 4
-#define OPTO_OPTO_200_Par_CH1_time_LüfterProzatus 444      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_LüfterProzatusMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_LüfterProzatusShift 4
-#define OPTO_OPTO_200_Par_CH1_time_Sauggas       456      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_SauggasMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_SauggasShift 4
-#define OPTO_OPTO_200_Par_CH1_time_Heissgas      468      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HeissgasMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HeissgasShift 4
-#define OPTO_OPTO_200_Par_CH1_time_SekPumpeStatus 480      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_SekPumpeStatusMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_SekPumpeStatusShift 4
-#define OPTO_OPTO_200_Par_CH1_time_SekPumpeProz  492      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_SekPumpeProzMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_SekPumpeProzShift 4
-#define OPTO_OPTO_200_Par_CH1_time_SekVorlauf    504      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_SekVorlaufMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_SekVorlaufShift 4
-#define OPTO_OPTO_200_Par_CH1_time_SekRuecklauf  516      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_SekRuecklaufMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_SekRuecklaufShift 4
-#define OPTO_OPTO_200_Par_CH1_time_HeizSpeicher  528      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HeizSpeicherMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HeizSpeicherShift 4
-#define OPTO_OPTO_200_Par_CH1_time_HK2VL         540      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HK2VLMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HK2VLShift 4
-#define OPTO_OPTO_200_Par_CH1_time_HK2niveau     552      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HK2niveauMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HK2niveauShift 4
-#define OPTO_OPTO_200_Par_CH1_time_HK2level      564      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HK2levelMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HK2levelShift 4
-#define OPTO_OPTO_200_Par_CH1_time_HK3VL         576      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HK3VLMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HK3VLShift 4
-#define OPTO_OPTO_200_Par_CH1_time_HK3niveau     588      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HK3niveauMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HK3niveauShift 4
-#define OPTO_OPTO_200_Par_CH1_time_HK3level      600      // 12 Bits, Bit 15-4
-#define     OPTO_OPTO_200_Par_CH1_time_HK3levelMask 0xFFF0
-#define     OPTO_OPTO_200_Par_CH1_time_HK3levelShift 4
+#define OPTO_OPTO_200_Par_active_WWOben          116      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_active_WWObenMask 0x80
+#define     OPTO_OPTO_200_Par_active_WWObenShift 7
+#define OPTO_OPTO_200_Par_active_WWUnten         116      // 1 Bit, Bit 6
+#define     OPTO_OPTO_200_Par_active_WWUntenMask 0x40
+#define     OPTO_OPTO_200_Par_active_WWUntenShift 6
+#define OPTO_OPTO_200_Par_active_WWSoll          116      // 1 Bit, Bit 5
+#define     OPTO_OPTO_200_Par_active_WWSollMask 0x20
+#define     OPTO_OPTO_200_Par_active_WWSollShift 5
+#define OPTO_OPTO_200_Par_active_Warmwasserbereitung 116      // 1 Bit, Bit 4
+#define     OPTO_OPTO_200_Par_active_WarmwasserbereitungMask 0x10
+#define     OPTO_OPTO_200_Par_active_WarmwasserbereitungShift 4
+#define OPTO_OPTO_200_Par_active_AussenTemp      116      // 1 Bit, Bit 3
+#define     OPTO_OPTO_200_Par_active_AussenTempMask 0x08
+#define     OPTO_OPTO_200_Par_active_AussenTempShift 3
+#define OPTO_OPTO_200_Par_active_FaktorEnergie   117      // 1 Bit, Bit 3
+#define     OPTO_OPTO_200_Par_active_FaktorEnergieMask 0x08
+#define     OPTO_OPTO_200_Par_active_FaktorEnergieShift 3
+#define OPTO_OPTO_200_Par_active_HeizWärmeHeizung 117      // 1 Bit, Bit 2
+#define     OPTO_OPTO_200_Par_active_HeizWärmeHeizungMask 0x04
+#define     OPTO_OPTO_200_Par_active_HeizWärmeHeizungShift 2
+#define OPTO_OPTO_200_Par_active_HeizWärmeWarmwasser 117      // 1 Bit, Bit 1
+#define     OPTO_OPTO_200_Par_active_HeizWärmeWarmwasserMask 0x02
+#define     OPTO_OPTO_200_Par_active_HeizWärmeWarmwasserShift 1
+#define OPTO_OPTO_200_Par_active_EnergieHeizung  117      // 1 Bit, Bit 0
+#define     OPTO_OPTO_200_Par_active_EnergieHeizungMask 0x01
+#define     OPTO_OPTO_200_Par_active_EnergieHeizungShift 0
+#define OPTO_OPTO_200_Par_active_EnergieWarmwasser 117      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_active_EnergieWarmwasserMask 0x80
+#define     OPTO_OPTO_200_Par_active_EnergieWarmwasserShift 7
+#define OPTO_OPTO_200_Par_active_JAZges          117      // 1 Bit, Bit 6
+#define     OPTO_OPTO_200_Par_active_JAZgesMask 0x40
+#define     OPTO_OPTO_200_Par_active_JAZgesShift 6
+#define OPTO_OPTO_200_Par_active_JAZhe           117      // 1 Bit, Bit 5
+#define     OPTO_OPTO_200_Par_active_JAZheMask 0x20
+#define     OPTO_OPTO_200_Par_active_JAZheShift 5
+#define OPTO_OPTO_200_Par_active_JAZww           117      // 1 Bit, Bit 4
+#define     OPTO_OPTO_200_Par_active_JAZwwMask 0x10
+#define     OPTO_OPTO_200_Par_active_JAZwwShift 4
+#define OPTO_OPTO_200_Par_active_VerdichterStatus 118      // 1 Bit, Bit 3
+#define     OPTO_OPTO_200_Par_active_VerdichterStatusMask 0x08
+#define     OPTO_OPTO_200_Par_active_VerdichterStatusShift 3
+#define OPTO_OPTO_200_Par_active_VerdichterProz  118      // 1 Bit, Bit 2
+#define     OPTO_OPTO_200_Par_active_VerdichterProzMask 0x04
+#define     OPTO_OPTO_200_Par_active_VerdichterProzShift 2
+#define OPTO_OPTO_200_Par_active_KaelteUmkehr    118      // 1 Bit, Bit 1
+#define     OPTO_OPTO_200_Par_active_KaelteUmkehrMask 0x02
+#define     OPTO_OPTO_200_Par_active_KaelteUmkehrShift 1
+#define OPTO_OPTO_200_Par_active_ECV             118      // 1 Bit, Bit 0
+#define     OPTO_OPTO_200_Par_active_ECVMask 0x01
+#define     OPTO_OPTO_200_Par_active_ECVShift 0
+#define OPTO_OPTO_200_Par_active_PrimVL          118      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_active_PrimVLMask 0x80
+#define     OPTO_OPTO_200_Par_active_PrimVLShift 7
+#define OPTO_OPTO_200_Par_active_PrimRL          118      // 1 Bit, Bit 6
+#define     OPTO_OPTO_200_Par_active_PrimRLMask 0x40
+#define     OPTO_OPTO_200_Par_active_PrimRLShift 6
+#define OPTO_OPTO_200_Par_active_LüfterStatus    118      // 1 Bit, Bit 5
+#define     OPTO_OPTO_200_Par_active_LüfterStatusMask 0x20
+#define     OPTO_OPTO_200_Par_active_LüfterStatusShift 5
+#define OPTO_OPTO_200_Par_active_LüfterProzent   118      // 1 Bit, Bit 4
+#define     OPTO_OPTO_200_Par_active_LüfterProzentMask 0x10
+#define     OPTO_OPTO_200_Par_active_LüfterProzentShift 4
+#define OPTO_OPTO_200_Par_active_SauggasTemp     119      // 1 Bit, Bit 3
+#define     OPTO_OPTO_200_Par_active_SauggasTempMask 0x08
+#define     OPTO_OPTO_200_Par_active_SauggasTempShift 3
+#define OPTO_OPTO_200_Par_active_SauggasDruck    119      // 1 Bit, Bit 2
+#define     OPTO_OPTO_200_Par_active_SauggasDruckMask 0x04
+#define     OPTO_OPTO_200_Par_active_SauggasDruckShift 2
+#define OPTO_OPTO_200_Par_active_HeissgasTemp    119      // 1 Bit, Bit 1
+#define     OPTO_OPTO_200_Par_active_HeissgasTempMask 0x02
+#define     OPTO_OPTO_200_Par_active_HeissgasTempShift 1
+#define OPTO_OPTO_200_Par_active_HeissgasDruck   119      // 1 Bit, Bit 0
+#define     OPTO_OPTO_200_Par_active_HeissgasDruckMask 0x01
+#define     OPTO_OPTO_200_Par_active_HeissgasDruckShift 0
+#define OPTO_OPTO_200_Par_active_SekPumpeStatus  119      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_active_SekPumpeStatusMask 0x80
+#define     OPTO_OPTO_200_Par_active_SekPumpeStatusShift 7
+#define OPTO_OPTO_200_Par_active_SekPumpeProz    119      // 1 Bit, Bit 6
+#define     OPTO_OPTO_200_Par_active_SekPumpeProzMask 0x40
+#define     OPTO_OPTO_200_Par_active_SekPumpeProzShift 6
+#define OPTO_OPTO_200_Par_active_SekVorlauf      119      // 1 Bit, Bit 5
+#define     OPTO_OPTO_200_Par_active_SekVorlaufMask 0x20
+#define     OPTO_OPTO_200_Par_active_SekVorlaufShift 5
+#define OPTO_OPTO_200_Par_active_SekRuecklauf    119      // 1 Bit, Bit 4
+#define     OPTO_OPTO_200_Par_active_SekRuecklaufMask 0x10
+#define     OPTO_OPTO_200_Par_active_SekRuecklaufShift 4
+#define OPTO_OPTO_200_Par_active_HeizSpeicher    120      // 1 Bit, Bit 3
+#define     OPTO_OPTO_200_Par_active_HeizSpeicherMask 0x08
+#define     OPTO_OPTO_200_Par_active_HeizSpeicherShift 3
+#define OPTO_OPTO_200_Par_active_HK2VL           120      // 1 Bit, Bit 2
+#define     OPTO_OPTO_200_Par_active_HK2VLMask 0x04
+#define     OPTO_OPTO_200_Par_active_HK2VLShift 2
+#define OPTO_OPTO_200_Par_active_HK2niveau       120      // 1 Bit, Bit 1
+#define     OPTO_OPTO_200_Par_active_HK2niveauMask 0x02
+#define     OPTO_OPTO_200_Par_active_HK2niveauShift 1
+#define OPTO_OPTO_200_Par_active_HK2level        120      // 1 Bit, Bit 0
+#define     OPTO_OPTO_200_Par_active_HK2levelMask 0x01
+#define     OPTO_OPTO_200_Par_active_HK2levelShift 0
+#define OPTO_OPTO_200_Par_active_HK3VL           120      // 1 Bit, Bit 7
+#define     OPTO_OPTO_200_Par_active_HK3VLMask 0x80
+#define     OPTO_OPTO_200_Par_active_HK3VLShift 7
+#define OPTO_OPTO_200_Par_active_HK3niveau       120      // 1 Bit, Bit 6
+#define     OPTO_OPTO_200_Par_active_HK3niveauMask 0x40
+#define     OPTO_OPTO_200_Par_active_HK3niveauShift 6
+#define OPTO_OPTO_200_Par_active_HK3level        120      // 1 Bit, Bit 5
+#define     OPTO_OPTO_200_Par_active_HK3levelMask 0x20
+#define     OPTO_OPTO_200_Par_active_HK3levelShift 5
+#define OPTO_OPTO_200_Par_time_WWOben            216      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_WWObenMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_WWObenShift 4
+#define OPTO_OPTO_200_Par_time_WWUnten           219      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_WWUntenMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_WWUntenShift 4
+#define OPTO_OPTO_200_Par_time_WWSoll            222      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_WWSollMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_WWSollShift 4
+#define OPTO_OPTO_200_Par_time_Warmwasserbereitung 225      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_WarmwasserbereitungMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_WarmwasserbereitungShift 4
+#define OPTO_OPTO_200_Par_time_AussenTemp        228      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_AussenTempMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_AussenTempShift 4
+#define OPTO_OPTO_200_Par_time_FaktorEnergie     231      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_FaktorEnergieMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_FaktorEnergieShift 4
+#define OPTO_OPTO_200_Par_time_HeizWärmeHeizung  234      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HeizWärmeHeizungMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HeizWärmeHeizungShift 4
+#define OPTO_OPTO_200_Par_time_HeizWärmeWarmwasser 237      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HeizWärmeWarmwasserMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HeizWärmeWarmwasserShift 4
+#define OPTO_OPTO_200_Par_time_EnergieHeizung    240      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_EnergieHeizungMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_EnergieHeizungShift 4
+#define OPTO_OPTO_200_Par_time_EnergieWarmwasser 243      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_EnergieWarmwasserMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_EnergieWarmwasserShift 4
+#define OPTO_OPTO_200_Par_time_JAZges            246      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_JAZgesMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_JAZgesShift 4
+#define OPTO_OPTO_200_Par_time_JAZhe             249      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_JAZheMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_JAZheShift 4
+#define OPTO_OPTO_200_Par_time_JAZww             252      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_JAZwwMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_JAZwwShift 4
+#define OPTO_OPTO_200_Par_time_VerdichterStatus  255      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_VerdichterStatusMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_VerdichterStatusShift 4
+#define OPTO_OPTO_200_Par_time_VerdichterProz    258      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_VerdichterProzMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_VerdichterProzShift 4
+#define OPTO_OPTO_200_Par_time_KaelteUmkehr      261      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_KaelteUmkehrMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_KaelteUmkehrShift 4
+#define OPTO_OPTO_200_Par_time_ECV               264      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_ECVMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_ECVShift 4
+#define OPTO_OPTO_200_Par_time_PrimVL            267      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_PrimVLMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_PrimVLShift 4
+#define OPTO_OPTO_200_Par_time_PrimRL            270      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_PrimRLMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_PrimRLShift 4
+#define OPTO_OPTO_200_Par_time_LüfterSt          273      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_LüfterStMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_LüfterStShift 4
+#define OPTO_OPTO_200_Par_time_LüfterProz        276      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_LüfterProzMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_LüfterProzShift 4
+#define OPTO_OPTO_200_Par_time_SauggasTemp       279      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_SauggasTempMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_SauggasTempShift 4
+#define OPTO_OPTO_200_Par_time_SauggasDruck      282      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_SauggasDruckMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_SauggasDruckShift 4
+#define OPTO_OPTO_200_Par_time_HeissgasTemp      285      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HeissgasTempMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HeissgasTempShift 4
+#define OPTO_OPTO_200_Par_time_HeissgasDruck     288      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HeissgasDruckMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HeissgasDruckShift 4
+#define OPTO_OPTO_200_Par_time_SekPumpeStatus    291      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_SekPumpeStatusMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_SekPumpeStatusShift 4
+#define OPTO_OPTO_200_Par_time_SekPumpeProz      294      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_SekPumpeProzMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_SekPumpeProzShift 4
+#define OPTO_OPTO_200_Par_time_SekVorlauf        297      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_SekVorlaufMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_SekVorlaufShift 4
+#define OPTO_OPTO_200_Par_time_SekRuecklauf      300      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_SekRuecklaufMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_SekRuecklaufShift 4
+#define OPTO_OPTO_200_Par_time_HeizSpeicher      303      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HeizSpeicherMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HeizSpeicherShift 4
+#define OPTO_OPTO_200_Par_time_HK2VL             306      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HK2VLMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HK2VLShift 4
+#define OPTO_OPTO_200_Par_time_HK2niveau         309      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HK2niveauMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HK2niveauShift 4
+#define OPTO_OPTO_200_Par_time_HK2level          312      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HK2levelMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HK2levelShift 4
+#define OPTO_OPTO_200_Par_time_HK3VL             315      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HK3VLMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HK3VLShift 4
+#define OPTO_OPTO_200_Par_time_HK3niveau         318      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HK3niveauMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HK3niveauShift 4
+#define OPTO_OPTO_200_Par_time_HK3level          321      // 12 Bits, Bit 15-4
+#define     OPTO_OPTO_200_Par_time_HK3levelMask 0xFFF0
+#define     OPTO_OPTO_200_Par_time_HK3levelShift 4
 #define OPTO_HardwareVersion                     115      // 2 Bits, Bit 7-6
 #define     OPTO_HardwareVersionMask 0xC0
 #define     OPTO_HardwareVersionShift 6
@@ -410,408 +428,530 @@
 #define     OPTO_HeaterTypeShift 0
 
 // WWOben
-#define ParamOPTO_OPTO_200_Par_CH1_active_WWOben      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_WWOben) & OPTO_OPTO_200_Par_CH1_active_WWObenMask))
+#define ParamOPTO_OPTO_200_Par_active_WWOben          ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_WWOben) & OPTO_OPTO_200_Par_active_WWObenMask))
 // WWUnten
-#define ParamOPTO_OPTO_200_Par_CH1_active_WWUnten     ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_WWUnten) & OPTO_OPTO_200_Par_CH1_active_WWUntenMask))
+#define ParamOPTO_OPTO_200_Par_active_WWUnten         ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_WWUnten) & OPTO_OPTO_200_Par_active_WWUntenMask))
 // WWSoll
-#define ParamOPTO_OPTO_200_Par_CH1_active_WWSoll      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_WWSoll) & OPTO_OPTO_200_Par_CH1_active_WWSollMask))
+#define ParamOPTO_OPTO_200_Par_active_WWSoll          ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_WWSoll) & OPTO_OPTO_200_Par_active_WWSollMask))
+// Warmwasserbereitung
+#define ParamOPTO_OPTO_200_Par_active_Warmwasserbereitung ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_Warmwasserbereitung) & OPTO_OPTO_200_Par_active_WarmwasserbereitungMask))
 // AussenTemp
-#define ParamOPTO_OPTO_200_Par_CH1_active_AussenTemp  ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_AussenTemp) & OPTO_OPTO_200_Par_CH1_active_AussenTempMask))
+#define ParamOPTO_OPTO_200_Par_active_AussenTemp      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_AussenTemp) & OPTO_OPTO_200_Par_active_AussenTempMask))
 // FaktorEnergie
-#define ParamOPTO_OPTO_200_Par_CH1_active_FaktorEnergie ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_FaktorEnergie) & OPTO_OPTO_200_Par_CH1_active_FaktorEnergieMask))
+#define ParamOPTO_OPTO_200_Par_active_FaktorEnergie   ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_FaktorEnergie) & OPTO_OPTO_200_Par_active_FaktorEnergieMask))
 // HeizWärmeHeizung
-#define ParamOPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizung ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizung) & OPTO_OPTO_200_Par_CH1_active_HeizWärmeHeizungMask))
+#define ParamOPTO_OPTO_200_Par_active_HeizWärmeHeizung ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HeizWärmeHeizung) & OPTO_OPTO_200_Par_active_HeizWärmeHeizungMask))
 // HeizWärmeWarmwasser
-#define ParamOPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasser ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasser) & OPTO_OPTO_200_Par_CH1_active_HeizWärmeWarmwasserMask))
+#define ParamOPTO_OPTO_200_Par_active_HeizWärmeWarmwasser ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HeizWärmeWarmwasser) & OPTO_OPTO_200_Par_active_HeizWärmeWarmwasserMask))
 // EnergieHeizung
-#define ParamOPTO_OPTO_200_Par_CH1_active_EnergieHeizung ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_EnergieHeizung) & OPTO_OPTO_200_Par_CH1_active_EnergieHeizungMask))
+#define ParamOPTO_OPTO_200_Par_active_EnergieHeizung  ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_EnergieHeizung) & OPTO_OPTO_200_Par_active_EnergieHeizungMask))
 // EnergieWarmwasser
-#define ParamOPTO_OPTO_200_Par_CH1_active_EnergieWarmwasser ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasser) & OPTO_OPTO_200_Par_CH1_active_EnergieWarmwasserMask))
+#define ParamOPTO_OPTO_200_Par_active_EnergieWarmwasser ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_EnergieWarmwasser) & OPTO_OPTO_200_Par_active_EnergieWarmwasserMask))
 // JAZges
-#define ParamOPTO_OPTO_200_Par_CH1_active_JAZges      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_JAZges) & OPTO_OPTO_200_Par_CH1_active_JAZgesMask))
+#define ParamOPTO_OPTO_200_Par_active_JAZges          ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_JAZges) & OPTO_OPTO_200_Par_active_JAZgesMask))
 // JAZhe
-#define ParamOPTO_OPTO_200_Par_CH1_active_JAZhe       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_JAZhe) & OPTO_OPTO_200_Par_CH1_active_JAZheMask))
+#define ParamOPTO_OPTO_200_Par_active_JAZhe           ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_JAZhe) & OPTO_OPTO_200_Par_active_JAZheMask))
 // JAZww
-#define ParamOPTO_OPTO_200_Par_CH1_active_JAZww       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_JAZww) & OPTO_OPTO_200_Par_CH1_active_JAZwwMask))
+#define ParamOPTO_OPTO_200_Par_active_JAZww           ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_JAZww) & OPTO_OPTO_200_Par_active_JAZwwMask))
 // VerdichterStatus
-#define ParamOPTO_OPTO_200_Par_CH1_active_VerdichterStatus ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_VerdichterStatus) & OPTO_OPTO_200_Par_CH1_active_VerdichterStatusMask))
+#define ParamOPTO_OPTO_200_Par_active_VerdichterStatus ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_VerdichterStatus) & OPTO_OPTO_200_Par_active_VerdichterStatusMask))
 // VerdichterProz
-#define ParamOPTO_OPTO_200_Par_CH1_active_VerdichterProz ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_VerdichterProz) & OPTO_OPTO_200_Par_CH1_active_VerdichterProzMask))
+#define ParamOPTO_OPTO_200_Par_active_VerdichterProz  ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_VerdichterProz) & OPTO_OPTO_200_Par_active_VerdichterProzMask))
 // KaelteUmkehr
-#define ParamOPTO_OPTO_200_Par_CH1_active_KaelteUmkehr ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_KaelteUmkehr) & OPTO_OPTO_200_Par_CH1_active_KaelteUmkehrMask))
+#define ParamOPTO_OPTO_200_Par_active_KaelteUmkehr    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_KaelteUmkehr) & OPTO_OPTO_200_Par_active_KaelteUmkehrMask))
 // ECV
-#define ParamOPTO_OPTO_200_Par_CH1_active_ECV         ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_ECV) & OPTO_OPTO_200_Par_CH1_active_ECVMask))
+#define ParamOPTO_OPTO_200_Par_active_ECV             ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_ECV) & OPTO_OPTO_200_Par_active_ECVMask))
 // PrimVL
-#define ParamOPTO_OPTO_200_Par_CH1_active_PrimVL      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_PrimVL) & OPTO_OPTO_200_Par_CH1_active_PrimVLMask))
+#define ParamOPTO_OPTO_200_Par_active_PrimVL          ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_PrimVL) & OPTO_OPTO_200_Par_active_PrimVLMask))
 // PrimRL
-#define ParamOPTO_OPTO_200_Par_CH1_active_PrimRL      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_PrimRL) & OPTO_OPTO_200_Par_CH1_active_PrimRLMask))
+#define ParamOPTO_OPTO_200_Par_active_PrimRL          ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_PrimRL) & OPTO_OPTO_200_Par_active_PrimRLMask))
 // LüfterStatus
-#define ParamOPTO_OPTO_200_Par_CH1_active_LüfterSt    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_LüfterSt) & OPTO_OPTO_200_Par_CH1_active_LüfterStMask))
+#define ParamOPTO_OPTO_200_Par_active_LüfterStatus    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_LüfterStatus) & OPTO_OPTO_200_Par_active_LüfterStatusMask))
 // LüfterProz
-#define ParamOPTO_OPTO_200_Par_CH1_active_LüfterProzatus ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_LüfterProzatus) & OPTO_OPTO_200_Par_CH1_active_LüfterProzatusMask))
-// Sauggas
-#define ParamOPTO_OPTO_200_Par_CH1_active_Sauggas     ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_Sauggas) & OPTO_OPTO_200_Par_CH1_active_SauggasMask))
-// Heissgas
-#define ParamOPTO_OPTO_200_Par_CH1_active_Heissgas    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_Heissgas) & OPTO_OPTO_200_Par_CH1_active_HeissgasMask))
+#define ParamOPTO_OPTO_200_Par_active_LüfterProzent   ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_LüfterProzent) & OPTO_OPTO_200_Par_active_LüfterProzentMask))
+// SauggasTemp
+#define ParamOPTO_OPTO_200_Par_active_SauggasTemp     ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_SauggasTemp) & OPTO_OPTO_200_Par_active_SauggasTempMask))
+// SauggasDruck
+#define ParamOPTO_OPTO_200_Par_active_SauggasDruck    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_SauggasDruck) & OPTO_OPTO_200_Par_active_SauggasDruckMask))
+// HeissgasTemp
+#define ParamOPTO_OPTO_200_Par_active_HeissgasTemp    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HeissgasTemp) & OPTO_OPTO_200_Par_active_HeissgasTempMask))
+// HeissgasDruck
+#define ParamOPTO_OPTO_200_Par_active_HeissgasDruck   ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HeissgasDruck) & OPTO_OPTO_200_Par_active_HeissgasDruckMask))
 // SekPumpeStatus
-#define ParamOPTO_OPTO_200_Par_CH1_active_SekPumpeStatus ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_SekPumpeStatus) & OPTO_OPTO_200_Par_CH1_active_SekPumpeStatusMask))
+#define ParamOPTO_OPTO_200_Par_active_SekPumpeStatus  ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_SekPumpeStatus) & OPTO_OPTO_200_Par_active_SekPumpeStatusMask))
 // SekPumpeProz
-#define ParamOPTO_OPTO_200_Par_CH1_active_SekPumpeProz ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_SekPumpeProz) & OPTO_OPTO_200_Par_CH1_active_SekPumpeProzMask))
+#define ParamOPTO_OPTO_200_Par_active_SekPumpeProz    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_SekPumpeProz) & OPTO_OPTO_200_Par_active_SekPumpeProzMask))
 // SekVorlauf
-#define ParamOPTO_OPTO_200_Par_CH1_active_SekVorlauf  ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_SekVorlauf) & OPTO_OPTO_200_Par_CH1_active_SekVorlaufMask))
+#define ParamOPTO_OPTO_200_Par_active_SekVorlauf      ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_SekVorlauf) & OPTO_OPTO_200_Par_active_SekVorlaufMask))
 // SekRuecklauf
-#define ParamOPTO_OPTO_200_Par_CH1_active_SekRuecklauf ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_SekRuecklauf) & OPTO_OPTO_200_Par_CH1_active_SekRuecklaufMask))
+#define ParamOPTO_OPTO_200_Par_active_SekRuecklauf    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_SekRuecklauf) & OPTO_OPTO_200_Par_active_SekRuecklaufMask))
 // HeizSpeicher
-#define ParamOPTO_OPTO_200_Par_CH1_active_HeizSpeicher ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HeizSpeicher) & OPTO_OPTO_200_Par_CH1_active_HeizSpeicherMask))
+#define ParamOPTO_OPTO_200_Par_active_HeizSpeicher    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HeizSpeicher) & OPTO_OPTO_200_Par_active_HeizSpeicherMask))
 // HK2VL
-#define ParamOPTO_OPTO_200_Par_CH1_active_HK2VL       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK2VL) & OPTO_OPTO_200_Par_CH1_active_HK2VLMask))
+#define ParamOPTO_OPTO_200_Par_active_HK2VL           ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HK2VL) & OPTO_OPTO_200_Par_active_HK2VLMask))
 // HK2niveau
-#define ParamOPTO_OPTO_200_Par_CH1_active_HK2niveau   ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK2niveau) & OPTO_OPTO_200_Par_CH1_active_HK2niveauMask))
+#define ParamOPTO_OPTO_200_Par_active_HK2niveau       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HK2niveau) & OPTO_OPTO_200_Par_active_HK2niveauMask))
 // HK2level
-#define ParamOPTO_OPTO_200_Par_CH1_active_HK2level    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK2level) & OPTO_OPTO_200_Par_CH1_active_HK2levelMask))
+#define ParamOPTO_OPTO_200_Par_active_HK2level        ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HK2level) & OPTO_OPTO_200_Par_active_HK2levelMask))
 // HK3VL
-#define ParamOPTO_OPTO_200_Par_CH1_active_HK3VL       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK3VL) & OPTO_OPTO_200_Par_CH1_active_HK3VLMask))
+#define ParamOPTO_OPTO_200_Par_active_HK3VL           ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HK3VL) & OPTO_OPTO_200_Par_active_HK3VLMask))
 // HK3niveau
-#define ParamOPTO_OPTO_200_Par_CH1_active_HK3niveau   ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK3niveau) & OPTO_OPTO_200_Par_CH1_active_HK3niveauMask))
+#define ParamOPTO_OPTO_200_Par_active_HK3niveau       ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HK3niveau) & OPTO_OPTO_200_Par_active_HK3niveauMask))
 // HK3level
-#define ParamOPTO_OPTO_200_Par_CH1_active_HK3level    ((bool)(knx.paramByte(OPTO_OPTO_200_Par_CH1_active_HK3level) & OPTO_OPTO_200_Par_CH1_active_HK3levelMask))
+#define ParamOPTO_OPTO_200_Par_active_HK3level        ((bool)(knx.paramByte(OPTO_OPTO_200_Par_active_HK3level) & OPTO_OPTO_200_Par_active_HK3levelMask))
 // WWOben
-#define ParamOPTO_OPTO_200_Par_CH1_time_WWOben        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_WWOben) & OPTO_OPTO_200_Par_CH1_time_WWObenMask) >> OPTO_OPTO_200_Par_CH1_time_WWObenShift)
+#define ParamOPTO_OPTO_200_Par_time_WWOben            ((knx.paramWord(OPTO_OPTO_200_Par_time_WWOben) & OPTO_OPTO_200_Par_time_WWObenMask) >> OPTO_OPTO_200_Par_time_WWObenShift)
 // WWUnten
-#define ParamOPTO_OPTO_200_Par_CH1_time_WWUnten       ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_WWUnten) & OPTO_OPTO_200_Par_CH1_time_WWUntenMask) >> OPTO_OPTO_200_Par_CH1_time_WWUntenShift)
+#define ParamOPTO_OPTO_200_Par_time_WWUnten           ((knx.paramWord(OPTO_OPTO_200_Par_time_WWUnten) & OPTO_OPTO_200_Par_time_WWUntenMask) >> OPTO_OPTO_200_Par_time_WWUntenShift)
 // WWSoll
-#define ParamOPTO_OPTO_200_Par_CH1_time_WWSoll        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_WWSoll) & OPTO_OPTO_200_Par_CH1_time_WWSollMask) >> OPTO_OPTO_200_Par_CH1_time_WWSollShift)
+#define ParamOPTO_OPTO_200_Par_time_WWSoll            ((knx.paramWord(OPTO_OPTO_200_Par_time_WWSoll) & OPTO_OPTO_200_Par_time_WWSollMask) >> OPTO_OPTO_200_Par_time_WWSollShift)
+// Warmwasserbereitung
+#define ParamOPTO_OPTO_200_Par_time_Warmwasserbereitung ((knx.paramWord(OPTO_OPTO_200_Par_time_Warmwasserbereitung) & OPTO_OPTO_200_Par_time_WarmwasserbereitungMask) >> OPTO_OPTO_200_Par_time_WarmwasserbereitungShift)
 // AussenTemp
-#define ParamOPTO_OPTO_200_Par_CH1_time_AussenTemp    ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_AussenTemp) & OPTO_OPTO_200_Par_CH1_time_AussenTempMask) >> OPTO_OPTO_200_Par_CH1_time_AussenTempShift)
+#define ParamOPTO_OPTO_200_Par_time_AussenTemp        ((knx.paramWord(OPTO_OPTO_200_Par_time_AussenTemp) & OPTO_OPTO_200_Par_time_AussenTempMask) >> OPTO_OPTO_200_Par_time_AussenTempShift)
 // FaktorEnergie
-#define ParamOPTO_OPTO_200_Par_CH1_time_FaktorEnergie ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_FaktorEnergie) & OPTO_OPTO_200_Par_CH1_time_FaktorEnergieMask) >> OPTO_OPTO_200_Par_CH1_time_FaktorEnergieShift)
+#define ParamOPTO_OPTO_200_Par_time_FaktorEnergie     ((knx.paramWord(OPTO_OPTO_200_Par_time_FaktorEnergie) & OPTO_OPTO_200_Par_time_FaktorEnergieMask) >> OPTO_OPTO_200_Par_time_FaktorEnergieShift)
 // HeizWärmeHeizung
-#define ParamOPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizung ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizung) & OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizungMask) >> OPTO_OPTO_200_Par_CH1_time_HeizWärmeHeizungShift)
+#define ParamOPTO_OPTO_200_Par_time_HeizWärmeHeizung  ((knx.paramWord(OPTO_OPTO_200_Par_time_HeizWärmeHeizung) & OPTO_OPTO_200_Par_time_HeizWärmeHeizungMask) >> OPTO_OPTO_200_Par_time_HeizWärmeHeizungShift)
 // HeizWärmeWarmwasser
-#define ParamOPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasser ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasser) & OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasserMask) >> OPTO_OPTO_200_Par_CH1_time_HeizWärmeWarmwasserShift)
+#define ParamOPTO_OPTO_200_Par_time_HeizWärmeWarmwasser ((knx.paramWord(OPTO_OPTO_200_Par_time_HeizWärmeWarmwasser) & OPTO_OPTO_200_Par_time_HeizWärmeWarmwasserMask) >> OPTO_OPTO_200_Par_time_HeizWärmeWarmwasserShift)
 // EnergieHeizung
-#define ParamOPTO_OPTO_200_Par_CH1_time_EnergieHeizung ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_EnergieHeizung) & OPTO_OPTO_200_Par_CH1_time_EnergieHeizungMask) >> OPTO_OPTO_200_Par_CH1_time_EnergieHeizungShift)
+#define ParamOPTO_OPTO_200_Par_time_EnergieHeizung    ((knx.paramWord(OPTO_OPTO_200_Par_time_EnergieHeizung) & OPTO_OPTO_200_Par_time_EnergieHeizungMask) >> OPTO_OPTO_200_Par_time_EnergieHeizungShift)
 // EnergieWarmwasser
-#define ParamOPTO_OPTO_200_Par_CH1_time_EnergieWarmwasser ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasser) & OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasserMask) >> OPTO_OPTO_200_Par_CH1_time_EnergieWarmwasserShift)
+#define ParamOPTO_OPTO_200_Par_time_EnergieWarmwasser ((knx.paramWord(OPTO_OPTO_200_Par_time_EnergieWarmwasser) & OPTO_OPTO_200_Par_time_EnergieWarmwasserMask) >> OPTO_OPTO_200_Par_time_EnergieWarmwasserShift)
 // JAZges
-#define ParamOPTO_OPTO_200_Par_CH1_time_JAZges        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_JAZges) & OPTO_OPTO_200_Par_CH1_time_JAZgesMask) >> OPTO_OPTO_200_Par_CH1_time_JAZgesShift)
+#define ParamOPTO_OPTO_200_Par_time_JAZges            ((knx.paramWord(OPTO_OPTO_200_Par_time_JAZges) & OPTO_OPTO_200_Par_time_JAZgesMask) >> OPTO_OPTO_200_Par_time_JAZgesShift)
 // JAZhe
-#define ParamOPTO_OPTO_200_Par_CH1_time_JAZhe         ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_JAZhe) & OPTO_OPTO_200_Par_CH1_time_JAZheMask) >> OPTO_OPTO_200_Par_CH1_time_JAZheShift)
+#define ParamOPTO_OPTO_200_Par_time_JAZhe             ((knx.paramWord(OPTO_OPTO_200_Par_time_JAZhe) & OPTO_OPTO_200_Par_time_JAZheMask) >> OPTO_OPTO_200_Par_time_JAZheShift)
 // JAZww
-#define ParamOPTO_OPTO_200_Par_CH1_time_JAZww         ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_JAZww) & OPTO_OPTO_200_Par_CH1_time_JAZwwMask) >> OPTO_OPTO_200_Par_CH1_time_JAZwwShift)
+#define ParamOPTO_OPTO_200_Par_time_JAZww             ((knx.paramWord(OPTO_OPTO_200_Par_time_JAZww) & OPTO_OPTO_200_Par_time_JAZwwMask) >> OPTO_OPTO_200_Par_time_JAZwwShift)
 // VerdichterStatus
-#define ParamOPTO_OPTO_200_Par_CH1_time_VerdichterStatus ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_VerdichterStatus) & OPTO_OPTO_200_Par_CH1_time_VerdichterStatusMask) >> OPTO_OPTO_200_Par_CH1_time_VerdichterStatusShift)
+#define ParamOPTO_OPTO_200_Par_time_VerdichterStatus  ((knx.paramWord(OPTO_OPTO_200_Par_time_VerdichterStatus) & OPTO_OPTO_200_Par_time_VerdichterStatusMask) >> OPTO_OPTO_200_Par_time_VerdichterStatusShift)
 // VerdichterProz
-#define ParamOPTO_OPTO_200_Par_CH1_time_VerdichterProz ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_VerdichterProz) & OPTO_OPTO_200_Par_CH1_time_VerdichterProzMask) >> OPTO_OPTO_200_Par_CH1_time_VerdichterProzShift)
+#define ParamOPTO_OPTO_200_Par_time_VerdichterProz    ((knx.paramWord(OPTO_OPTO_200_Par_time_VerdichterProz) & OPTO_OPTO_200_Par_time_VerdichterProzMask) >> OPTO_OPTO_200_Par_time_VerdichterProzShift)
 // KaelteUmkehr
-#define ParamOPTO_OPTO_200_Par_CH1_time_KaelteUmkehr  ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_KaelteUmkehr) & OPTO_OPTO_200_Par_CH1_time_KaelteUmkehrMask) >> OPTO_OPTO_200_Par_CH1_time_KaelteUmkehrShift)
+#define ParamOPTO_OPTO_200_Par_time_KaelteUmkehr      ((knx.paramWord(OPTO_OPTO_200_Par_time_KaelteUmkehr) & OPTO_OPTO_200_Par_time_KaelteUmkehrMask) >> OPTO_OPTO_200_Par_time_KaelteUmkehrShift)
 // ECV
-#define ParamOPTO_OPTO_200_Par_CH1_time_ECV           ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_ECV) & OPTO_OPTO_200_Par_CH1_time_ECVMask) >> OPTO_OPTO_200_Par_CH1_time_ECVShift)
+#define ParamOPTO_OPTO_200_Par_time_ECV               ((knx.paramWord(OPTO_OPTO_200_Par_time_ECV) & OPTO_OPTO_200_Par_time_ECVMask) >> OPTO_OPTO_200_Par_time_ECVShift)
 // PrimVL
-#define ParamOPTO_OPTO_200_Par_CH1_time_PrimVL        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_PrimVL) & OPTO_OPTO_200_Par_CH1_time_PrimVLMask) >> OPTO_OPTO_200_Par_CH1_time_PrimVLShift)
+#define ParamOPTO_OPTO_200_Par_time_PrimVL            ((knx.paramWord(OPTO_OPTO_200_Par_time_PrimVL) & OPTO_OPTO_200_Par_time_PrimVLMask) >> OPTO_OPTO_200_Par_time_PrimVLShift)
 // PrimRL
-#define ParamOPTO_OPTO_200_Par_CH1_time_PrimRL        ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_PrimRL) & OPTO_OPTO_200_Par_CH1_time_PrimRLMask) >> OPTO_OPTO_200_Par_CH1_time_PrimRLShift)
+#define ParamOPTO_OPTO_200_Par_time_PrimRL            ((knx.paramWord(OPTO_OPTO_200_Par_time_PrimRL) & OPTO_OPTO_200_Par_time_PrimRLMask) >> OPTO_OPTO_200_Par_time_PrimRLShift)
 // LüfterStatus
-#define ParamOPTO_OPTO_200_Par_CH1_time_LüfterSt      ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_LüfterSt) & OPTO_OPTO_200_Par_CH1_time_LüfterStMask) >> OPTO_OPTO_200_Par_CH1_time_LüfterStShift)
+#define ParamOPTO_OPTO_200_Par_time_LüfterSt          ((knx.paramWord(OPTO_OPTO_200_Par_time_LüfterSt) & OPTO_OPTO_200_Par_time_LüfterStMask) >> OPTO_OPTO_200_Par_time_LüfterStShift)
 // LüfterProz
-#define ParamOPTO_OPTO_200_Par_CH1_time_LüfterProzatus ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_LüfterProzatus) & OPTO_OPTO_200_Par_CH1_time_LüfterProzatusMask) >> OPTO_OPTO_200_Par_CH1_time_LüfterProzatusShift)
-// Sauggas
-#define ParamOPTO_OPTO_200_Par_CH1_time_Sauggas       ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_Sauggas) & OPTO_OPTO_200_Par_CH1_time_SauggasMask) >> OPTO_OPTO_200_Par_CH1_time_SauggasShift)
-// Heissgas
-#define ParamOPTO_OPTO_200_Par_CH1_time_Heissgas      ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_Heissgas) & OPTO_OPTO_200_Par_CH1_time_HeissgasMask) >> OPTO_OPTO_200_Par_CH1_time_HeissgasShift)
+#define ParamOPTO_OPTO_200_Par_time_LüfterProz        ((knx.paramWord(OPTO_OPTO_200_Par_time_LüfterProz) & OPTO_OPTO_200_Par_time_LüfterProzMask) >> OPTO_OPTO_200_Par_time_LüfterProzShift)
+// Sauggas Temperatur
+#define ParamOPTO_OPTO_200_Par_time_SauggasTemp       ((knx.paramWord(OPTO_OPTO_200_Par_time_SauggasTemp) & OPTO_OPTO_200_Par_time_SauggasTempMask) >> OPTO_OPTO_200_Par_time_SauggasTempShift)
+// Sauggas Druck
+#define ParamOPTO_OPTO_200_Par_time_SauggasDruck      ((knx.paramWord(OPTO_OPTO_200_Par_time_SauggasDruck) & OPTO_OPTO_200_Par_time_SauggasDruckMask) >> OPTO_OPTO_200_Par_time_SauggasDruckShift)
+// Heissgas Temperatur
+#define ParamOPTO_OPTO_200_Par_time_HeissgasTemp      ((knx.paramWord(OPTO_OPTO_200_Par_time_HeissgasTemp) & OPTO_OPTO_200_Par_time_HeissgasTempMask) >> OPTO_OPTO_200_Par_time_HeissgasTempShift)
+// Heissgas Druck
+#define ParamOPTO_OPTO_200_Par_time_HeissgasDruck     ((knx.paramWord(OPTO_OPTO_200_Par_time_HeissgasDruck) & OPTO_OPTO_200_Par_time_HeissgasDruckMask) >> OPTO_OPTO_200_Par_time_HeissgasDruckShift)
 // SekPumpeStatus
-#define ParamOPTO_OPTO_200_Par_CH1_time_SekPumpeStatus ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_SekPumpeStatus) & OPTO_OPTO_200_Par_CH1_time_SekPumpeStatusMask) >> OPTO_OPTO_200_Par_CH1_time_SekPumpeStatusShift)
+#define ParamOPTO_OPTO_200_Par_time_SekPumpeStatus    ((knx.paramWord(OPTO_OPTO_200_Par_time_SekPumpeStatus) & OPTO_OPTO_200_Par_time_SekPumpeStatusMask) >> OPTO_OPTO_200_Par_time_SekPumpeStatusShift)
 // SekPumpeProz
-#define ParamOPTO_OPTO_200_Par_CH1_time_SekPumpeProz  ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_SekPumpeProz) & OPTO_OPTO_200_Par_CH1_time_SekPumpeProzMask) >> OPTO_OPTO_200_Par_CH1_time_SekPumpeProzShift)
+#define ParamOPTO_OPTO_200_Par_time_SekPumpeProz      ((knx.paramWord(OPTO_OPTO_200_Par_time_SekPumpeProz) & OPTO_OPTO_200_Par_time_SekPumpeProzMask) >> OPTO_OPTO_200_Par_time_SekPumpeProzShift)
 // SekVorlauf
-#define ParamOPTO_OPTO_200_Par_CH1_time_SekVorlauf    ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_SekVorlauf) & OPTO_OPTO_200_Par_CH1_time_SekVorlaufMask) >> OPTO_OPTO_200_Par_CH1_time_SekVorlaufShift)
+#define ParamOPTO_OPTO_200_Par_time_SekVorlauf        ((knx.paramWord(OPTO_OPTO_200_Par_time_SekVorlauf) & OPTO_OPTO_200_Par_time_SekVorlaufMask) >> OPTO_OPTO_200_Par_time_SekVorlaufShift)
 // SekRuecklauf
-#define ParamOPTO_OPTO_200_Par_CH1_time_SekRuecklauf  ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_SekRuecklauf) & OPTO_OPTO_200_Par_CH1_time_SekRuecklaufMask) >> OPTO_OPTO_200_Par_CH1_time_SekRuecklaufShift)
+#define ParamOPTO_OPTO_200_Par_time_SekRuecklauf      ((knx.paramWord(OPTO_OPTO_200_Par_time_SekRuecklauf) & OPTO_OPTO_200_Par_time_SekRuecklaufMask) >> OPTO_OPTO_200_Par_time_SekRuecklaufShift)
 // HeizSpeicher
-#define ParamOPTO_OPTO_200_Par_CH1_time_HeizSpeicher  ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HeizSpeicher) & OPTO_OPTO_200_Par_CH1_time_HeizSpeicherMask) >> OPTO_OPTO_200_Par_CH1_time_HeizSpeicherShift)
+#define ParamOPTO_OPTO_200_Par_time_HeizSpeicher      ((knx.paramWord(OPTO_OPTO_200_Par_time_HeizSpeicher) & OPTO_OPTO_200_Par_time_HeizSpeicherMask) >> OPTO_OPTO_200_Par_time_HeizSpeicherShift)
 // HK2VL
-#define ParamOPTO_OPTO_200_Par_CH1_time_HK2VL         ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK2VL) & OPTO_OPTO_200_Par_CH1_time_HK2VLMask) >> OPTO_OPTO_200_Par_CH1_time_HK2VLShift)
+#define ParamOPTO_OPTO_200_Par_time_HK2VL             ((knx.paramWord(OPTO_OPTO_200_Par_time_HK2VL) & OPTO_OPTO_200_Par_time_HK2VLMask) >> OPTO_OPTO_200_Par_time_HK2VLShift)
 // HK2niveau
-#define ParamOPTO_OPTO_200_Par_CH1_time_HK2niveau     ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK2niveau) & OPTO_OPTO_200_Par_CH1_time_HK2niveauMask) >> OPTO_OPTO_200_Par_CH1_time_HK2niveauShift)
+#define ParamOPTO_OPTO_200_Par_time_HK2niveau         ((knx.paramWord(OPTO_OPTO_200_Par_time_HK2niveau) & OPTO_OPTO_200_Par_time_HK2niveauMask) >> OPTO_OPTO_200_Par_time_HK2niveauShift)
 // HK2level
-#define ParamOPTO_OPTO_200_Par_CH1_time_HK2level      ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK2level) & OPTO_OPTO_200_Par_CH1_time_HK2levelMask) >> OPTO_OPTO_200_Par_CH1_time_HK2levelShift)
+#define ParamOPTO_OPTO_200_Par_time_HK2level          ((knx.paramWord(OPTO_OPTO_200_Par_time_HK2level) & OPTO_OPTO_200_Par_time_HK2levelMask) >> OPTO_OPTO_200_Par_time_HK2levelShift)
 // HK3VL
-#define ParamOPTO_OPTO_200_Par_CH1_time_HK3VL         ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK3VL) & OPTO_OPTO_200_Par_CH1_time_HK3VLMask) >> OPTO_OPTO_200_Par_CH1_time_HK3VLShift)
+#define ParamOPTO_OPTO_200_Par_time_HK3VL             ((knx.paramWord(OPTO_OPTO_200_Par_time_HK3VL) & OPTO_OPTO_200_Par_time_HK3VLMask) >> OPTO_OPTO_200_Par_time_HK3VLShift)
 // HK3niveau
-#define ParamOPTO_OPTO_200_Par_CH1_time_HK3niveau     ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK3niveau) & OPTO_OPTO_200_Par_CH1_time_HK3niveauMask) >> OPTO_OPTO_200_Par_CH1_time_HK3niveauShift)
+#define ParamOPTO_OPTO_200_Par_time_HK3niveau         ((knx.paramWord(OPTO_OPTO_200_Par_time_HK3niveau) & OPTO_OPTO_200_Par_time_HK3niveauMask) >> OPTO_OPTO_200_Par_time_HK3niveauShift)
 // HK3level
-#define ParamOPTO_OPTO_200_Par_CH1_time_HK3level      ((knx.paramWord(OPTO_OPTO_200_Par_CH1_time_HK3level) & OPTO_OPTO_200_Par_CH1_time_HK3levelMask) >> OPTO_OPTO_200_Par_CH1_time_HK3levelShift)
+#define ParamOPTO_OPTO_200_Par_time_HK3level          ((knx.paramWord(OPTO_OPTO_200_Par_time_HK3level) & OPTO_OPTO_200_Par_time_HK3levelMask) >> OPTO_OPTO_200_Par_time_HK3levelShift)
 // Hardware-Version
 #define ParamOPTO_HardwareVersion                     ((knx.paramByte(OPTO_HardwareVersion) & OPTO_HardwareVersionMask) >> OPTO_HardwareVersionShift)
 // HeaterType
 #define ParamOPTO_HeaterType                          (knx.paramByte(OPTO_HeaterType) & OPTO_HeaterTypeMask)
 
-#define LOG_VisibleChannels                     602      // uint8_t
-#define LOG_VacationKo                          603      // 1 Bit, Bit 7
+#define OPTO_KoWarmwasser_Oben 101
+#define OPTO_KoWarmwasser_Unten 102
+#define OPTO_KoWarmwasser_Soll 103
+#define OPTO_KoWarmwasserbereitung 104
+#define OPTO_KoAussentemperatur 105
+#define OPTO_KoFaktor_Energie 106
+#define OPTO_KoHeizwärme_Heizung 107
+#define OPTO_KoHeizwärme_Warmwasser 108
+#define OPTO_KoEnergie_Heizung 109
+#define OPTO_KoEnergie_Warmwasser 110
+#define OPTO_KoJAZ_Gesamt 111
+#define OPTO_KoJAZ_Heizung 112
+#define OPTO_KoJAZ_Warmwasser 113
+#define OPTO_KoVerdichter_Status 114
+#define OPTO_KoVerdichter_Prozent 115
+#define OPTO_KoKaelte_Umkehr 116
+#define OPTO_KoECV 117
+#define OPTO_KoPrimaer_Vorlauf 118
+#define OPTO_KoPrimaer_Rücklauf 119
+#define OPTO_KoLüfter_Status 120
+#define OPTO_KoLüfter_Prozent 121
+#define OPTO_KoSauggasTemp 122
+#define OPTO_KoSauggasDruck 123
+#define OPTO_KoHeissgasTemp 124
+#define OPTO_KoHeissgasDruck 125
+#define OPTO_KoSekundaerpumpe_Status 126
+#define OPTO_KoSekundaerpumpe_Prozent 127
+#define OPTO_KoSekundaer_Vorlauf 128
+#define OPTO_KoSekundaer_Rücklauf 129
+#define OPTO_KoHeizungsspeicher 130
+#define OPTO_KoHK2_VL 131
+#define OPTO_KoHK2_Niveau 132
+#define OPTO_KoHK2_Neigung 133
+#define OPTO_KoHK3_VL 134
+#define OPTO_KoHK3_Niveau 135
+#define OPTO_KoHK3_Neigung 136
+
+// Warmwasser Oben
+#define KoOPTO_Warmwasser_Oben                     (knx.getGroupObject(OPTO_KoWarmwasser_Oben))
+// Warmwasser Unten
+#define KoOPTO_Warmwasser_Unten                    (knx.getGroupObject(OPTO_KoWarmwasser_Unten))
+// Warmwasser Soll
+#define KoOPTO_Warmwasser_Soll                     (knx.getGroupObject(OPTO_KoWarmwasser_Soll))
+// Warmwasserbereitung
+#define KoOPTO_Warmwasserbereitung                 (knx.getGroupObject(OPTO_KoWarmwasserbereitung))
+// Aussentemperatur
+#define KoOPTO_Aussentemperatur                    (knx.getGroupObject(OPTO_KoAussentemperatur))
+// Faktor Energie
+#define KoOPTO_Faktor_Energie                      (knx.getGroupObject(OPTO_KoFaktor_Energie))
+// Heizwärme Heizung
+#define KoOPTO_Heizwärme_Heizung                   (knx.getGroupObject(OPTO_KoHeizwärme_Heizung))
+// Heizwärme Warmwasser
+#define KoOPTO_Heizwärme_Warmwasser                (knx.getGroupObject(OPTO_KoHeizwärme_Warmwasser))
+// Energie Heizung
+#define KoOPTO_Energie_Heizung                     (knx.getGroupObject(OPTO_KoEnergie_Heizung))
+// Energie Warmwasser
+#define KoOPTO_Energie_Warmwasser                  (knx.getGroupObject(OPTO_KoEnergie_Warmwasser))
+// JAZ Gesamt
+#define KoOPTO_JAZ_Gesamt                          (knx.getGroupObject(OPTO_KoJAZ_Gesamt))
+// JAZ Heizung
+#define KoOPTO_JAZ_Heizung                         (knx.getGroupObject(OPTO_KoJAZ_Heizung))
+// JAZ Warmwasser
+#define KoOPTO_JAZ_Warmwasser                      (knx.getGroupObject(OPTO_KoJAZ_Warmwasser))
+// Verdichter Status
+#define KoOPTO_Verdichter_Status                   (knx.getGroupObject(OPTO_KoVerdichter_Status))
+// Verdichter Leistung
+#define KoOPTO_Verdichter_Prozent                  (knx.getGroupObject(OPTO_KoVerdichter_Prozent))
+// Kaelte Umkehr
+#define KoOPTO_Kaelte_Umkehr                       (knx.getGroupObject(OPTO_KoKaelte_Umkehr))
+// ECV
+#define KoOPTO_ECV                                 (knx.getGroupObject(OPTO_KoECV))
+// Primaer Vorlauf
+#define KoOPTO_Primaer_Vorlauf                     (knx.getGroupObject(OPTO_KoPrimaer_Vorlauf))
+// Primaer Rücklauf
+#define KoOPTO_Primaer_Rücklauf                    (knx.getGroupObject(OPTO_KoPrimaer_Rücklauf))
+// Lüfter Status
+#define KoOPTO_Lüfter_Status                       (knx.getGroupObject(OPTO_KoLüfter_Status))
+// Lüfter_Leistung
+#define KoOPTO_Lüfter_Prozent                      (knx.getGroupObject(OPTO_KoLüfter_Prozent))
+// Sauggas Temperatur
+#define KoOPTO_SauggasTemp                         (knx.getGroupObject(OPTO_KoSauggasTemp))
+// Sauggas Druck
+#define KoOPTO_SauggasDruck                        (knx.getGroupObject(OPTO_KoSauggasDruck))
+// Heissgas Temperatur
+#define KoOPTO_HeissgasTemp                        (knx.getGroupObject(OPTO_KoHeissgasTemp))
+// Heissgas Druck
+#define KoOPTO_HeissgasDruck                       (knx.getGroupObject(OPTO_KoHeissgasDruck))
+// Sekundaerpumpe Status
+#define KoOPTO_Sekundaerpumpe_Status               (knx.getGroupObject(OPTO_KoSekundaerpumpe_Status))
+// Sekundaerpumpe Leistung
+#define KoOPTO_Sekundaerpumpe_Prozent              (knx.getGroupObject(OPTO_KoSekundaerpumpe_Prozent))
+// Sekundaer Vorlauf
+#define KoOPTO_Sekundaer_Vorlauf                   (knx.getGroupObject(OPTO_KoSekundaer_Vorlauf))
+// Sekundaer Rücklauf
+#define KoOPTO_Sekundaer_Rücklauf                  (knx.getGroupObject(OPTO_KoSekundaer_Rücklauf))
+// Heizungsspeicher
+#define KoOPTO_Heizungsspeicher                    (knx.getGroupObject(OPTO_KoHeizungsspeicher))
+// HK2 VorLauf
+#define KoOPTO_HK2_VL                              (knx.getGroupObject(OPTO_KoHK2_VL))
+// HK2 Niveau
+#define KoOPTO_HK2_Niveau                          (knx.getGroupObject(OPTO_KoHK2_Niveau))
+// HK2 Neigung
+#define KoOPTO_HK2_Neigung                         (knx.getGroupObject(OPTO_KoHK2_Neigung))
+// HK3 VorLauf
+#define KoOPTO_HK3_VL                              (knx.getGroupObject(OPTO_KoHK3_VL))
+// HK3 Niveau
+#define KoOPTO_HK3_Niveau                          (knx.getGroupObject(OPTO_KoHK3_Niveau))
+// HK3 Neigung
+#define KoOPTO_HK3_Neigung                         (knx.getGroupObject(OPTO_KoHK3_Neigung))
+
+#define LOG_VisibleChannels                     323      // uint8_t
+#define LOG_VacationKo                          324      // 1 Bit, Bit 7
 #define     LOG_VacationKoMask 0x80
 #define     LOG_VacationKoShift 7
-#define LOG_HolidayKo                           603      // 1 Bit, Bit 6
+#define LOG_HolidayKo                           324      // 1 Bit, Bit 6
 #define     LOG_HolidayKoMask 0x40
 #define     LOG_HolidayKoShift 6
-#define LOG_VacationRead                        603      // 1 Bit, Bit 5
+#define LOG_VacationRead                        324      // 1 Bit, Bit 5
 #define     LOG_VacationReadMask 0x20
 #define     LOG_VacationReadShift 5
-#define LOG_HolidaySend                         603      // 1 Bit, Bit 4
+#define LOG_HolidaySend                         324      // 1 Bit, Bit 4
 #define     LOG_HolidaySendMask 0x10
 #define     LOG_HolidaySendShift 4
-#define LOG_Neujahr                             604      // 1 Bit, Bit 7
+#define LOG_Neujahr                             325      // 1 Bit, Bit 7
 #define     LOG_NeujahrMask 0x80
 #define     LOG_NeujahrShift 7
-#define LOG_DreiKoenige                         604      // 1 Bit, Bit 6
+#define LOG_DreiKoenige                         325      // 1 Bit, Bit 6
 #define     LOG_DreiKoenigeMask 0x40
 #define     LOG_DreiKoenigeShift 6
-#define LOG_Weiberfastnacht                     604      // 1 Bit, Bit 5
+#define LOG_Weiberfastnacht                     325      // 1 Bit, Bit 5
 #define     LOG_WeiberfastnachtMask 0x20
 #define     LOG_WeiberfastnachtShift 5
-#define LOG_Rosenmontag                         604      // 1 Bit, Bit 4
+#define LOG_Rosenmontag                         325      // 1 Bit, Bit 4
 #define     LOG_RosenmontagMask 0x10
 #define     LOG_RosenmontagShift 4
-#define LOG_Fastnachtsdienstag                  604      // 1 Bit, Bit 3
+#define LOG_Fastnachtsdienstag                  325      // 1 Bit, Bit 3
 #define     LOG_FastnachtsdienstagMask 0x08
 #define     LOG_FastnachtsdienstagShift 3
-#define LOG_Aschermittwoch                      604      // 1 Bit, Bit 2
+#define LOG_Aschermittwoch                      325      // 1 Bit, Bit 2
 #define     LOG_AschermittwochMask 0x04
 #define     LOG_AschermittwochShift 2
-#define LOG_Frauentag                           604      // 1 Bit, Bit 1
+#define LOG_Frauentag                           325      // 1 Bit, Bit 1
 #define     LOG_FrauentagMask 0x02
 #define     LOG_FrauentagShift 1
-#define LOG_Gruendonnerstag                     604      // 1 Bit, Bit 0
+#define LOG_Gruendonnerstag                     325      // 1 Bit, Bit 0
 #define     LOG_GruendonnerstagMask 0x01
 #define     LOG_GruendonnerstagShift 0
-#define LOG_Karfreitag                          605      // 1 Bit, Bit 7
+#define LOG_Karfreitag                          326      // 1 Bit, Bit 7
 #define     LOG_KarfreitagMask 0x80
 #define     LOG_KarfreitagShift 7
-#define LOG_Ostersonntag                        605      // 1 Bit, Bit 6
+#define LOG_Ostersonntag                        326      // 1 Bit, Bit 6
 #define     LOG_OstersonntagMask 0x40
 #define     LOG_OstersonntagShift 6
-#define LOG_Ostermontag                         605      // 1 Bit, Bit 5
+#define LOG_Ostermontag                         326      // 1 Bit, Bit 5
 #define     LOG_OstermontagMask 0x20
 #define     LOG_OstermontagShift 5
-#define LOG_TagDerArbeit                        605      // 1 Bit, Bit 4
+#define LOG_TagDerArbeit                        326      // 1 Bit, Bit 4
 #define     LOG_TagDerArbeitMask 0x10
 #define     LOG_TagDerArbeitShift 4
-#define LOG_Himmelfahrt                         605      // 1 Bit, Bit 3
+#define LOG_Himmelfahrt                         326      // 1 Bit, Bit 3
 #define     LOG_HimmelfahrtMask 0x08
 #define     LOG_HimmelfahrtShift 3
-#define LOG_Pfingstsonntag                      605      // 1 Bit, Bit 2
+#define LOG_Pfingstsonntag                      326      // 1 Bit, Bit 2
 #define     LOG_PfingstsonntagMask 0x04
 #define     LOG_PfingstsonntagShift 2
-#define LOG_Pfingstmontag                       605      // 1 Bit, Bit 1
+#define LOG_Pfingstmontag                       326      // 1 Bit, Bit 1
 #define     LOG_PfingstmontagMask 0x02
 #define     LOG_PfingstmontagShift 1
-#define LOG_Fronleichnam                        605      // 1 Bit, Bit 0
+#define LOG_Fronleichnam                        326      // 1 Bit, Bit 0
 #define     LOG_FronleichnamMask 0x01
 #define     LOG_FronleichnamShift 0
-#define LOG_Friedensfest                        606      // 1 Bit, Bit 7
+#define LOG_Friedensfest                        327      // 1 Bit, Bit 7
 #define     LOG_FriedensfestMask 0x80
 #define     LOG_FriedensfestShift 7
-#define LOG_MariaHimmelfahrt                    606      // 1 Bit, Bit 6
+#define LOG_MariaHimmelfahrt                    327      // 1 Bit, Bit 6
 #define     LOG_MariaHimmelfahrtMask 0x40
 #define     LOG_MariaHimmelfahrtShift 6
-#define LOG_DeutscheEinheit                     606      // 1 Bit, Bit 5
+#define LOG_DeutscheEinheit                     327      // 1 Bit, Bit 5
 #define     LOG_DeutscheEinheitMask 0x20
 #define     LOG_DeutscheEinheitShift 5
-#define LOG_Reformationstag                     606      // 1 Bit, Bit 4
+#define LOG_Reformationstag                     327      // 1 Bit, Bit 4
 #define     LOG_ReformationstagMask 0x10
 #define     LOG_ReformationstagShift 4
-#define LOG_Allerheiligen                       606      // 1 Bit, Bit 3
+#define LOG_Allerheiligen                       327      // 1 Bit, Bit 3
 #define     LOG_AllerheiligenMask 0x08
 #define     LOG_AllerheiligenShift 3
-#define LOG_BussBettag                          606      // 1 Bit, Bit 2
+#define LOG_BussBettag                          327      // 1 Bit, Bit 2
 #define     LOG_BussBettagMask 0x04
 #define     LOG_BussBettagShift 2
-#define LOG_Advent1                             606      // 1 Bit, Bit 1
+#define LOG_Advent1                             327      // 1 Bit, Bit 1
 #define     LOG_Advent1Mask 0x02
 #define     LOG_Advent1Shift 1
-#define LOG_Advent2                             606      // 1 Bit, Bit 0
+#define LOG_Advent2                             327      // 1 Bit, Bit 0
 #define     LOG_Advent2Mask 0x01
 #define     LOG_Advent2Shift 0
-#define LOG_Advent3                             607      // 1 Bit, Bit 7
+#define LOG_Advent3                             328      // 1 Bit, Bit 7
 #define     LOG_Advent3Mask 0x80
 #define     LOG_Advent3Shift 7
-#define LOG_Advent4                             607      // 1 Bit, Bit 6
+#define LOG_Advent4                             328      // 1 Bit, Bit 6
 #define     LOG_Advent4Mask 0x40
 #define     LOG_Advent4Shift 6
-#define LOG_Heiligabend                         607      // 1 Bit, Bit 5
+#define LOG_Heiligabend                         328      // 1 Bit, Bit 5
 #define     LOG_HeiligabendMask 0x20
 #define     LOG_HeiligabendShift 5
-#define LOG_Weihnachtstag1                      607      // 1 Bit, Bit 4
+#define LOG_Weihnachtstag1                      328      // 1 Bit, Bit 4
 #define     LOG_Weihnachtstag1Mask 0x10
 #define     LOG_Weihnachtstag1Shift 4
-#define LOG_Weihnachtstag2                      607      // 1 Bit, Bit 3
+#define LOG_Weihnachtstag2                      328      // 1 Bit, Bit 3
 #define     LOG_Weihnachtstag2Mask 0x08
 #define     LOG_Weihnachtstag2Shift 3
-#define LOG_Silvester                           607      // 1 Bit, Bit 2
+#define LOG_Silvester                           328      // 1 Bit, Bit 2
 #define     LOG_SilvesterMask 0x04
 #define     LOG_SilvesterShift 2
-#define LOG_Nationalfeiertag                    607      // 1 Bit, Bit 1
+#define LOG_Nationalfeiertag                    328      // 1 Bit, Bit 1
 #define     LOG_NationalfeiertagMask 0x02
 #define     LOG_NationalfeiertagShift 1
-#define LOG_MariaEmpfaengnis                    607      // 1 Bit, Bit 0
+#define LOG_MariaEmpfaengnis                    328      // 1 Bit, Bit 0
 #define     LOG_MariaEmpfaengnisMask 0x01
 #define     LOG_MariaEmpfaengnisShift 0
-#define LOG_NationalfeiertagSchweiz             608      // 1 Bit, Bit 7
+#define LOG_NationalfeiertagSchweiz             329      // 1 Bit, Bit 7
 #define     LOG_NationalfeiertagSchweizMask 0x80
 #define     LOG_NationalfeiertagSchweizShift 7
-#define LOG_Totensonntag                        608      // 1 Bit, Bit 6
+#define LOG_Totensonntag                        329      // 1 Bit, Bit 6
 #define     LOG_TotensonntagMask 0x40
 #define     LOG_TotensonntagShift 6
-#define LOG_Weltkindertag                       608      // 1 Bit, Bit 5
+#define LOG_Weltkindertag                       329      // 1 Bit, Bit 5
 #define     LOG_WeltkindertagMask 0x20
 #define     LOG_WeltkindertagShift 5
-#define LOG_UserFormula1                        609      // char*, 99 Byte
+#define LOG_UserFormula1                        330      // char*, 99 Byte
 #define     LOG_UserFormula1Length 99
-#define LOG_UserFormula1Active                  708      // 1 Bit, Bit 7
+#define LOG_UserFormula1Active                  429      // 1 Bit, Bit 7
 #define     LOG_UserFormula1ActiveMask 0x80
 #define     LOG_UserFormula1ActiveShift 7
-#define LOG_UserFormula2                        709      // char*, 99 Byte
+#define LOG_UserFormula2                        430      // char*, 99 Byte
 #define     LOG_UserFormula2Length 99
-#define LOG_UserFormula2Active                  808      // 1 Bit, Bit 7
+#define LOG_UserFormula2Active                  529      // 1 Bit, Bit 7
 #define     LOG_UserFormula2ActiveMask 0x80
 #define     LOG_UserFormula2ActiveShift 7
-#define LOG_UserFormula3                        809      // char*, 99 Byte
+#define LOG_UserFormula3                        530      // char*, 99 Byte
 #define     LOG_UserFormula3Length 99
-#define LOG_UserFormula3Active                  908      // 1 Bit, Bit 7
+#define LOG_UserFormula3Active                  629      // 1 Bit, Bit 7
 #define     LOG_UserFormula3ActiveMask 0x80
 #define     LOG_UserFormula3ActiveShift 7
-#define LOG_UserFormula4                        909      // char*, 99 Byte
+#define LOG_UserFormula4                        630      // char*, 99 Byte
 #define     LOG_UserFormula4Length 99
-#define LOG_UserFormula4Active                  1008      // 1 Bit, Bit 7
+#define LOG_UserFormula4Active                  729      // 1 Bit, Bit 7
 #define     LOG_UserFormula4ActiveMask 0x80
 #define     LOG_UserFormula4ActiveShift 7
-#define LOG_UserFormula5                        1009      // char*, 99 Byte
+#define LOG_UserFormula5                        730      // char*, 99 Byte
 #define     LOG_UserFormula5Length 99
-#define LOG_UserFormula5Active                  1108      // 1 Bit, Bit 7
+#define LOG_UserFormula5Active                  829      // 1 Bit, Bit 7
 #define     LOG_UserFormula5ActiveMask 0x80
 #define     LOG_UserFormula5ActiveShift 7
-#define LOG_UserFormula6                        1109      // char*, 99 Byte
+#define LOG_UserFormula6                        830      // char*, 99 Byte
 #define     LOG_UserFormula6Length 99
-#define LOG_UserFormula6Active                  1208      // 1 Bit, Bit 7
+#define LOG_UserFormula6Active                  929      // 1 Bit, Bit 7
 #define     LOG_UserFormula6ActiveMask 0x80
 #define     LOG_UserFormula6ActiveShift 7
-#define LOG_UserFormula7                        1209      // char*, 99 Byte
+#define LOG_UserFormula7                        930      // char*, 99 Byte
 #define     LOG_UserFormula7Length 99
-#define LOG_UserFormula7Active                  1308      // 1 Bit, Bit 7
+#define LOG_UserFormula7Active                  1029      // 1 Bit, Bit 7
 #define     LOG_UserFormula7ActiveMask 0x80
 #define     LOG_UserFormula7ActiveShift 7
-#define LOG_UserFormula8                        1309      // char*, 99 Byte
+#define LOG_UserFormula8                        1030      // char*, 99 Byte
 #define     LOG_UserFormula8Length 99
-#define LOG_UserFormula8Active                  1408      // 1 Bit, Bit 7
+#define LOG_UserFormula8Active                  1129      // 1 Bit, Bit 7
 #define     LOG_UserFormula8ActiveMask 0x80
 #define     LOG_UserFormula8ActiveShift 7
-#define LOG_UserFormula9                        1409      // char*, 99 Byte
+#define LOG_UserFormula9                        1130      // char*, 99 Byte
 #define     LOG_UserFormula9Length 99
-#define LOG_UserFormula9Active                  1508      // 1 Bit, Bit 7
+#define LOG_UserFormula9Active                  1229      // 1 Bit, Bit 7
 #define     LOG_UserFormula9ActiveMask 0x80
 #define     LOG_UserFormula9ActiveShift 7
-#define LOG_UserFormula10                       1509      // char*, 99 Byte
+#define LOG_UserFormula10                       1230      // char*, 99 Byte
 #define     LOG_UserFormula10Length 99
-#define LOG_UserFormula10Active                 1608      // 1 Bit, Bit 7
+#define LOG_UserFormula10Active                 1329      // 1 Bit, Bit 7
 #define     LOG_UserFormula10ActiveMask 0x80
 #define     LOG_UserFormula10ActiveShift 7
-#define LOG_UserFormula11                       1609      // char*, 99 Byte
+#define LOG_UserFormula11                       1330      // char*, 99 Byte
 #define     LOG_UserFormula11Length 99
-#define LOG_UserFormula11Active                 1708      // 1 Bit, Bit 7
+#define LOG_UserFormula11Active                 1429      // 1 Bit, Bit 7
 #define     LOG_UserFormula11ActiveMask 0x80
 #define     LOG_UserFormula11ActiveShift 7
-#define LOG_UserFormula12                       1709      // char*, 99 Byte
+#define LOG_UserFormula12                       1430      // char*, 99 Byte
 #define     LOG_UserFormula12Length 99
-#define LOG_UserFormula12Active                 1808      // 1 Bit, Bit 7
+#define LOG_UserFormula12Active                 1529      // 1 Bit, Bit 7
 #define     LOG_UserFormula12ActiveMask 0x80
 #define     LOG_UserFormula12ActiveShift 7
-#define LOG_UserFormula13                       1809      // char*, 99 Byte
+#define LOG_UserFormula13                       1530      // char*, 99 Byte
 #define     LOG_UserFormula13Length 99
-#define LOG_UserFormula13Active                 1908      // 1 Bit, Bit 7
+#define LOG_UserFormula13Active                 1629      // 1 Bit, Bit 7
 #define     LOG_UserFormula13ActiveMask 0x80
 #define     LOG_UserFormula13ActiveShift 7
-#define LOG_UserFormula14                       1909      // char*, 99 Byte
+#define LOG_UserFormula14                       1630      // char*, 99 Byte
 #define     LOG_UserFormula14Length 99
-#define LOG_UserFormula14Active                 2008      // 1 Bit, Bit 7
+#define LOG_UserFormula14Active                 1729      // 1 Bit, Bit 7
 #define     LOG_UserFormula14ActiveMask 0x80
 #define     LOG_UserFormula14ActiveShift 7
-#define LOG_UserFormula15                       2009      // char*, 99 Byte
+#define LOG_UserFormula15                       1730      // char*, 99 Byte
 #define     LOG_UserFormula15Length 99
-#define LOG_UserFormula15Active                 2108      // 1 Bit, Bit 7
+#define LOG_UserFormula15Active                 1829      // 1 Bit, Bit 7
 #define     LOG_UserFormula15ActiveMask 0x80
 #define     LOG_UserFormula15ActiveShift 7
-#define LOG_UserFormula16                       2109      // char*, 99 Byte
+#define LOG_UserFormula16                       1830      // char*, 99 Byte
 #define     LOG_UserFormula16Length 99
-#define LOG_UserFormula16Active                 2208      // 1 Bit, Bit 7
+#define LOG_UserFormula16Active                 1929      // 1 Bit, Bit 7
 #define     LOG_UserFormula16ActiveMask 0x80
 #define     LOG_UserFormula16ActiveShift 7
-#define LOG_UserFormula17                       2209      // char*, 99 Byte
+#define LOG_UserFormula17                       1930      // char*, 99 Byte
 #define     LOG_UserFormula17Length 99
-#define LOG_UserFormula17Active                 2308      // 1 Bit, Bit 7
+#define LOG_UserFormula17Active                 2029      // 1 Bit, Bit 7
 #define     LOG_UserFormula17ActiveMask 0x80
 #define     LOG_UserFormula17ActiveShift 7
-#define LOG_UserFormula18                       2309      // char*, 99 Byte
+#define LOG_UserFormula18                       2030      // char*, 99 Byte
 #define     LOG_UserFormula18Length 99
-#define LOG_UserFormula18Active                 2408      // 1 Bit, Bit 7
+#define LOG_UserFormula18Active                 2129      // 1 Bit, Bit 7
 #define     LOG_UserFormula18ActiveMask 0x80
 #define     LOG_UserFormula18ActiveShift 7
-#define LOG_UserFormula19                       2409      // char*, 99 Byte
+#define LOG_UserFormula19                       2130      // char*, 99 Byte
 #define     LOG_UserFormula19Length 99
-#define LOG_UserFormula19Active                 2508      // 1 Bit, Bit 7
+#define LOG_UserFormula19Active                 2229      // 1 Bit, Bit 7
 #define     LOG_UserFormula19ActiveMask 0x80
 #define     LOG_UserFormula19ActiveShift 7
-#define LOG_UserFormula20                       2509      // char*, 99 Byte
+#define LOG_UserFormula20                       2230      // char*, 99 Byte
 #define     LOG_UserFormula20Length 99
-#define LOG_UserFormula20Active                 2608      // 1 Bit, Bit 7
+#define LOG_UserFormula20Active                 2329      // 1 Bit, Bit 7
 #define     LOG_UserFormula20ActiveMask 0x80
 #define     LOG_UserFormula20ActiveShift 7
-#define LOG_UserFormula21                       2609      // char*, 99 Byte
+#define LOG_UserFormula21                       2330      // char*, 99 Byte
 #define     LOG_UserFormula21Length 99
-#define LOG_UserFormula21Active                 2708      // 1 Bit, Bit 7
+#define LOG_UserFormula21Active                 2429      // 1 Bit, Bit 7
 #define     LOG_UserFormula21ActiveMask 0x80
 #define     LOG_UserFormula21ActiveShift 7
-#define LOG_UserFormula22                       2709      // char*, 99 Byte
+#define LOG_UserFormula22                       2430      // char*, 99 Byte
 #define     LOG_UserFormula22Length 99
-#define LOG_UserFormula22Active                 2808      // 1 Bit, Bit 7
+#define LOG_UserFormula22Active                 2529      // 1 Bit, Bit 7
 #define     LOG_UserFormula22ActiveMask 0x80
 #define     LOG_UserFormula22ActiveShift 7
-#define LOG_UserFormula23                       2809      // char*, 99 Byte
+#define LOG_UserFormula23                       2530      // char*, 99 Byte
 #define     LOG_UserFormula23Length 99
-#define LOG_UserFormula23Active                 2908      // 1 Bit, Bit 7
+#define LOG_UserFormula23Active                 2629      // 1 Bit, Bit 7
 #define     LOG_UserFormula23ActiveMask 0x80
 #define     LOG_UserFormula23ActiveShift 7
-#define LOG_UserFormula24                       2909      // char*, 99 Byte
+#define LOG_UserFormula24                       2630      // char*, 99 Byte
 #define     LOG_UserFormula24Length 99
-#define LOG_UserFormula24Active                 3008      // 1 Bit, Bit 7
+#define LOG_UserFormula24Active                 2729      // 1 Bit, Bit 7
 #define     LOG_UserFormula24ActiveMask 0x80
 #define     LOG_UserFormula24ActiveShift 7
-#define LOG_UserFormula25                       3009      // char*, 99 Byte
+#define LOG_UserFormula25                       2730      // char*, 99 Byte
 #define     LOG_UserFormula25Length 99
-#define LOG_UserFormula25Active                 3108      // 1 Bit, Bit 7
+#define LOG_UserFormula25Active                 2829      // 1 Bit, Bit 7
 #define     LOG_UserFormula25ActiveMask 0x80
 #define     LOG_UserFormula25ActiveShift 7
-#define LOG_UserFormula26                       3109      // char*, 99 Byte
+#define LOG_UserFormula26                       2830      // char*, 99 Byte
 #define     LOG_UserFormula26Length 99
-#define LOG_UserFormula26Active                 3208      // 1 Bit, Bit 7
+#define LOG_UserFormula26Active                 2929      // 1 Bit, Bit 7
 #define     LOG_UserFormula26ActiveMask 0x80
 #define     LOG_UserFormula26ActiveShift 7
-#define LOG_UserFormula27                       3209      // char*, 99 Byte
+#define LOG_UserFormula27                       2930      // char*, 99 Byte
 #define     LOG_UserFormula27Length 99
-#define LOG_UserFormula27Active                 3308      // 1 Bit, Bit 7
+#define LOG_UserFormula27Active                 3029      // 1 Bit, Bit 7
 #define     LOG_UserFormula27ActiveMask 0x80
 #define     LOG_UserFormula27ActiveShift 7
-#define LOG_UserFormula28                       3309      // char*, 99 Byte
+#define LOG_UserFormula28                       3030      // char*, 99 Byte
 #define     LOG_UserFormula28Length 99
-#define LOG_UserFormula28Active                 3408      // 1 Bit, Bit 7
+#define LOG_UserFormula28Active                 3129      // 1 Bit, Bit 7
 #define     LOG_UserFormula28ActiveMask 0x80
 #define     LOG_UserFormula28ActiveShift 7
-#define LOG_UserFormula29                       3409      // char*, 99 Byte
+#define LOG_UserFormula29                       3130      // char*, 99 Byte
 #define     LOG_UserFormula29Length 99
-#define LOG_UserFormula29Active                 3508      // 1 Bit, Bit 7
+#define LOG_UserFormula29Active                 3229      // 1 Bit, Bit 7
 #define     LOG_UserFormula29ActiveMask 0x80
 #define     LOG_UserFormula29ActiveShift 7
-#define LOG_UserFormula30                       3509      // char*, 99 Byte
+#define LOG_UserFormula30                       3230      // char*, 99 Byte
 #define     LOG_UserFormula30Length 99
-#define LOG_UserFormula30Active                 3608      // 1 Bit, Bit 7
+#define LOG_UserFormula30Active                 3329      // 1 Bit, Bit 7
 #define     LOG_UserFormula30ActiveMask 0x80
 #define     LOG_UserFormula30ActiveShift 7
 
@@ -1060,7 +1200,7 @@
 #define LOG_ChannelCount 3
 
 // Parameter per channel
-#define LOG_ParamBlockOffset 3609
+#define LOG_ParamBlockOffset 3330
 #define LOG_ParamBlockSize 89
 #define LOG_ParamCalcIndex(index) (index + LOG_ParamBlockOffset + _channelIndex * LOG_ParamBlockSize)
 
@@ -2965,7 +3105,7 @@
 // Ausgang
 #define KoLOG_KOfO                                (knx.getGroupObject(LOG_KoCalcNumber(LOG_KoKOfO)))
 
-#define FCB_VisibleChannels                     3876      // uint8_t
+#define FCB_VisibleChannels                     3597      // uint8_t
 
 // Verfügbare Kanäle
 #define ParamFCB_VisibleChannels                     (knx.paramByte(FCB_VisibleChannels))
@@ -2973,7 +3113,7 @@
 #define FCB_ChannelCount 1
 
 // Parameter per channel
-#define FCB_ParamBlockOffset 3877
+#define FCB_ParamBlockOffset 3598
 #define FCB_ParamBlockSize 81
 #define FCB_ParamCalcIndex(index) (index + FCB_ParamBlockOffset + _channelIndex * FCB_ParamBlockSize)
 

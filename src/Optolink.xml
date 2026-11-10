@@ -41,7 +41,6 @@
 
   <op:define prefix="OPTO" 
     share="../lib/OFM-Optolink/src/OptolinkModule.share.xml"
-    
     ModuleType="20"
     KoSingleOffset="100">    
     <op:verify File="../lib/OFM-Optolink/library.json" ModuleVersion="%OPTO_VerifyVersion%" />
