@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-model href="../../Organization/knxprod-support/knx_project_20/knx-editor.xsd" type="application/xml" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<KNX xmlns="http://knx.org/xml/project/20" xmlns:op="http://github.com/OpenKNX/OpenKNXproducer">
+
+  <op:config href="Optolink.conf.xml" />
+
+
+
+  <op:nowarn id="1" regex="Optolink_ApplicationVersion" />
+  <op:nowarn id="1" regex="Optolink_ReplacesVersions" />
+  
+  <op:ETS
+    OpenKnxId="0xAF"
+    ApplicationNumber="0x07"
+    ApplicationVersion="0.1"
+    ReplacesVersions="0.0"
+    ApplicationRevision="0"
+    ProductName="Optolink Heatpump Controller"
+    BusCurrent="10"
+    BuildSuffix="-dev"
+    BuildSuffixText=" (dev)"
+    OrderNumber="OpenKnxOptolink"
+    BaggagesRootDir="AF/07"
+  />
+
+  <op:define prefix="APP" ModuleType="99"
+    noConfigTransfer="true"
+    share="Optolink.share.xml" />
+
+  <op:define prefix="BASE" ModuleType="10"
+    share="../lib/OGM-Common/src/Common.share.xml">
+    <op:verify File="../lib/OGM-Common/library.json" ModuleVersion="%BASE_VerifyVersion%" />
+  </op:define>
+
+  <op:define prefix="UCT"
+    share="../../OFM-ConfigTransfer/src/ConfigTransfer.share.xml"
+    noConfigTransfer="true"
+    ModuleType="99">
+    <op:verify File="../../OFM-ConfigTransfer/library.json" ModuleVersion="%UCT_VerifyVersion%" />
+  </op:define>
+
+  <op:define prefix="OPTO" 
+    share="../lib/OFM-Optolink/src/OptolinkModule.share.xml"
+    template="../lib/OFM-Optolink/src/OptolinkModule.templ.xml"
+    ModuleType="20"
+    KoSingleOffset="20"
+    NumChannels="%LED_SC_NumChannels%">
+    <op:verify File="../lib/OFM-Optolink/library.json" ModuleVersion="%LED_VerifyVersion%" />
+  </op:define>
+
+  <!--<op:define prefix="Vitocal_200A" prefixDoc="V200A"
+    configTransferName="  Vitocal 200-A"
+    share="../lib/OFM-Viessmann/src/Vitocal200A.share.xml"
+    template="../lib/OFM-Viessmann/src/Vitocal200A.templ.xml"
+    ModuleType="21"
+    KoOffset="30"
+    NumChannels="16" /> 
+  
+  <op:define prefix="Vitocall_200S" prefixDoc="V200S" 
+    configTransferName="  Vitocal 200-S"
+    share="../lib/OFM-Viessmann/src/Vitocal200S.shar.xml"
+    template="../lib/OFM-Viessmann/src/Vitocal200S.templ.xml"
+    ModuleType="22"
+    KoOffset="190"
+    NumChannels="8"/> 
+
+  <op:define prefix="Vitocal_300A" prefixDoc="V300A" 
+    configTransferName="  Vitocal 300-A"
+    share="../lib/OFM-Viessmann/src/Vitocal300A.share.xml"
+    template="../lib/OFM-Viessmann/src/Vitocal300A.templ.xml"
+    ModuleType="23"
+    KoOffset="302"
+    NumChannels="5"/>  
+    -->
+  
+  <op:define prefix="LOG"
+    ModuleType="10"
+    share="../lib/OFM-LogicModule/src/Logikmodul.share.xml"
+    template="../lib/OFM-LogicModule/src/Logikmodul.templ.xml"
+    NumChannels="3"
+    KoOffset="550">
+    <op:verify File="../lib/OFM-LogicModule/library.json" ModuleVersion="%LOG_VerifyVersion%" /> 
+  </op:define> <!-- 3 KOs/Ch = 297 -->
+
+  <op:define prefix="FCB"
+    ModuleType="70"
+    share="../lib/OFM-FunctionBlocks/src/FunctionBlocks.share.xml"
+    template="../lib/OFM-FunctionBlocks/src/FunctionBlocks.templ.xml"
+    NumChannels="1"
+    KoOffset="850">
+    <op:verify File="../lib/OFM-FunctionBlocks/library.json" ModuleVersion="%FCB_VerifyVersion%" /> 
+  </op:define> <!-- 10 KOs/Ch = 100 -->
+
+<generate>
+  <Dynamic>
+  <op:include href="../lib/OGM-Common/src/Common.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="BASE" />
+  <op:include href="../lib/OFM-ConfigTransfer/src/ConfigTransfer.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="UCT" />
+  <op:include href="../lib/OFM-Optolink/src/OptolinkModule.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="OPTO" />
+  <op:include href="../lib/OFM-LogicModule/src/Logikmodul.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="LOG" />
+  <op:include href="../lib/OFM-FunctionBlocks/src/FunctionBlocks.share.xml" xpath="//ApplicationProgram/Dynamic/*" prefix="FCB" />
+  </Dynamic>
+</generate>
+</KNX>

@@ -1,6 +1,6 @@
 #pragma once
 
-#define MAIN_Version "a493c22"
+#define MAIN_Version "43d9d97"
 #define KNX_Version "2.4.0+8e4c5bc"
 #define MODULE_FileTransferModule_Version "0.1.5+178f186"
 #define MODULE_FileTransferModule_Version_Major 0
@@ -22,7 +22,7 @@
 #define MODULE_FunctionBlocks_Version_Minor 10
 #define MODULE_FunctionBlocks_Version_Revision 0
 #define MODULE_FunctionBlocks_ETS 10
-#define MODULE_Optolink_Version "0.1.0-DEV+d3f66c2"
+#define MODULE_Optolink_Version "0.1.0-DEV+c5bd8f1"
 #define MODULE_Optolink_Version_Major 0
 #define MODULE_Optolink_Version_Minor 1
 #define MODULE_Optolink_Version_Revision 0
