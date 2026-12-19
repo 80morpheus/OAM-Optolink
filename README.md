@@ -1,4 +1,4 @@
-# OAM-Viessmann  
+# OAM-Viessmann   
 
 OpenKNX Firmware und Anwendung zur OpenKNX-kompatiblen Betrieb von Viessmann Wärmepumpen.
 
