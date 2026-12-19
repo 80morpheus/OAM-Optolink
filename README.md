@@ -1,8 +1,8 @@
-<<<<<<< HEAD
+
 # OAM-Viessmann   
 =======
 # OAM-Viessmann 
->>>>>>> 22b34745f0331d7eef2e47fdab73fdc2ca94d4af
+
 
 OpenKNX Firmware und Anwendung zur OpenKNX-kompatiblen Betrieb von Viessmann Wärmepumpen.
 
